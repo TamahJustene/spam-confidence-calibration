@@ -1,0 +1,156 @@
+{
+  "experiment": "E010-distilbert-full-corpus",
+  "purpose": "Matched DistilBERT fine-tune on the E006 28,771-row fit split.",
+  "data": "/home/tamah/Desktop/Apply /_shared/datasets/phishing-phase1/unified.parquet",
+  "split": {
+    "fit": 28771,
+    "validation": 3197,
+    "test": 7993,
+    "seed": 20260913
+  },
+  "hyperparameters": {
+    "model": "distilbert-base-uncased",
+    "epochs": 2,
+    "micro_batch": 4,
+    "grad_accum": 4,
+    "effective_batch": 16,
+    "lr": 2e-05,
+    "max_length": 256,
+    "warmup_ratio": 0.1,
+    "note": "Effective batch 16 matches E002. Micro-batch is smaller only to fit CPU RAM."
+  },
+  "device": "cpu",
+  "optimizer_steps": 3598,
+  "train_elapsed_sec": 39878.0,
+  "max_steps": null,
+  "history": [
+    {
+      "epoch": 1,
+      "optimizer_steps": 1799,
+      "train_loss": 0.115130295460629,
+      "val": {
+        "accuracy": 0.9831091648420394,
+        "precision": 0.9968578161822467,
+        "recall": 0.9620924943138741,
+        "f1": 0.9791666666666666,
+        "roc_auc": 0.9993213789450652,
+        "pr_auc": 0.9990080879692048,
+        "mcc": 0.9654010243450157,
+        "ece": 0.015864988300997536,
+        "mce": 0.7742245569825172,
+        "brier": 0.014151066885564226,
+        "nll": 0.06622556166592136
+      },
+      "elapsed_sec": 19579.7
+    },
+    {
+      "epoch": 2,
+      "optimizer_steps": 3598,
+      "train_loss": 0.019099299759898856,
+      "val": {
+        "accuracy": 0.9924929621520175,
+        "precision": 0.9946524064171123,
+        "recall": 0.9871114480667172,
+        "f1": 0.9908675799086758,
+        "roc_auc": 0.9996584691180994,
+        "pr_auc": 0.9995120452331551,
+        "mcc": 0.984515472985777,
+        "ece": 0.007014740876210697,
+        "mce": 0.7060413956642151,
+        "brier": 0.006683433969998548,
+        "nll": 0.03372851559279425
+      },
+      "elapsed_sec": 39874.4
+    }
+  ],
+  "checkpoint": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/checkpoints/distilbert-e006-fit",
+  "calibration": {
+    "metrics": {
+      "uncalibrated": {
+        "accuracy": 0.9923683222819968,
+        "precision": 0.9932926829268293,
+        "recall": 0.9881710646041856,
+        "f1": 0.9907252546753839,
+        "roc_auc": 0.999517817033605,
+        "pr_auc": 0.9993378435779171,
+        "mcc": 0.98425166477533,
+        "ece": 0.006994560172856,
+        "mce": 0.7366900096337001,
+        "brier": 0.007045267278714459,
+        "nll": 0.03863171657319617
+      },
+      "temperature": {
+        "accuracy": 0.9923683222819968,
+        "precision": 0.9932926829268293,
+        "recall": 0.9881710646041856,
+        "f1": 0.9907252546753839,
+        "roc_auc": 0.999517817033605,
+        "pr_auc": 0.9993378435779171,
+        "mcc": 0.98425166477533,
+        "ece": 0.003845524995094482,
+        "mce": 0.6884634280836193,
+        "brier": 0.0066994556444353905,
+        "nll": 0.029744045158480815
+      },
+      "adaptive_historical_semantic": {
+        "accuracy": 0.9923683222819968,
+        "precision": 0.9932926829268293,
+        "recall": 0.9881710646041856,
+        "f1": 0.9907252546753839,
+        "roc_auc": 0.9995363861318354,
+        "pr_auc": 0.9993628186208421,
+        "mcc": 0.98425166477533,
+        "ece": 0.003949324608859876,
+        "mce": 0.3959589273676357,
+        "brier": 0.0065101522676719314,
+        "nll": 0.02819251835843005
+      }
+    },
+    "temperature": 1.525844905713439,
+    "adaptive_coefficients": [
+      -0.00019875933988128792,
+      3.0,
+      0.38587774953350384
+    ],
+    "paired_bootstrap_adaptive_minus_temperature": {
+      "metric": "ECE15(adaptive) - ECE15(temperature)",
+      "observed_delta": 0.00010379961376539432,
+      "n_resamples": 1000,
+      "seed": 20260914,
+      "percentile_95_ci": [
+        -0.0004827297078065267,
+        0.0014813128908126908
+      ],
+      "two_sided_sign_fraction": 0.38
+    },
+    "bootstrap_ece": {
+      "uncalibrated": {
+        "observed": 0.006994560172856,
+        "n_resamples": 1000,
+        "seed": 20260915,
+        "percentile_95_ci": [
+          0.005564499848004219,
+          0.009216770571808714
+        ]
+      },
+      "temperature": {
+        "observed": 0.003845524995094482,
+        "n_resamples": 1000,
+        "seed": 20260916,
+        "percentile_95_ci": [
+          0.002665986704129793,
+          0.005862097346723123
+        ]
+      },
+      "adaptive_historical_semantic": {
+        "observed": 0.003949324608859876,
+        "n_resamples": 1000,
+        "seed": 20260917,
+        "percentile_95_ci": [
+          0.0031634400253221376,
+          0.0062443322938447446
+        ]
+      }
+    }
+  }
+}

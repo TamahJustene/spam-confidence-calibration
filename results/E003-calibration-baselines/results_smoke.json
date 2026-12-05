@@ -1,0 +1,143 @@
+{
+  "experiment": "E003-calibration-baselines",
+  "base": "E002-distilbert-baseline",
+  "checkpoint": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E002-distilbert-baseline/checkpoints/distilbert-smoke",
+  "predictions": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E002-distilbert-baseline/predictions_smoke.npz",
+  "n_val": 320,
+  "n_test": 800,
+  "seed": 42,
+  "fitted_params": {
+    "temperature": {
+      "temperature": 1.291716425782444
+    },
+    "platt": "fitted",
+    "isotonic": "fitted",
+    "beta": "fitted"
+  },
+  "val_metrics": {
+    "uncalibrated": {
+      "accuracy": 0.971875,
+      "precision": 0.968944099378882,
+      "recall": 0.975,
+      "f1": 0.9719626168224299,
+      "roc_auc": 0.997265625,
+      "ece": 0.021903032061527446,
+      "mce": 0.8911406397819519,
+      "brier": 0.02423211448867227,
+      "nll": 0.09523231791634865
+    },
+    "temperature": {
+      "accuracy": 0.971875,
+      "precision": 0.968944099378882,
+      "recall": 0.975,
+      "f1": 0.9719626168224299,
+      "roc_auc": 0.997265625,
+      "ece": 0.014502684995750624,
+      "mce": 0.8179659249613416,
+      "brier": 0.02285884833390499,
+      "nll": 0.08783216286191872
+    },
+    "platt": {
+      "accuracy": 0.971875,
+      "precision": 0.968944099378882,
+      "recall": 0.975,
+      "f1": 0.9719626168224299,
+      "roc_auc": 0.997265625,
+      "ece": 0.017023122105940584,
+      "mce": 0.7600063912512265,
+      "brier": 0.022226254264519754,
+      "nll": 0.08663823066399484
+    },
+    "isotonic": {
+      "accuracy": 0.98125,
+      "precision": 0.9873417721518988,
+      "recall": 0.975,
+      "f1": 0.9811320754716981,
+      "roc_auc": 0.9981054687500001,
+      "ece": 1.8388068845354155e-17,
+      "mce": 2.220446049250313e-16,
+      "brier": 0.014634063852813853,
+      "nll": 0.04740259814909547
+    },
+    "beta": {
+      "accuracy": 0.971875,
+      "precision": 0.968944099378882,
+      "recall": 0.975,
+      "f1": 0.9719626168224299,
+      "roc_auc": 0.997265625,
+      "ece": 0.013665401747326238,
+      "mce": 0.6992145903961523,
+      "brier": 0.02124488175437544,
+      "nll": 0.08573720976656533
+    }
+  },
+  "test_metrics": {
+    "uncalibrated": {
+      "accuracy": 0.96875,
+      "precision": 0.979539641943734,
+      "recall": 0.9575,
+      "f1": 0.9683944374209861,
+      "roc_auc": 0.99489375,
+      "ece": 0.022908403353940242,
+      "mce": 0.7597668617963791,
+      "brier": 0.026866807817297635,
+      "nll": 0.10917703301646126
+    },
+    "temperature": {
+      "accuracy": 0.96875,
+      "precision": 0.979539641943734,
+      "recall": 0.9575,
+      "f1": 0.9683944374209861,
+      "roc_auc": 0.99489375,
+      "ece": 0.01753838638067798,
+      "mce": 0.6391902122788903,
+      "brier": 0.025733961705569564,
+      "nll": 0.10047140559143258
+    },
+    "platt": {
+      "accuracy": 0.96625,
+      "precision": 0.9794344473007712,
+      "recall": 0.9525,
+      "f1": 0.9657794676806084,
+      "roc_auc": 0.99489375,
+      "ece": 0.024406650178792424,
+      "mce": 0.7171202891646735,
+      "brier": 0.026685372127195336,
+      "nll": 0.10481993584373119
+    },
+    "isotonic": {
+      "accuracy": 0.9625,
+      "precision": 0.9868421052631579,
+      "recall": 0.9375,
+      "f1": 0.9615384615384616,
+      "roc_auc": 0.9882625,
+      "ece": 0.021986464141712337,
+      "mce": 0.6564805641065489,
+      "brier": 0.027928378218372244,
+      "nll": 0.18492518737741478
+    },
+    "beta": {
+      "accuracy": 0.9625,
+      "precision": 0.9792746113989638,
+      "recall": 0.945,
+      "f1": 0.9618320610687023,
+      "roc_auc": 0.99489375,
+      "ece": 0.02357603114459661,
+      "mce": 0.7691000602593305,
+      "brier": 0.028159976239007817,
+      "nll": 0.10890476824644409
+    },
+    "label_smoothing": {
+      "accuracy": 0.96875,
+      "precision": 0.979539641943734,
+      "recall": 0.9575,
+      "f1": 0.9683944374209861,
+      "roc_auc": 0.994,
+      "ece": 0.04616186036262662,
+      "mce": 0.7048644820849101,
+      "brier": 0.025791493647661104,
+      "nll": 0.11715296661124233
+    }
+  },
+  "label_smoothing_note": "training-time; 1-epoch finetune from E002 checkpoint"
+}

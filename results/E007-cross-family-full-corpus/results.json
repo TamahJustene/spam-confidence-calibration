@@ -1,0 +1,193 @@
+{
+  "experiment": "E007-cross-family-full-corpus",
+  "purpose": "E006 protocol for RF and XGBoost to power the Track B cross-family claim.",
+  "data": "/home/tamah/Desktop/Apply /_shared/datasets/phishing-phase1/unified.parquet",
+  "split": {
+    "fit": 28771,
+    "validation": 3197,
+    "test": 7993,
+    "seed": 20260913
+  },
+  "models": {
+    "random_forest": {
+      "model": "random_forest",
+      "metrics": {
+        "uncalibrated": {
+          "accuracy": 0.9806080320280245,
+          "precision": 0.9706411024565608,
+          "recall": 0.9827115559599636,
+          "f1": 0.9766390354182366,
+          "roc_auc": 0.9973517882396832,
+          "pr_auc": 0.9950023620954389,
+          "mcc": 0.9601179214681987,
+          "ece": 0.08958213436757163,
+          "mce": 0.25961240310077516,
+          "brier": 0.029994689102965093,
+          "nll": 0.13838713648737883
+        },
+        "temperature": {
+          "accuracy": 0.9806080320280245,
+          "precision": 0.9706411024565608,
+          "recall": 0.9827115559599636,
+          "f1": 0.9766390354182366,
+          "roc_auc": 0.9973517882396832,
+          "pr_auc": 0.9950023620954389,
+          "mcc": 0.9601179214681987,
+          "ece": 0.005580332329863833,
+          "mce": 0.20282503998102536,
+          "brier": 0.015512656993628934,
+          "nll": 0.0616978998128744
+        },
+        "adaptive_historical_semantic": {
+          "accuracy": 0.9806080320280245,
+          "precision": 0.9706411024565608,
+          "recall": 0.9827115559599636,
+          "f1": 0.9766390354182366,
+          "roc_auc": 0.9975744882421116,
+          "pr_auc": 0.9959703256015269,
+          "mcc": 0.9601179214681987,
+          "ece": 0.005555218539521237,
+          "mce": 0.24134470865841273,
+          "brier": 0.015516938490564463,
+          "nll": 0.05921153780090989
+        }
+      },
+      "temperature": 0.2653662092995765,
+      "adaptive_coefficients": [
+        1.6103081109153567,
+        0.038113958042854175,
+        -3.0
+      ],
+      "paired_bootstrap_adaptive_minus_temperature": {
+        "metric": "ECE15(adaptive) - ECE15(temperature)",
+        "observed_delta": -2.5113790342595407e-05,
+        "n_resamples": 1000,
+        "seed": 20260914,
+        "percentile_95_ci": [
+          -0.0015835023640701773,
+          0.001343280156418758
+        ],
+        "two_sided_sign_fraction": 0.946
+      },
+      "bootstrap_ece": {
+        "uncalibrated": {
+          "observed": 0.08958213436757163,
+          "n_resamples": 1000,
+          "seed": 20260915,
+          "percentile_95_ci": [
+            0.08693104904291257,
+            0.09304322532215688
+          ]
+        },
+        "temperature": {
+          "observed": 0.005580332329863833,
+          "n_resamples": 1000,
+          "seed": 20260916,
+          "percentile_95_ci": [
+            0.005029582303818624,
+            0.00950060275028103
+          ]
+        },
+        "adaptive_historical_semantic": {
+          "observed": 0.005555218539521237,
+          "n_resamples": 1000,
+          "seed": 20260917,
+          "percentile_95_ci": [
+            0.004864429494575475,
+            0.009225735977943518
+          ]
+        }
+      }
+    },
+    "xgboost": {
+      "model": "xgboost",
+      "metrics": {
+        "uncalibrated": {
+          "accuracy": 0.9743525584886776,
+          "precision": 0.9601190476190476,
+          "recall": 0.978465271458902,
+          "f1": 0.9692053477542436,
+          "roc_auc": 0.9970877195158057,
+          "pr_auc": 0.9955662585455802,
+          "mcc": 0.9473587953923458,
+          "ece": 0.027937485589562553,
+          "mce": 0.1715431116836172,
+          "brier": 0.020875157599318447,
+          "nll": 0.08227755739198418
+        },
+        "temperature": {
+          "accuracy": 0.9743525584886776,
+          "precision": 0.9601190476190476,
+          "recall": 0.978465271458902,
+          "f1": 0.9692053477542436,
+          "roc_auc": 0.9970877195158057,
+          "pr_auc": 0.9955662585455802,
+          "mcc": 0.9473587953923458,
+          "ece": 0.00684160493709759,
+          "mce": 0.18885143315256026,
+          "brier": 0.01900506048243096,
+          "nll": 0.0661805605649454
+        },
+        "adaptive_historical_semantic": {
+          "accuracy": 0.9743525584886776,
+          "precision": 0.9601190476190476,
+          "recall": 0.978465271458902,
+          "f1": 0.9692053477542436,
+          "roc_auc": 0.9970302683405854,
+          "pr_auc": 0.995452493048464,
+          "mcc": 0.9473587953923458,
+          "ece": 0.006952342919692217,
+          "mce": 0.26525005185370043,
+          "brier": 0.019044960203013356,
+          "nll": 0.06661740174160315
+        }
+      },
+      "temperature": 0.5794624889707556,
+      "adaptive_coefficients": [
+        -1.6159217236485333,
+        -0.13566565233443426,
+        1.1560723650127127
+      ],
+      "paired_bootstrap_adaptive_minus_temperature": {
+        "metric": "ECE15(adaptive) - ECE15(temperature)",
+        "observed_delta": 0.00011073798259462683,
+        "n_resamples": 1000,
+        "seed": 20260914,
+        "percentile_95_ci": [
+          -0.00082853438682129,
+          0.001231797078643943
+        ],
+        "two_sided_sign_fraction": 0.708
+      },
+      "bootstrap_ece": {
+        "uncalibrated": {
+          "observed": 0.027937485589562553,
+          "n_resamples": 1000,
+          "seed": 20260915,
+          "percentile_95_ci": [
+            0.026339950025583474,
+            0.03170966452014856
+          ]
+        },
+        "temperature": {
+          "observed": 0.00684160493709759,
+          "n_resamples": 1000,
+          "seed": 20260916,
+          "percentile_95_ci": [
+            0.005779456962806776,
+            0.01061641239236056
+          ]
+        },
+        "adaptive_historical_semantic": {
+          "observed": 0.006952342919692217,
+          "n_resamples": 1000,
+          "seed": 20260917,
+          "percentile_95_ci": [
+            0.006012158566008251,
+            0.010759323737008938
+          ]
+        }
+      }
+    }
+  }
+}

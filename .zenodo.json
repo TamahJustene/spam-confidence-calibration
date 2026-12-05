@@ -1,0 +1,32 @@
+{
+  "title": "Confidence Calibration Across Spam-Email Detector Families",
+  "description": "Code, locked experiment results, and held-out prediction archives for Paper SOP-P02: a cross-family empirical study of post-hoc confidence calibration for spam-email detectors (logistic regression, random forest, XGBoost, DistilBERT). Supports independent checking of the null adaptive-versus-Temperature Scaling result via deposited prediction archives. Raw email text is omitted; corpus sources are public (SpamAssassin, Enron, Ling-Spam).",
+  "creators": [
+    {
+      "name": "Nkwagoh Tamah, Justene"
+    },
+    {
+      "name": "Sop Deffo, Lionel Landry"
+    },
+    {
+      "name": "Tagne Fute, Elie"
+    }
+  ],
+  "keywords": [
+    "spam email detection",
+    "confidence calibration",
+    "expected calibration error",
+    "Temperature Scaling",
+    "DistilBERT"
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/TamahJustene/spam-confidence-calibration",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

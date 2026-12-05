@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Confidence Calibration Across Spam-Email Detector Families"
+message: "If you use this software or data, please cite it using the metadata from Zenodo / this CITATION.cff."
+type: software
+authors:
+  - family-names: "Nkwagoh Tamah"
+    given-names: "Justene"
+  - family-names: "Sop Deffo"
+    given-names: "Lionel Landry"
+  - family-names: "Tagne Fute"
+    given-names: "Elie"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-05"
+keywords:
+  - spam email detection
+  - confidence calibration
+  - expected calibration error
+  - Temperature Scaling
+  - DistilBERT
+repository-code: "https://github.com/TamahJustene/spam-confidence-calibration"
