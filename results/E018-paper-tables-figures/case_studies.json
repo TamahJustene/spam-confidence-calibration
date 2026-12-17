@@ -1,0 +1,206 @@
+[
+  {
+    "test_idx": 6744,
+    "source": "SpamAssassin",
+    "label": 0,
+    "xgb_temp_prob": 0.9555636527473561,
+    "xgb_confidence": 0.9555636527473561,
+    "snippet_redacted": "Personalize your Palm OS device",
+    "highlights": {
+      "logistic_regression": [],
+      "xgboost": [
+        {
+          "token": "your",
+          "attr": 0.677232027053833
+        },
+        {
+          "token": "enron",
+          "attr": 0.4592914283275604
+        },
+        {
+          "token": "the",
+          "attr": 0.31151649355888367
+        },
+        {
+          "token": "on",
+          "attr": 0.1421305388212204
+        },
+        {
+          "token": "you",
+          "attr": -0.1317225992679596
+        }
+      ],
+      "distilbert_matched": [
+        {
+          "token": "os",
+          "attr": -0.6081372499465942
+        },
+        {
+          "token": "palm",
+          "attr": -0.38646531105041504
+        },
+        {
+          "token": "personalize",
+          "attr": 0.3059586137533188
+        },
+        {
+          "token": "your",
+          "attr": 0.16287699341773987
+        },
+        {
+          "token": "device",
+          "attr": -0.13843253254890442
+        }
+      ]
+    }
+  },
+  {
+    "test_idx": 7953,
+    "source": "SpamAssassin",
+    "label": 0,
+    "xgb_temp_prob": 0.937406583440879,
+    "xgb_confidence": 0.937406583440879,
+    "snippet_redacted": "This Weeks Movie Trivia Question from All Things New England This is a multi-part message in MIME format. ------=_NextPart_000_0027_01C24A78.6D4710A0 Content-Type: text/plain; charset=\"iso-[NUM]-1\" Content-Transfer-Encoding: quoted-printable Hello Friends! We hope you had",
+    "highlights": {
+      "logistic_regression": [
+        {
+          "token": "20",
+          "attr": 0.38647357324629555
+        },
+        {
+          "token": "our",
+          "attr": 0.36808206864624676
+        },
+        {
+          "token": "to",
+          "attr": -0.2857979109889842
+        },
+        {
+          "token": "you",
+          "attr": 0.20840886623323815
+        },
+        {
+          "token": "questions",
+          "attr": -0.20435604308556876
+        }
+      ],
+      "xgboost": [
+        {
+          "token": "everyone",
+          "attr": -0.6759369969367981
+        },
+        {
+          "token": "enron",
+          "attr": 0.4536485970020294
+        },
+        {
+          "token": "our",
+          "attr": 0.43311187624931335
+        },
+        {
+          "token": "here",
+          "attr": 0.37424445152282715
+        },
+        {
+          "token": "questions",
+          "attr": -0.3598128855228424
+        }
+      ],
+      "distilbert_matched": []
+    }
+  },
+  {
+    "test_idx": 987,
+    "source": "SpamAssassin",
+    "label": 0,
+    "xgb_temp_prob": 0.3777611889643376,
+    "xgb_confidence": 0.6222388110356625,
+    "snippet_redacted": "Eagle: Lieutenant governor's race competitive, unique Berkshire Eagle To unsubscribe, use the link at foot of this page. Breaking NewsLocal Headlines\u2022 Car with young driver said to swerve near police",
+    "highlights": {
+      "logistic_regression": [],
+      "xgboost": [
+        {
+          "token": "life",
+          "attr": 0.7911446690559387
+        },
+        {
+          "token": "body",
+          "attr": 0.6896003484725952
+        },
+        {
+          "token": "sex",
+          "attr": 0.5660032033920288
+        },
+        {
+          "token": "meeting",
+          "attr": -0.5340946316719055
+        },
+        {
+          "token": "writes",
+          "attr": -0.4900274872779846
+        }
+      ],
+      "distilbert_matched": []
+    }
+  },
+  {
+    "test_idx": 5728,
+    "source": "SpamAssassin",
+    "label": 1,
+    "xgb_temp_prob": 0.5529683267154362,
+    "xgb_confidence": 0.5529683267154362,
+    "snippet_redacted": "Re: Want to go on a date?",
+    "highlights": {
+      "logistic_regression": [],
+      "xgboost": [
+        {
+          "token": "the",
+          "attr": 0.4794251620769501
+        },
+        {
+          "token": "enron",
+          "attr": 0.3554714620113373
+        },
+        {
+          "token": "your",
+          "attr": -0.3442341685295105
+        },
+        {
+          "token": "want",
+          "attr": 0.31177181005477905
+        },
+        {
+          "token": "date",
+          "attr": -0.2592252194881439
+        }
+      ],
+      "distilbert_matched": []
+    }
+  },
+  {
+    "test_idx": 1045,
+    "source": "SpamAssassin",
+    "label": 1,
+    "xgb_temp_prob": 0.999657547540301,
+    "xgb_confidence": 0.999657547540301,
+    "snippet_redacted": "Everybody Gets Paid - No Recruiting Needed Everybody gets paid. No recruiting required. Join and reserve a position for free now. Program is 18 weeks old and it's paying. Everybody",
+    "highlights": {
+      "logistic_regression": [],
+      "xgboost": [],
+      "distilbert_matched": []
+    }
+  },
+  {
+    "test_idx": 7445,
+    "source": "SpamAssassin",
+    "label": 0,
+    "xgb_temp_prob": 0.005704496497088244,
+    "xgb_confidence": 0.9942955035029117,
+    "snippet_redacted": "[ILUG] [OT] Renaming Cookies Hi All, Does anyone know if it is possible to just rename the cookie files, as in [EMAIL] -> [EMAIL]? If so, what's the easiest way",
+    "highlights": {
+      "logistic_regression": [],
+      "xgboost": [],
+      "distilbert_matched": []
+    }
+  }
+]

@@ -1,0 +1,132 @@
+{
+  "experiment": "E013-residual-error-diagnosis",
+  "purpose": "Test whether residual calibration error after TS is predictable from u, s, length, source.",
+  "seed_bootstrap": 20260915,
+  "seed_cv": 20260916,
+  "source_mapping": "Assassin+SpamAssassin -> SpamAssassin; Ling -> Ling-Spam; Enron unchanged",
+  "dropped_subgroups": [],
+  "alerts": [
+    "ALERT random_forest: delta CI excludes 0 for u+s+n_words (0.0021308, 0.00996886)"
+  ],
+  "stop_and_ask_sop": true,
+  "residual_summary": [
+    {
+      "family": "logistic_regression",
+      "covariates": "u+s+interactions",
+      "loss_base": 0.052633990170051194,
+      "loss_extended": 0.05252464732384986,
+      "delta": 0.00010934284620134429,
+      "delta_ci_low": -0.001959309487227326,
+      "delta_ci_high": 0.0015728372060950576,
+      "ci_excludes_zero": false,
+      "log_loss_base_sklearn": 0.052633990170051194,
+      "log_loss_extended_sklearn": 0.05252464732384986,
+      "spearman_u_s": 0.6070959731399439,
+      "spearman_u_s_pvalue": 0.0
+    },
+    {
+      "family": "logistic_regression",
+      "covariates": "u+s+n_words+interactions",
+      "loss_base": 0.052633990170051194,
+      "loss_extended": 0.05203347914174409,
+      "delta": 0.0006005110283071077,
+      "delta_ci_low": -0.0014204718934483728,
+      "delta_ci_high": 0.002220183427463715,
+      "ci_excludes_zero": false,
+      "log_loss_base_sklearn": 0.052633990170051194,
+      "log_loss_extended_sklearn": 0.05203347914174409,
+      "spearman_u_s": 0.6070959731399439,
+      "spearman_u_s_pvalue": 0.0
+    },
+    {
+      "family": "random_forest",
+      "covariates": "u+s+interactions",
+      "loss_base": 0.0597503434388533,
+      "loss_extended": 0.058027408645944585,
+      "delta": 0.001722934792908699,
+      "delta_ci_low": -0.00028414963882542776,
+      "delta_ci_high": 0.004823071207402689,
+      "ci_excludes_zero": false,
+      "log_loss_base_sklearn": 0.0597503434388533,
+      "log_loss_extended_sklearn": 0.058027408645944585,
+      "spearman_u_s": 0.6417524783579427,
+      "spearman_u_s_pvalue": 0.0
+    },
+    {
+      "family": "random_forest",
+      "covariates": "u+s+n_words+interactions",
+      "loss_base": 0.0597503434388533,
+      "loss_extended": 0.05392377869160931,
+      "delta": 0.005826564747243981,
+      "delta_ci_low": 0.002130802568491582,
+      "delta_ci_high": 0.009968855593259652,
+      "ci_excludes_zero": true,
+      "log_loss_base_sklearn": 0.0597503434388533,
+      "log_loss_extended_sklearn": 0.05392377869160931,
+      "spearman_u_s": 0.6417524783579427,
+      "spearman_u_s_pvalue": 0.0
+    },
+    {
+      "family": "xgboost",
+      "covariates": "u+s+interactions",
+      "loss_base": 0.06538729838859343,
+      "loss_extended": 0.06532887564066064,
+      "delta": 5.842274793278405e-05,
+      "delta_ci_low": -0.0009029390016326011,
+      "delta_ci_high": 0.0008501940319300228,
+      "ci_excludes_zero": false,
+      "log_loss_base_sklearn": 0.06538729838859343,
+      "log_loss_extended_sklearn": 0.06532887564066064,
+      "spearman_u_s": 0.40862884266502536,
+      "spearman_u_s_pvalue": 0.0
+    },
+    {
+      "family": "xgboost",
+      "covariates": "u+s+n_words+interactions",
+      "loss_base": 0.06538729838859343,
+      "loss_extended": 0.06458070550381748,
+      "delta": 0.0008065928847759646,
+      "delta_ci_low": -0.0005643695113166907,
+      "delta_ci_high": 0.002093386049539818,
+      "ci_excludes_zero": false,
+      "log_loss_base_sklearn": 0.06538729838859343,
+      "log_loss_extended_sklearn": 0.06458070550381748,
+      "spearman_u_s": 0.40862884266502536,
+      "spearman_u_s_pvalue": 0.0
+    },
+    {
+      "family": "distilbert_matched",
+      "covariates": "u+s+interactions",
+      "loss_base": 0.029227437238785424,
+      "loss_extended": 0.029125589256444564,
+      "delta": 0.00010184798234085977,
+      "delta_ci_low": -0.004324949235932571,
+      "delta_ci_high": 0.0036211288663017937,
+      "ci_excludes_zero": false,
+      "log_loss_base_sklearn": 0.029227437238785424,
+      "log_loss_extended_sklearn": 0.029125589256444564,
+      "spearman_u_s": 0.41139832734634707,
+      "spearman_u_s_pvalue": 0.0
+    },
+    {
+      "family": "distilbert_matched",
+      "covariates": "u+s+n_words+interactions",
+      "loss_base": 0.029227437238785424,
+      "loss_extended": 0.029397391110634864,
+      "delta": -0.00016995387184944174,
+      "delta_ci_low": -0.004615417070714259,
+      "delta_ci_high": 0.0032868907745828065,
+      "ci_excludes_zero": false,
+      "log_loss_base_sklearn": 0.029227437238785424,
+      "log_loss_extended_sklearn": 0.029397391110634864,
+      "spearman_u_s": 0.41139832734634707,
+      "spearman_u_s_pvalue": 0.0
+    }
+  ],
+  "outputs": [
+    "table_XAI2_subgroup_gaps.csv",
+    "table_XAI3_residual_information.csv",
+    "Fig_XAI3_subgroup_gaps.png",
+    "dropped_subgroups.csv"
+  ]
+}

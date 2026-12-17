@@ -1,0 +1,7 @@
+{
+  "experiment": "E011-xai-plan",
+  "purpose": "Reproduction gate + preregistration before XAI experiments E012\u2013E018.",
+  "status": "PASS",
+  "n_assertions": 15,
+  "n_passed": 15
+}

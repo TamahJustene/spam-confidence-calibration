@@ -1,0 +1,10 @@
+{
+  "experiment": "E015-shortcut-features",
+  "vocab_size": 41666,
+  "n_source_specific": 2949,
+  "baseline_share": 0.07077713243411894,
+  "outputs": [
+    "table_XAI5_feature_audit.csv",
+    "table_XAI6_source_specific_share.csv"
+  ]
+}

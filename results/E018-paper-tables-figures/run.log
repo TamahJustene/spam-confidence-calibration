@@ -1,0 +1,16 @@
+2026-12-17 12:38:16,721 INFO copy table_XAI1_miscalibration_direction.csv -> True
+2026-12-17 12:38:16,724 INFO copy table_XAI2_subgroup_gaps.csv -> True
+2026-12-17 12:38:16,726 INFO copy table_XAI3_residual_information.csv -> True
+2026-12-17 12:38:16,728 INFO copy table_XAI4_global_top_features.csv -> True
+2026-12-17 12:38:16,730 INFO copy table_XAI5_feature_audit.csv -> True
+2026-12-17 12:38:16,732 INFO copy table_XAI6_source_specific_share.csv -> True
+2026-12-17 12:38:16,733 INFO copy table_XAI7_faithfulness.csv -> True
+2026-12-17 12:38:16,738 INFO copy Fig_XAI1_reliability_diagrams.png -> True
+2026-12-17 12:38:16,743 INFO copy Fig_XAI2_confidence_histograms.png -> True
+2026-12-17 12:38:16,747 INFO copy Fig_XAI3_subgroup_gaps.png -> True
+2026-12-17 12:38:16,752 INFO copy Fig_XAI4_top_features.png -> True
+2026-12-17 12:38:16,759 INFO copy Fig_XAI5_concentration_vs_confidence.png -> True
+2026-12-17 12:38:16,759 INFO copy Fig_XAI6_deletion_curves.png -> True
+2026-12-17 12:38:16,760 INFO copy table_XAI4b_distilbert_top_words.csv -> True
+2026-12-17 12:38:16,760 INFO copy Fig_XAI4b_distilbert_top_words.png -> True
+2026-12-17 12:38:18,269 INFO E018 complete

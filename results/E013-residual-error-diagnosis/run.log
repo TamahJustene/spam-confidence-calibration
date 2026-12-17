@@ -1,0 +1,10 @@
+2026-12-16 14:08:12,900 INFO Family logistic_regression
+2026-12-16 14:08:14,201 INFO logistic_regression delta_us=0.000109343 CI[-0.00195931, 0.00157284] excludes0=False; spearman(u,s)=0.6071
+2026-12-16 14:08:14,202 INFO Family random_forest
+2026-12-16 14:08:15,136 WARNING ALERT random_forest: delta CI excludes 0 for u+s+n_words (0.0021308, 0.00996886)
+2026-12-16 14:08:15,137 INFO random_forest delta_us=0.00172293 CI[-0.00028415, 0.00482307] excludes0=False; spearman(u,s)=0.6418
+2026-12-16 14:08:15,137 INFO Family xgboost
+2026-12-16 14:08:15,825 INFO xgboost delta_us=5.84227e-05 CI[-0.000902939, 0.000850194] excludes0=False; spearman(u,s)=0.4086
+2026-12-16 14:08:15,825 INFO Family distilbert_matched
+2026-12-16 14:08:16,517 INFO distilbert_matched delta_us=0.000101848 CI[-0.00432495, 0.00362113] excludes0=False; spearman(u,s)=0.4114
+2026-12-16 14:08:17,439 INFO E013 complete; stop_and_ask_sop=True

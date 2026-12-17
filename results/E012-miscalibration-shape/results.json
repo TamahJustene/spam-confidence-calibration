@@ -1,0 +1,123 @@
+{
+  "experiment": "E012-miscalibration-shape",
+  "purpose": "Direction and shape of miscalibration; global scale/shift vs residual structure.",
+  "seed_bootstrap": 20260915,
+  "acceptance_ece_4dp": {
+    "logistic_regression": {
+      "ECE_uncal": 0.05670150249613589,
+      "ECE_temp": 0.008028475639867909,
+      "locked_uncal": 0.0567,
+      "locked_temp": 0.008,
+      "pass": true
+    },
+    "random_forest": {
+      "ECE_uncal": 0.08958213436757163,
+      "ECE_temp": 0.005580332329863833,
+      "locked_uncal": 0.0896,
+      "locked_temp": 0.0056,
+      "pass": true
+    },
+    "xgboost": {
+      "ECE_uncal": 0.027937485589562553,
+      "ECE_temp": 0.00684160493709759,
+      "locked_uncal": 0.0279,
+      "locked_temp": 0.0068,
+      "pass": true
+    },
+    "distilbert_matched": {
+      "ECE_uncal": 0.006994560172856,
+      "ECE_temp": 0.003845524995094482,
+      "locked_uncal": 0.007,
+      "locked_temp": 0.0038,
+      "pass": true
+    }
+  },
+  "summary": [
+    {
+      "family": "logistic_regression",
+      "T": 0.4110372246530321,
+      "a": 2.4905113366342366,
+      "b": -0.42770253253446217,
+      "OCI_uncal": -0.05552069182097141,
+      "OCI_ci_low": -0.058397222698855805,
+      "OCI_ci_high": -0.05269226881875953,
+      "OCI_temp": -8.268259726285088e-05,
+      "OCI_temp_ci_low": -0.0027126221872812773,
+      "OCI_temp_ci_high": 0.0025935482290664696,
+      "ECE_uncal": 0.05670150249613589,
+      "ECE_temp": 0.008028475639867909,
+      "ECE_after_ab_fit": 0.004914872859885297,
+      "ECE_removed_by_TS": 0.04867302685626798,
+      "ECE_removed_by_ab": 0.051786629636250595,
+      "frac_ECE_removed_by_TS": 0.8584080617543594,
+      "frac_ECE_removed_by_ab": 0.9133202359104993,
+      "reading_a": "underconfident_logits"
+    },
+    {
+      "family": "random_forest",
+      "T": 0.2653662092995765,
+      "a": 3.765661170493235,
+      "b": 0.04123266110217386,
+      "OCI_uncal": -0.09030911860377822,
+      "OCI_ci_low": -0.093560823123358,
+      "OCI_ci_high": -0.08719189037595383,
+      "OCI_temp": 0.0018956693478361375,
+      "OCI_temp_ci_low": -0.0006376727237065393,
+      "OCI_temp_ci_high": 0.004606349120767108,
+      "ECE_uncal": 0.08958213436757163,
+      "ECE_temp": 0.005580332329863833,
+      "ECE_after_ab_fit": 0.005703206117049709,
+      "ECE_removed_by_TS": 0.0840018020377078,
+      "ECE_removed_by_ab": 0.08387892825052193,
+      "frac_ECE_removed_by_TS": 0.9377070844621013,
+      "frac_ECE_removed_by_ab": 0.9363354517358514,
+      "reading_a": "underconfident_logits"
+    },
+    {
+      "family": "xgboost",
+      "T": 0.5794624889707556,
+      "a": 1.756847337271427,
+      "b": -0.2079595616187642,
+      "OCI_uncal": -0.02726066662295057,
+      "OCI_ci_low": -0.030290974302631408,
+      "OCI_ci_high": -0.0242580577813912,
+      "OCI_temp": 0.0008312256202708257,
+      "OCI_temp_ci_low": -0.0020579134979970106,
+      "OCI_temp_ci_high": 0.0036093335249723934,
+      "ECE_uncal": 0.027937485589562553,
+      "ECE_temp": 0.00684160493709759,
+      "ECE_after_ab_fit": 0.004638676021901492,
+      "ECE_removed_by_TS": 0.02109588065246496,
+      "ECE_removed_by_ab": 0.02329880956766106,
+      "frac_ECE_removed_by_TS": 0.7551102115054471,
+      "frac_ECE_removed_by_ab": 0.8339622938853702,
+      "reading_a": "underconfident_logits"
+    },
+    {
+      "family": "distilbert_matched",
+      "T": 1.525844905713439,
+      "a": 0.677485231034114,
+      "b": 0.629060849284684,
+      "OCI_uncal": 0.006154737424451495,
+      "OCI_ci_low": 0.0044257208040591745,
+      "OCI_ci_high": 0.008139889841379196,
+      "OCI_temp": 0.002458830566012371,
+      "OCI_temp_ci_low": 0.0007617737762456777,
+      "OCI_temp_ci_high": 0.004419747206562477,
+      "ECE_uncal": 0.006994560172856,
+      "ECE_temp": 0.003845524995094482,
+      "ECE_after_ab_fit": 0.0033891000790588887,
+      "ECE_removed_by_TS": 0.003149035177761518,
+      "ECE_removed_by_ab": 0.003605460093797111,
+      "frac_ECE_removed_by_TS": 0.45021203620237243,
+      "frac_ECE_removed_by_ab": 0.515466305914263,
+      "reading_a": "overconfident_logits"
+    }
+  ],
+  "outputs": [
+    "table_XAI1_miscalibration_direction.csv",
+    "table_XAI1_reliability_bins.csv",
+    "Fig_XAI1_reliability_diagrams.png",
+    "Fig_XAI2_confidence_histograms.png"
+  ]
+}

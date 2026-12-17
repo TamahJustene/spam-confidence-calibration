@@ -1,0 +1,61 @@
+family,rank,feature,mean_attribution,direction,manual_label,is_source_specific
+logistic_regression,1,the,-0.3066265369092624,ham,content_word,False
+logistic_regression,2,you,0.1918403692462141,spam,content_word,False
+logistic_regression,3,to,-0.166032560921208,ham,header_or_formatting,False
+logistic_regression,4,your,0.156848094615611,spam,content_word,False
+logistic_regression,5,enron,-0.1287694171944396,ham,content_word,True
+logistic_regression,6,on,-0.0826147918550877,ham,unsure,False
+logistic_regression,7,that,-0.0680363508579503,ham,content_word,False
+logistic_regression,8,our,0.0620447242011818,spam,content_word,False
+logistic_regression,9,and,0.0578514507576186,spam,content_word,False
+logistic_regression,10,for,-0.0562748017155864,ham,content_word,False
+logistic_regression,11,no,0.0473579420031335,spam,unsure,False
+logistic_regression,12,here,0.0447449209716848,spam,content_word,False
+logistic_regression,13,vince,-0.0319208623856875,ham,content_word,True
+logistic_regression,14,ect,-0.0315216719248205,ham,content_word,True
+logistic_regression,15,of,-0.0309192433443397,ham,unsure,False
+logistic_regression,16,thanks,-0.0306394591643658,ham,content_word,False
+logistic_regression,17,will,-0.03002814241775,ham,content_word,False
+logistic_regression,18,if,-0.029598355484311,ham,unsure,False
+logistic_regression,19,2001,-0.0284551859312852,ham,content_word,True
+logistic_regression,20,2002,-0.0272691052770463,ham,content_word,False
+random_forest,1,list of,3.7969796566967e+86,spam,content_word,False
+random_forest,2,non,5.04935466468993e+87,spam,content_word,False
+random_forest,3,has been,-1.4204389756650833e+87,ham,content_word,False
+random_forest,4,fyi,1.3092599848089697e+87,spam,content_word,True
+random_forest,5,customer service,-2.711868311390461e+87,ham,content_word,False
+random_forest,6,march,-1.87179634055142e+87,ham,content_word,False
+random_forest,7,1d,5.458454053301181e+87,spam,content_word,True
+random_forest,8,razor users,4.3860337194629136e+87,spam,content_word,True
+random_forest,9,summary,2.9157036373591727e+87,spam,content_word,False
+random_forest,10,spreadsheet,3.5310690244907954e+85,spam,content_word,True
+random_forest,11,the above,4.411054591880782e+87,spam,content_word,False
+random_forest,12,please contact,3.6282714707401762e+87,spam,content_word,False
+random_forest,13,volumes,4.136284331809319e+87,spam,content_word,True
+random_forest,14,congratulations,8.871486167940229e+86,spam,content_word,False
+random_forest,15,teledyn com,-2.5314325345518796e+86,ham,content_word,True
+random_forest,16,therein,2.7284556973597416e+87,spam,content_word,True
+random_forest,17,attached is,3.0153071930747023e+87,spam,content_word,True
+random_forest,18,fuels cotton,-1.1650977179876976e+87,ham,content_word,True
+random_forest,19,also be,3.6226936803372314e+87,spam,content_word,False
+random_forest,20,sep 2002,3.926241089626763e+87,spam,content_word,False
+xgboost,1,enron,-0.0696314603686332,ham,content_word,True
+xgboost,2,your,-0.0240725562050938,ham,content_word,False
+xgboost,3,you,-0.0036465016151778,ham,content_word,False
+xgboost,4,the,-0.0112901207930262,ham,content_word,False
+xgboost,5,re,-0.0310583889561239,ham,header_or_formatting,False
+xgboost,6,vince,-0.0912316388133913,ham,content_word,True
+xgboost,7,our,0.0105195774741005,spam,content_word,False
+xgboost,8,thanks,-0.0221607664767652,ham,content_word,False
+xgboost,9,2002,-0.0267765231023076,ham,content_word,False
+xgboost,10,date,-0.0211085305716842,ham,header_or_formatting,False
+xgboost,11,attached,-0.0298235250012949,ham,content_word,True
+xgboost,12,2001,-0.0427969926875084,ham,content_word,True
+xgboost,13,no,0.0024048564364202,spam,unsure,False
+xgboost,14,here,-0.0093718648590147,ham,content_word,False
+xgboost,15,on,-0.0164730044594034,ham,unsure,False
+xgboost,16,listinfo,-0.0035805987245403,ham,content_word,True
+xgboost,17,2005,0.0177945698983967,spam,content_word,True
+xgboost,18,money,-0.0047262457348406,ham,content_word,False
+xgboost,19,pm,-0.0331651424588635,ham,unsure,True
+xgboost,20,file,-0.0371829830678179,ham,content_word,False

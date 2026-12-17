@@ -1,0 +1,8 @@
+2026-12-16 13:26:13,831 INFO Loading /home/tamah/Desktop/Apply /_shared/datasets/phishing-phase1/unified.parquet
+2026-12-16 13:26:15,266 INFO Columns: ['text', 'label', 'dataset_name', 'split_hint']
+2026-12-16 13:26:15,269 INFO dataset_name counts: {'Enron': 29765, 'Assassin': 4134, 'SpamAssassin': 3204, 'Ling': 2858}
+2026-12-16 13:26:15,653 INFO Fitting logistic_regression
+2026-12-16 13:26:39,061 INFO Fitting random_forest
+2026-12-16 13:27:21,785 INFO Fitting xgboost
+2026-12-16 13:30:54,049 INFO Rescoring DistilBERT from /home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/checkpoints/distilbert-e006-fit
+2026-12-16 13:56:39,271 INFO E011 status=PASS (15 assertions)

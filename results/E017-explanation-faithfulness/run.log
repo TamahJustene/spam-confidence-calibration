@@ -1,0 +1,5 @@
+2026-12-17 12:26:56,458 INFO Faithfulness logistic_regression
+2026-12-17 12:27:34,588 INFO Faithfulness random_forest
+2026-12-17 12:30:05,749 INFO Faithfulness xgboost
+2026-12-17 12:30:50,387 INFO Faithfulness distilbert_matched
+2026-12-17 12:38:15,174 INFO E017 complete

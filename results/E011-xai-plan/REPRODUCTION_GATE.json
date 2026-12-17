@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "seed": 20260913,
+  "columns": [
+    "text",
+    "label",
+    "dataset_name",
+    "split_hint"
+  ],
+  "dataset_name_counts": {
+    "Enron": 29765,
+    "Assassin": 4134,
+    "SpamAssassin": 3204,
+    "Ling": 2858
+  },
+  "source_column": "dataset_name",
+  "source_note": "Values include Enron, Assassin, SpamAssassin, Ling (SpamAssassin appears under two labels).",
+  "split": {
+    "fit": 28771,
+    "val": 3197,
+    "test": 7993
+  },
+  "checkpoint": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/checkpoints/distilbert-e006-fit",
+  "refit_temperatures": {
+    "logistic_regression": 0.4110372246530321,
+    "random_forest": 0.2653662112655725,
+    "xgboost": 0.5794624889707556,
+    "distilbert_matched": 1.525844905713439
+  },
+  "assertions": [
+    {
+      "name": "split_sizes",
+      "pass": true,
+      "fit": 28771,
+      "val": 3197,
+      "test": 7993,
+      "expected": [
+        28771,
+        3197,
+        7993
+      ]
+    },
+    {
+      "name": "index_split_y_matches_make_split",
+      "pass": true,
+      "n_mismatch": 0
+    },
+    {
+      "name": "index_split_text_matches_make_split",
+      "pass": true,
+      "n_mismatch": 0
+    },
+    {
+      "name": "y_test_equals_archive_logistic_regression",
+      "pass": true,
+      "n": 7993,
+      "n_mismatch": 0,
+      "archive": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E008-distilbert-rescore-lr-confound/heldout_predictions_lr_fit28771.npz"
+    },
+    {
+      "name": "y_test_equals_archive_random_forest",
+      "pass": true,
+      "n": 7993,
+      "n_mismatch": 0,
+      "archive": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E007-cross-family-full-corpus/heldout_predictions_random_forest.npz"
+    },
+    {
+      "name": "y_test_equals_archive_xgboost",
+      "pass": true,
+      "n": 7993,
+      "n_mismatch": 0,
+      "archive": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E007-cross-family-full-corpus/heldout_predictions_xgboost.npz"
+    },
+    {
+      "name": "y_test_equals_archive_distilbert_matched",
+      "pass": true,
+      "n": 7993,
+      "n_mismatch": 0,
+      "archive": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/heldout_predictions_distilbert.npz"
+    },
+    {
+      "name": "uncalibrated_probs_match_logistic_regression",
+      "pass": true,
+      "max_abs_diff": 0.0,
+      "tol": 1e-05
+    },
+    {
+      "name": "temperature_match_logistic_regression",
+      "pass": true,
+      "refit_T": 0.4110372246530321,
+      "stored_T": 0.4110372246530321,
+      "tol": 0.0001
+    },
+    {
+      "name": "uncalibrated_probs_match_random_forest",
+      "pass": true,
+      "max_abs_diff": 0.0,
+      "tol": 1e-05
+    },
+    {
+      "name": "temperature_match_random_forest",
+      "pass": true,
+      "refit_T": 0.2653662112655725,
+      "stored_T": 0.2653662092995765,
+      "tol": 0.0001
+    },
+    {
+      "name": "uncalibrated_probs_match_xgboost",
+      "pass": true,
+      "max_abs_diff": 0.0,
+      "tol": 1e-05
+    },
+    {
+      "name": "temperature_match_xgboost",
+      "pass": true,
+      "refit_T": 0.5794624889707556,
+      "stored_T": 0.5794624889707556,
+      "tol": 0.0001
+    },
+    {
+      "name": "uncalibrated_probs_match_distilbert_matched",
+      "pass": true,
+      "max_abs_diff": 0.0,
+      "tol": 0.001,
+      "checkpoint": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/checkpoints/distilbert-e006-fit"
+    },
+    {
+      "name": "temperature_match_distilbert_matched",
+      "pass": true,
+      "refit_T": 1.525844905713439,
+      "stored_T": 1.525844905713439,
+      "tol": 0.0001
+    }
+  ],
+  "cache_files": [
+    "pipeline_logistic_regression.joblib",
+    "pipeline_random_forest.joblib",
+    "pipeline_xgboost.joblib",
+    "semantic_feature_extractor.joblib",
+    "test_context.parquet",
+    "val_context.parquet",
+    "split_indices.npz",
+    "stored_temperatures.json"
+  ]
+}

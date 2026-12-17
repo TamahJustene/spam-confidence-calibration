@@ -1,0 +1,21 @@
+{
+  "experiment": "E018-paper-tables-figures",
+  "present": {
+    "table_XAI1_miscalibration_direction.csv": true,
+    "table_XAI2_subgroup_gaps.csv": true,
+    "table_XAI3_residual_information.csv": true,
+    "table_XAI4_global_top_features.csv": true,
+    "table_XAI5_feature_audit.csv": true,
+    "table_XAI6_source_specific_share.csv": true,
+    "table_XAI7_faithfulness.csv": true,
+    "Fig_XAI1_reliability_diagrams.png": true,
+    "Fig_XAI2_confidence_histograms.png": true,
+    "Fig_XAI3_subgroup_gaps.png": true,
+    "Fig_XAI4_top_features.png": true,
+    "Fig_XAI5_concentration_vs_confidence.png": true,
+    "Fig_XAI6_deletion_curves.png": true,
+    "table_XAI4b_distilbert_top_words.csv": true,
+    "Fig_XAI4b_distilbert_top_words.png": true
+  },
+  "n_cases": 6
+}
