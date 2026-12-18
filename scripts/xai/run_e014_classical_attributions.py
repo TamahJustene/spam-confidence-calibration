@@ -98,13 +98,12 @@ def build_explain_sets(test: pd.DataFrame, cache: Path, log: logging.Logger) -> 
             len(unc_pool),
         )
 
-    # RF TreeExplainer timed ~17s/email (>3s threshold). Use a tighter
-    # reduction so the Day-8 pipeline can finish on CPU.
+    # Interventional RF TreeSHAP is ~0.5s/email after A5 fix; keep ≥100 random.
     sets["rf_reduction"] = {
         "applied": True,
-        "S_rand_size": 80,
-        "other_size": 40,
-        "reason": "TreeExplainer ~17s/email on RF (>3s threshold); further reduced for CPU wall-time",
+        "S_rand_size": 150,
+        "other_size": 100,
+        "reason": "Interventional TreeSHAP (~0.5s/email); ≥100 random emails per Sop A5",
     }
     dump_json(path, sets)
     return sets
@@ -138,15 +137,24 @@ def xgb_attributions(pipe, texts: list[str]) -> tuple[np.ndarray, np.ndarray]:
 def rf_attributions(
     pipe,
     texts: list[str],
+    background_texts: list[str],
     log: logging.Logger,
     *,
     checkpoint: Path | None = None,
     need_indices: list[int] | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
+    """Interventional TreeSHAP on spam-class probability (A5-validated)."""
     vec = pipe.named_steps["tfidf"]
     clf = pipe.named_steps["clf"]
     feat = np.asarray(vec.get_feature_names_out())
-    explainer = shap.TreeExplainer(clf, feature_perturbation="tree_path_dependent")
+    bg = vec.transform(background_texts).toarray().astype(np.float64)
+    log.info("RF TreeSHAP interventional background n=%d dtype=%s", bg.shape[0], bg.dtype)
+    explainer = shap.TreeExplainer(
+        clf,
+        data=bg,
+        feature_perturbation="interventional",
+        model_output="probability",
+    )
     chunk = 20
     parts: list[np.ndarray] = []
     start0 = 0
@@ -154,20 +162,21 @@ def rf_attributions(
     if checkpoint is not None and checkpoint.exists() and need_indices is not None:
         blob = np.load(checkpoint, allow_pickle=True)
         cached_need = [int(i) for i in blob["indices"]]
-        if cached_need == list(need_indices):
+        if cached_need == list(need_indices) and str(blob.get("method", "")) == "interventional_probability":
             parts = [blob["attributions"]]
             start0 = int(blob["n_done"])
             log.info("Resuming RF SHAP from checkpoint n_done=%d", start0)
         else:
-            log.info("RF checkpoint index mismatch; starting fresh")
+            log.info("RF checkpoint mismatch/method stale; starting fresh")
+            checkpoint.unlink()
     for start in range(start0, len(texts), chunk):
         batch = texts[start : start + chunk]
-        X = vec.transform(batch).toarray()
-        sv = explainer.shap_values(X, check_additivity=False)
-        sv = np.asarray(sv)
+        X = vec.transform(batch).toarray().astype(np.float64)
+        sv = explainer.shap_values(X, check_additivity=True)
+        sv = np.asarray(sv, dtype=float)
         if sv.ndim == 3:
             sv = sv[:, :, 1]
-        parts.append(sv.astype(float))
+        parts.append(sv)
         done = min(start + chunk, len(texts))
         attrs_so_far = np.vstack(parts)
         if checkpoint is not None and need_indices is not None:
@@ -177,6 +186,7 @@ def rf_attributions(
                 attributions=attrs_so_far,
                 feature_names=feat,
                 n_done=np.asarray([done]),
+                method=np.asarray(["interventional_probability"]),
             )
         log.info(
             "RF SHAP progress %d/%d (%.1fs elapsed, %.2fs/email)",
@@ -187,10 +197,11 @@ def rf_attributions(
         )
     attrs = np.vstack(parts)
     log.info(
-        "RF SHAP n=%d elapsed=%.1fs (%.2fs/email)",
+        "RF SHAP n=%d elapsed=%.1fs (%.2fs/email) absmax=%.4g",
         len(texts),
         time.time() - t0,
         (time.time() - t0) / max(len(texts), 1),
+        float(np.max(np.abs(attrs))),
     )
     return attrs, feat
 def summarize_email_attrs(attrs: np.ndarray, feature_names: np.ndarray) -> list[dict]:
@@ -304,9 +315,20 @@ def main() -> int:
                     attrs, feat = xgb_attributions(pipelines[fam], texts)
                 else:
                     ckpt = cache / "attrs_random_forest.partial.npz"
+                    # Background: 100 stratified-ish emails from S_rand (not the explained set).
+                    bg_pool = [i for i in sets["S_rand"] if i not in set(need)]
+                    if len(bg_pool) < 50:
+                        bg_pool = list(sets["S_rand"])
+                    rng_bg = np.random.default_rng(SEED_EXPLAIN_SETS)
+                    bg_idx = sorted(
+                        int(i)
+                        for i in rng_bg.choice(bg_pool, size=min(100, len(bg_pool)), replace=False)
+                    )
+                    bg_texts = [texts_all[i] for i in bg_idx]
                     attrs, feat = rf_attributions(
                         pipelines[fam],
                         texts,
+                        bg_texts,
                         log,
                         checkpoint=ckpt,
                         need_indices=need,
@@ -318,6 +340,9 @@ def main() -> int:
                     indices=np.asarray(need),
                     attributions=attrs,
                     feature_names=feat,
+                    method=np.asarray(
+                        ["interventional_probability"] if fam == "random_forest" else ["native"]
+                    ),
                 )
 
             idx_map = {global_i: local_i for local_i, global_i in enumerate(need)}
@@ -349,15 +374,31 @@ def main() -> int:
                         "confidence": float(conf[gi]),
                     }
                 )
-            rho, pval = spearmanr(c5_rand, conf[s_rand])
+            c5_arr = np.asarray(c5_rand, dtype=float)
+            conf_arr = conf[np.asarray(s_rand)]
+            finite = np.isfinite(c5_arr) & np.isfinite(conf_arr)
+            n_dropped_nan = int((~finite).sum())
+            if n_dropped_nan:
+                log.info(
+                    "%s: dropping %d S_rand emails with non-finite C5 before Spearman "
+                    "(usually all-zero attribution rows)",
+                    fam,
+                    n_dropped_nan,
+                )
+            c5_fin = c5_arr[finite]
+            conf_fin = conf_arr[finite]
+            if len(c5_fin) >= 3:
+                rho, pval = spearmanr(c5_fin, conf_fin)
+            else:
+                rho, pval = np.nan, np.nan
             # bootstrap CI for spearman
             rng = np.random.default_rng(SEED_BOOTSTRAP_XAI)
             boots = []
-            c5_arr = np.asarray(c5_rand, dtype=float)
-            conf_arr = conf[s_rand]
             for _ in range(1000):
-                b = rng.integers(0, len(c5_arr), size=len(c5_arr))
-                r, _ = spearmanr(c5_arr[b], conf_arr[b])
+                if len(c5_fin) == 0:
+                    break
+                b = rng.integers(0, len(c5_fin), size=len(c5_fin))
+                r, _ = spearmanr(c5_fin[b], conf_fin[b])
                 if np.isfinite(r):
                     boots.append(r)
             lo, hi = np.quantile(boots, [0.025, 0.975]) if boots else (np.nan, np.nan)
@@ -391,6 +432,8 @@ def main() -> int:
             row = {
                 "family": fam,
                 "n_S_rand": len(s_rand),
+                "n_S_rand_spearman": int(finite.sum()),
+                "n_S_rand_dropped_nan_c5": n_dropped_nan,
                 "n_S_conf_err": len(s_err),
                 "n_S_conf_ok": len(s_ok),
                 "spearman_C5_confidence": float(rho) if rho == rho else np.nan,
@@ -495,7 +538,8 @@ Identify which TF-IDF features LR, RF and XGBoost rely on, and whether confident
 - Explanation sets drawn once (seed 20260914) and cached in `xai_cache/explain_sets.json`.
 - LR: exact `coef_j * x_j` logit contributions.
 - XGBoost: `shap.TreeExplainer(..., model_output="raw")`.
-- RF: `shap.TreeExplainer` on spam-class probability. Timed >3s/email, so S_rand reduced to 300 and other sets to 100.
+- RF: interventional `TreeExplainer` with `model_output="probability"`, `check_additivity=True`, class-1 axis, dense float64 (A5 fix). ≥100 random emails.
+- Spearman(C5, confidence) drops emails with non-finite C5 (all-zero attribution rows) and reports n dropped.
 - Attributions explain the uncalibrated margin; Temperature Scaling only rescales logits by 1/T, so feature rankings do not change.
 
 ## Command

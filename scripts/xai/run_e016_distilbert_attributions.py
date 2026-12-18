@@ -72,11 +72,18 @@ def main() -> int:
         sets = load_json(cache / "explain_sets.json")
         fam = "distilbert_matched"
         fam_sets = sets["families"][fam]
-        # Start from a CPU-safe subset; timing probe may shrink further.
-        s_rand = list(sets["S_rand"])[:60]
-        s_ok = list(fam_sets["S_conf_ok"])[:25]
-        s_unc = list(fam_sets["S_unc"])[:25]
+        # Sop A4: ≥500 random + all confident errors + 150 confident-correct.
+        s_rand = list(sets["S_rand"])[:500]
+        s_ok = list(fam_sets["S_conf_ok"])[:150]
+        s_unc = list(fam_sets["S_unc"])[:150]
         s_err = list(fam_sets["S_conf_err"])
+        log.info(
+            "Target sets: S_rand=%d S_conf_err=%d S_conf_ok=%d S_unc=%d",
+            len(s_rand),
+            len(s_err),
+            len(s_ok),
+            len(s_unc),
+        )
 
         ckpt = (
             roots["experiments"]
@@ -165,50 +172,101 @@ def main() -> int:
             log.info("Reduced sets because projection %.1fh > 8h; new projection %.1fh", 8.0, proj_hours)
 
         need = sorted(set(s_rand) | set(s_ok) | set(s_unc) | set(s_err))
-        log.info("Explaining %d DistilBERT emails (proj %.1fh)", len(need), (len(need) * per) / 3600)
+        log.info(
+            "Explaining %d DistilBERT emails (proj %.1fh); reduced_sets=%s",
+            len(need),
+            (len(need) * per) / 3600,
+            reduced,
+        )
 
-        records = []
-        word_attr_maps = []  # per email list of (word, attr)
-        rel_final = []
+        words_path = cache / "attrs_distilbert_matched_words.json"
+        word_attr_maps: list[dict] = []
+        done_ids: set[int] = set()
+        if words_path.exists():
+            prev = load_json(words_path)
+            prev_map = {int(r["test_idx"]): r for r in prev}
+            for gi in need:
+                if gi in prev_map:
+                    rec = prev_map[gi]
+                    word_attr_maps.append(
+                        {
+                            "test_idx": int(gi),
+                            "words": rec["words"],
+                            "attrs": np.asarray(rec["attrs"], dtype=float),
+                        }
+                    )
+                    done_ids.add(int(gi))
+            log.info("Resuming DistilBERT IG: %d/%d already cached", len(done_ids), len(need))
 
-        for k, gi in enumerate(need):
+        records_by_idx: dict[int, dict] = {}
+        rel_by_idx: dict[int, float] = {}
+        for rec in word_attr_maps:
+            gi = int(rec["test_idx"])
+            wattr = np.asarray(rec["attrs"], float)
+            rel_by_idx[gi] = float("nan")
+            records_by_idx[gi] = {
+                "test_idx": gi,
+                "relative_delta": np.nan,
+                "C5": attribution_concentration(wattr, 5) if len(wattr) else np.nan,
+                "C20": attribution_concentration(wattr, 20) if len(wattr) else np.nan,
+                "H": attribution_entropy(wattr) if len(wattr) else np.nan,
+                "n_words": int(len(wattr)),
+            }
+
+        todo = [gi for gi in need if gi not in done_ids]
+        for k, gi in enumerate(todo):
             text = test.iloc[gi]["text"]
             token_attr, tokens, rel, _ = explain_one(text, n_steps=50)
             if rel == rel and rel > 0.05:
                 token_attr, tokens, rel, _ = explain_one(text, n_steps=200)
-            rel_final.append(rel)
             words, wattr = merge_wordpieces(tokens, token_attr)
             word_attr_maps.append({"test_idx": int(gi), "words": words, "attrs": wattr})
-            records.append(
-                {
-                    "test_idx": int(gi),
-                    "relative_delta": rel,
-                    "C5": attribution_concentration(wattr, 5) if len(wattr) else np.nan,
-                    "C20": attribution_concentration(wattr, 20) if len(wattr) else np.nan,
-                    "H": attribution_entropy(wattr) if len(wattr) else np.nan,
-                    "n_words": int(len(words)),
-                }
-            )
-            if (k + 1) % 25 == 0:
-                log.info("Progress %d/%d", k + 1, len(need))
+            rel_by_idx[int(gi)] = rel
+            records_by_idx[int(gi)] = {
+                "test_idx": int(gi),
+                "relative_delta": rel,
+                "C5": attribution_concentration(wattr, 5) if len(wattr) else np.nan,
+                "C20": attribution_concentration(wattr, 20) if len(wattr) else np.nan,
+                "H": attribution_entropy(wattr) if len(wattr) else np.nan,
+                "n_words": int(len(words)),
+            }
+            if (k + 1) % 10 == 0 or (k + 1) == len(todo):
+                # checkpoint after every 10 new emails
+                dump_json(
+                    words_path,
+                    [
+                        {
+                            "test_idx": r["test_idx"],
+                            "words": r["words"],
+                            "attrs": [float(x) for x in np.asarray(r["attrs"]).tolist()],
+                        }
+                        for r in word_attr_maps
+                    ],
+                )
+                log.info("Progress %d/%d new (total cached %d/%d)", k + 1, len(todo), len(word_attr_maps), len(need))
 
-        # Save compact attribution cache
-        np.savez_compressed(
-            cache / "attrs_distilbert_matched_meta.npz",
-            indices=np.asarray(need),
-            relative_delta=np.asarray(rel_final, dtype=float),
-        )
-        # store word attrs as object arrays via joblib-like npz list is awkward; use parquet of exploded later if needed
+        # Final cache write
         dump_json(
-            cache / "attrs_distilbert_matched_words.json",
+            words_path,
             [
                 {
                     "test_idx": r["test_idx"],
                     "words": r["words"],
-                    "attrs": [float(x) for x in r["attrs"]],
+                    "attrs": [float(x) for x in np.asarray(r["attrs"]).tolist()],
                 }
                 for r in word_attr_maps
             ],
+        )
+        rel_final = [float(rel_by_idx.get(gi, np.nan)) for gi in need]
+        records = [records_by_idx[gi] for gi in need if gi in records_by_idx]
+        np.savez_compressed(
+            cache / "attrs_distilbert_matched_meta.npz",
+            indices=np.asarray(need),
+            relative_delta=np.asarray(rel_final, dtype=float),
+            reduced_sets=np.asarray([reduced]),
+            n_S_rand=np.asarray([len(s_rand)]),
+            n_S_conf_err=np.asarray([len(s_err)]),
+            n_S_conf_ok=np.asarray([len(s_ok)]),
         )
 
         idx_map = {r["test_idx"]: i for i, r in enumerate(word_attr_maps)}
@@ -275,15 +333,18 @@ def main() -> int:
         compare = {
             "family": fam,
             "n_explained": len(need),
+            "n_S_rand": len(s_rand),
+            "n_S_conf_err": len(s_err),
+            "n_S_conf_ok": len(s_ok),
+            "n_S_unc": len(s_unc),
             "reduced_sets": reduced,
             "sec_per_email": per,
             "relative_delta_mean": float(np.nanmean(rel_final)),
-            "relative_delta_p95": float(np.nanpercentile(rel_final, 95)),
-            "frac_rel_delta_gt_0_05": float(np.mean(np.asarray(rel_final) > 0.05)),
+            "relative_delta_p95": float(np.nanpercentile(rel_final, 95)) if len(rel_final) else np.nan,
+            "frac_rel_delta_gt_0_05": float(np.nanmean(np.asarray(rel_final, float) > 0.05)),
             "spearman_C5_confidence": float(rho) if rho == rho else np.nan,
             "spearman_ci_low": float(lo),
             "spearman_ci_high": float(hi),
-            "n_S_conf_err": len(s_err),
         }
         if len(c5_err) < 20:
             compare["conf_err_vs_ok_test"] = "not_possible"

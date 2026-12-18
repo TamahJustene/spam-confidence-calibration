@@ -91,7 +91,29 @@ def main() -> int:
 
     try:
         df = preprocess_corpus(pd.read_parquet(roots["data"]))
+        raw_counts = df["dataset_name"].value_counts().to_dict()
         df["source3"] = df["dataset_name"].map(map_source3)
+        merged_counts = df["source3"].value_counts()
+        corpus_rows = []
+        for src, n in merged_counts.items():
+            corpus_rows.append(
+                {
+                    "source": str(src),
+                    "n": int(n),
+                    "pct": float(100.0 * n / len(df)),
+                    "note": "Assassin+SpamAssassin merged" if src == "SpamAssassin" else "",
+                }
+            )
+        corpus_rows.append(
+            {
+                "source": "RAW_LABELS",
+                "n": int(len(df)),
+                "pct": 100.0,
+                "note": str(raw_counts),
+            }
+        )
+        pd.DataFrame(corpus_rows).to_csv(exp_dir / "table_XAI6b_corpus_composition.csv", index=False)
+        log.info("Corpus composition written; Enron pct=%.2f", float(100.0 * merged_counts.get("Enron", 0) / len(df)))
         i_fit, _, _ = index_aligned_split(df)
         fit_texts = df.iloc[i_fit]["text"].astype(str).tolist()
         fit_src = df.iloc[i_fit]["source3"].to_numpy()
@@ -146,8 +168,10 @@ def main() -> int:
                 idx_map = {g: i for i, g in enumerate(indices)}
                 src_mask = np.array([is_source_specific_feature(str(f), source_specific) for f in feat])
                 fam_sets = sets["families"][fam]
-                ok_ids = fam_sets["S_conf_ok"][:100] if fam == "random_forest" else fam_sets["S_conf_ok"]
-                mass_err = mass_share_on_mask(attrs, indices, idx_map, fam_sets["S_conf_err"], src_mask)
+                # Use attributed indices only (RF may have reduced S_conf_ok).
+                ok_ids = [i for i in fam_sets["S_conf_ok"] if int(i) in idx_map]
+                err_ids = [i for i in fam_sets["S_conf_err"] if int(i) in idx_map]
+                mass_err = mass_share_on_mask(attrs, indices, idx_map, err_ids, src_mask)
                 mass_ok = mass_share_on_mask(attrs, indices, idx_map, ok_ids, src_mask)
 
             share_rows.append(
@@ -217,9 +241,26 @@ def main() -> int:
                 "vocab_size": int(len(vocab)),
                 "n_source_specific": int(len(source_specific)),
                 "baseline_share": baseline_share,
-                "outputs": ["table_XAI5_feature_audit.csv", "table_XAI6_source_specific_share.csv"],
+                "outputs": [
+                    "table_XAI5_feature_audit.csv",
+                    "table_XAI6_source_specific_share.csv",
+                    "table_XAI6b_corpus_composition.csv",
+                ],
+                "raw_dataset_name_counts": raw_counts,
+                "merged_source3_counts": {str(k): int(v) for k, v in merged_counts.items()},
             },
         )
+        audit_df = pd.DataFrame(audit_rows)
+        audit_counts = (
+            audit_df[audit_df["rank"] <= 20]
+            .groupby(["family", "manual_label"])
+            .size()
+            .unstack(fill_value=0)
+            .to_dict()
+            if len(audit_rows)
+            else {}
+        )
+        dump_json(exp_dir / "audit_label_counts_top20.json", audit_counts)
         (exp_dir / "EXPERIMENT.md").write_text(
             """# E015 shortcut / artefact features
 
@@ -228,12 +269,14 @@ Measure how often top attributions fall on source-corpus-specific tokens, and ma
 
 ## Protocol
 - Fit binary CountVectorizer(min_df=5) unigrams on the fit partition.
-- Source-specific if df≥20 and >90% of occurrences in one mapped source.
+- Map `Assassin` and `SpamAssassin` to one source before source-specific detection (B5).
+- Source-specific if df≥20 and >90% of occurrences in one merged source.
 - Compare baseline vocabulary share to each family's global top-20 and attribution mass on S_conf_err vs S_conf_ok.
-- Manual labels assigned heuristically for supervisor review.
+- Manual labels assigned heuristically for supervisor review; counts written to `audit_label_counts_top20.json`.
+- Corpus composition table includes Enron share (~74.5%).
 
 ## Limitations
-Manual labels are provisional. Bigram TF-IDF features count as source-specific if any unigram part is.
+Manual labels are provisional. Bigram TF-IDF features count as source-specific if any unigram part is. Pooled random split + Enron dominance imply shortcut risk (no cross-corpus test in this round).
 """,
             encoding="utf-8",
         )

@@ -93,6 +93,30 @@ def predicted_confidence(p: np.ndarray) -> np.ndarray:
     return np.maximum(p, 1.0 - p)
 
 
+def logit(p: np.ndarray | float) -> np.ndarray | float:
+    p = clip_probs(np.asarray(p, dtype=float))
+    return np.log(p / (1.0 - p))
+
+
+def predicted_class_logit_margin(p: float) -> float:
+    """Predicted-class logit minus the other class (log-odds units)."""
+    p = float(clip_probs(np.asarray([p]))[0])
+    pred = 1 if p >= 0.5 else 0
+    z = float(logit(p))
+    return z if pred == 1 else -z
+
+
+def predicted_class_prob_margin(p: float) -> float:
+    """Secondary probability-space margin |2p-1| (legacy E017 metric)."""
+    return abs(2.0 * float(p) - 1.0)
+
+
+def supporting_attribution(attr: np.ndarray, pred: int) -> np.ndarray:
+    """Signed attribution toward the predicted class (+spam / -ham)."""
+    sign = 1.0 if int(pred) == 1 else -1.0
+    return np.asarray(attr, dtype=float) * sign
+
+
 def attribution_concentration(attr: np.ndarray, k: int) -> float:
     a = np.abs(np.asarray(attr, dtype=float).ravel())
     total = float(a.sum())

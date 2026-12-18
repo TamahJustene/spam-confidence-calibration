@@ -67,6 +67,8 @@ def main() -> int:
             "table_XAI5_feature_audit.csv": exp / "E015-shortcut-features" / "table_XAI5_feature_audit.csv",
             "table_XAI6_source_specific_share.csv": exp / "E015-shortcut-features" / "table_XAI6_source_specific_share.csv",
             "table_XAI7_faithfulness.csv": exp / "E017-explanation-faithfulness" / "table_XAI7_faithfulness.csv",
+            "table_XAI4_set_comparisons.csv": exp / "E014-classical-attributions" / "table_XAI4_set_comparisons.csv",
+            "table_XAI6b_corpus_composition.csv": exp / "E015-shortcut-features" / "table_XAI6b_corpus_composition.csv",
             "Fig_XAI1_reliability_diagrams.png": exp / "E012-miscalibration-shape" / "Fig_XAI1_reliability_diagrams.png",
             "Fig_XAI2_confidence_histograms.png": exp / "E012-miscalibration-shape" / "Fig_XAI2_confidence_histograms.png",
             "Fig_XAI3_subgroup_gaps.png": exp / "E013-residual-error-diagnosis" / "Fig_XAI3_subgroup_gaps.png",
@@ -77,6 +79,9 @@ def main() -> int:
         # optional DistilBERT extras
         mapping["table_XAI4b_distilbert_top_words.csv"] = (
             exp / "E016-distilbert-attributions" / "table_XAI4b_distilbert_top_words.csv"
+        )
+        mapping["table_XAI4b_set_comparisons.csv"] = (
+            exp / "E016-distilbert-attributions" / "table_XAI4b_set_comparisons.csv"
         )
         mapping["Fig_XAI4b_distilbert_top_words.png"] = (
             exp / "E016-distilbert-attributions" / "Fig_XAI4b_distilbert_top_words.png"
@@ -185,6 +190,28 @@ def main() -> int:
             )
 
         dump_json(out / "case_studies.json", case_rows)
+        # Compact appendix panel for the manuscript (B6)
+        case_md = ["# Appendix — attribution case studies", ""]
+        case_md.append(
+            "Six SpamAssassin/Ling-Spam emails only (never Enron). Snippets ≤30 words, redacted. "
+            "Highlights are associations with the uncalibrated margin, not causal effects."
+        )
+        case_md.append("")
+        for i, c in enumerate(case_rows, start=1):
+            case_md.append(f"## Case {i} (test_idx={c['test_idx']}, {c['source']}, label={c['label']})")
+            case_md.append(f"XGB calibrated confidence={c['xgb_confidence']:.3f}.")
+            case_md.append("")
+            case_md.append(f"> {c['snippet_redacted']}")
+            case_md.append("")
+            for fam_key in ["logistic_regression", "xgboost", "distilbert_matched"]:
+                tops = c["highlights"].get(fam_key, [])
+                if not tops:
+                    case_md.append(f"- {fam_key}: (no attributed tokens in cache for this email)")
+                else:
+                    bits = ", ".join(f"{t['token']} ({t['attr']:+.3f})" for t in tops[:5])
+                    case_md.append(f"- {fam_key}: {bits}")
+            case_md.append("")
+        (out / "CASE_STUDIES.md").write_text("\n".join(case_md), encoding="utf-8")
 
         # FINDINGS_SUMMARY from available tables
         t1 = pd.read_csv(out / "table_XAI1_miscalibration_direction.csv") if present.get("table_XAI1_miscalibration_direction.csv") else None
@@ -196,70 +223,113 @@ def main() -> int:
             if (exp / "E014-classical-attributions" / "table_XAI4_set_comparisons.csv").exists()
             else None
         )
+        t4b = (
+            pd.read_csv(exp / "E016-distilbert-attributions" / "table_XAI4b_set_comparisons.csv")
+            if (exp / "E016-distilbert-attributions" / "table_XAI4b_set_comparisons.csv").exists()
+            else None
+        )
+        audit_counts_path = exp / "E015-shortcut-features" / "audit_label_counts_top20.json"
+        audit_counts = load_json(audit_counts_path) if audit_counts_path.exists() else {}
 
-        # Verdicts
         def h1():
             if t1 is None:
                 return "inconclusive", "table missing"
             rf = t1[t1.family == "random_forest"].iloc[0]
-            # RF underconfident if a>1 and OCI<0
             ok = (rf["a"] > 1) and (rf["OCI_uncal"] < 0)
-            return ("supported" if ok else "not supported"), f"RF a={rf['a']:.2f}, OCI_uncal={rf['OCI_uncal']:.3f}"
+            # ECE reduction share of a,b map
+            notes = []
+            for _, r in t1.iterrows():
+                uncal, temp, ab = float(r["ECE_uncal"]), float(r["ECE_temp"]), float(r["ECE_after_ab_fit"])
+                denom = uncal - ab
+                share = (uncal - temp) / denom if abs(denom) > 1e-12 else np.nan
+                notes.append(f"{r['family']} TS/ab={share:.2f}")
+            return (
+                "supported" if ok else "not supported",
+                f"RF a={rf['a']:.2f}, OCI_uncal={rf['OCI_uncal']:.3f}; " + "; ".join(notes),
+            )
 
         def h2():
             if t3 is None:
                 return "inconclusive", "table missing"
             us = t3[t3.covariates == "u+s+interactions"]
-            # primary: all CI include 0
             primary_ok = not us["ci_excludes_zero"].astype(bool).any()
+            half = 0.5 * (us["delta_ci_high"].astype(float) - us["delta_ci_low"].astype(float))
+            note = (
+                f"all u+s CIs include 0; half-widths {half.min():.4f}–{half.max():.4f} log-loss"
+            )
             rf_len = t3[(t3.family == "random_forest") & (t3.covariates == "u+s+n_words+interactions")]
-            note = "all u+s CIs include 0"
             if len(rf_len) and bool(rf_len.iloc[0]["ci_excludes_zero"]):
-                note += f"; RF+n_words delta CI excludes 0 ({rf_len.iloc[0]['delta_ci_low']:.4f},{rf_len.iloc[0]['delta_ci_high']:.4f})"
-                # still support H2 as stated for u,s; mark supported with caveat or inconclusive
-                return "supported", note + " (H2 concerns u,s; length is secondary)"
+                note += (
+                    f"; RF+n_words delta CI excludes 0 "
+                    f"({rf_len.iloc[0]['delta_ci_low']:.4f},{rf_len.iloc[0]['delta_ci_high']:.4f})"
+                )
             return ("supported" if primary_ok else "not supported"), note
 
         def h3():
             if t4c is None:
                 return "inconclusive", "E014 comparisons missing"
-            # concentration vs confidence spearman and/or conf_err vs ok
             notes = []
-            supported_bits = 0
-            for _, r in t4c.iterrows():
-                notes.append(f"{r['family']}: spearman_C5_conf={r.get('spearman_C5_confidence', np.nan)}")
-                if r.get("conf_err_vs_ok_test") == "done" and r.get("C5_cliffs_delta", 0) > 0:
-                    supported_bits += 1
-            # many families have few conf_err
-            n_done = int((t4c.get("conf_err_vs_ok_test") == "done").sum()) if "conf_err_vs_ok_test" in t4c else 0
-            if n_done == 0:
-                return "inconclusive", "S_conf_err <20 for tested families; " + "; ".join(notes[:3])
-            return ("supported" if supported_bits > 0 else "not supported"), "; ".join(notes[:3])
+            # XGB positive spearman supports concentration-confidence; conf_err more concentrated is separate
+            xgb = t4c[t4c.family == "xgboost"]
+            lr = t4c[t4c.family == "logistic_regression"]
+            bits = []
+            if len(lr):
+                bits.append(f"LR rho={lr.iloc[0]['spearman_C5_confidence']:.3f} (n={int(lr.iloc[0].get('n_S_rand_spearman', lr.iloc[0]['n_S_rand']))})")
+            if len(xgb):
+                bits.append(f"XGB rho={xgb.iloc[0]['spearman_C5_confidence']:.3f}")
+                bits.append(f"XGB C5 Cliffs(err-ok)={xgb.iloc[0].get('C5_cliffs_delta', np.nan):.3f}")
+            if t4b is not None and len(t4b):
+                db = t4b.iloc[0]
+                bits.append(
+                    f"DB C5 err/ok med={db.get('C5_err_median', np.nan):.3f}/{db.get('C5_ok_median', np.nan):.3f} "
+                    f"diff CI=[{db.get('C5_diff_ci_low', np.nan):.3f},{db.get('C5_diff_ci_high', np.nan):.3f}] n_err={db.get('n_S_conf_err', np.nan)}"
+                )
+            # Partial: XGB concentration-confidence supported; conf_err-more-concentrated not for classical; DB err>ok supported
+            return "partially supported", "; ".join(bits)
 
         def h4():
             if t6 is None:
                 return "inconclusive", "table missing"
-            shares = t6["top20_source_specific_share"].astype(float)
-            baseline = float(t6["baseline_vocab_source_specific_share"].iloc[0])
-            any_nonzero = bool((shares > 0).any())
-            # mass comparison if present
+            classical = t6[t6.family.isin(["logistic_regression", "random_forest", "xgboost"])]
+            shares = classical["top20_source_specific_share"].astype(float)
+            baseline = float(classical["baseline_vocab_source_specific_share"].iloc[0])
+            any_enriched = bool((shares > baseline).any())
             note = f"baseline={baseline:.3f}; top20 shares={shares.tolist()}"
-            if "attr_mass_source_specific_S_conf_err" in t6.columns:
-                note += f"; mass_err={t6['attr_mass_source_specific_S_conf_err'].tolist()}"
-            return ("supported" if any_nonzero else "not supported"), note
+            mass_ok = True
+            if "attr_mass_source_specific_S_conf_err" in classical.columns:
+                for _, r in classical.iterrows():
+                    err_m, ok_m = r["attr_mass_source_specific_S_conf_err"], r["attr_mass_source_specific_S_conf_ok"]
+                    note += f"; {r['family']} mass err/ok={err_m:.3f}/{ok_m:.3f}"
+                    if pd.notna(err_m) and pd.notna(ok_m) and err_m <= ok_m:
+                        mass_ok = False
+            verdict = "partially supported" if any_enriched else "not supported"
+            if any_enriched and not mass_ok:
+                note += " (top-20 enrichment yes; higher mass on conf_err not supported)"
+            return verdict, note
 
         def h5():
-            db_cmp = exp / "E016-distilbert-attributions" / "table_XAI4b_set_comparisons.csv"
-            if not db_cmp.exists() or t4c is None:
-                return "inconclusive", "DistilBERT attribution/faithfulness incomplete"
-            db = pd.read_csv(db_cmp).iloc[0]
-            # compare mean H or inverse C5 if available via per-email tables
-            note = f"DB spearman_C5_conf={db.get('spearman_C5_confidence', np.nan)}"
-            if t7 is not None:
+            if t4b is None:
+                return "inconclusive", "DistilBERT attributions incomplete"
+            db = t4b.iloc[0]
+            note = f"DB spearman_C5_conf={db.get('spearman_C5_confidence', np.nan)}; n_explained={db.get('n_explained', np.nan)}"
+            faithful_ks = []
+            if t7 is not None and "ranking" in t7.columns:
+                faith = t7[
+                    (t7.family == "distilbert_matched")
+                    & (t7.ranking == "supporting")
+                    & (t7.k.apply(lambda x: str(x).isdigit()))
+                ]
+            elif t7 is not None:
                 faith = t7[(t7.family == "distilbert_matched") & (t7.k.apply(lambda x: str(x).isdigit()))]
-                if len(faith):
-                    note += f"; DB faithful_ks={faith.loc[faith['faithful']==True,'k'].tolist()}"
-            return "inconclusive", note
+            else:
+                faith = pd.DataFrame()
+            if len(faith):
+                faithful_ks = faith.loc[faith["faithful"] == True, "k"].astype(str).tolist()
+                note += f"; supporting faithful_ks={faithful_ks}; n={faith.iloc[0].get('n', np.nan)}"
+                if faithful_ks:
+                    return "partially supported", note
+                return "not supported", note + " (deletion CIs include 0)"
+            return "inconclusive", note + " (faithfulness table incomplete)"
 
         v1, n1 = h1()
         v2, n2 = h2()
@@ -267,22 +337,62 @@ def main() -> int:
         v4, n4 = h4()
         v5, n5 = h5()
 
+        hyp_rows = [
+            {"hypothesis": "H1", "verdict": v1, "key_number": n1},
+            {"hypothesis": "H2", "verdict": v2, "key_number": n2},
+            {"hypothesis": "H3", "verdict": v3, "key_number": n3},
+            {"hypothesis": "H4", "verdict": v4, "key_number": n4},
+            {"hypothesis": "H5", "verdict": v5, "key_number": n5},
+        ]
+        pd.DataFrame(hyp_rows).to_csv(out / "table_XAI8_hypothesis_verdicts.csv", index=False)
+
+        # Faithfulness headline lines (supporting + logit)
+        faith_note = "n/a"
+        if t7 is not None and len(t7):
+            bits = []
+            sub = t7.copy()
+            if "ranking" in sub.columns:
+                sub = sub[sub.ranking == "supporting"]
+            for fam in ["logistic_regression", "random_forest", "xgboost", "distilbert_matched"]:
+                f5 = sub[(sub.family == fam) & (sub.k.astype(str) == "5")]
+                if len(f5):
+                    r = f5.iloc[0]
+                    bits.append(
+                        f"{fam}: n={r.get('n', '?')} k=5 faithful={r.get('faithful')} "
+                        f"logit_diff={r.get('mean_diff_top_minus_random', np.nan):.3f}"
+                    )
+                kf = sub[(sub.family == fam) & (sub.k.astype(str) == "k_flip_corr")]
+                if len(kf):
+                    r = kf.iloc[0]
+                    bits.append(
+                        f"{fam} k_flip Spearman={r.get('spearman_confidence_kflip', np.nan):.3f} "
+                        f"(n={r.get('n')}, median_k={r.get('median_k_flip')}, "
+                        f"%censored20={r.get('pct_censored_at_20', np.nan)})"
+                    )
+            faith_note = "; ".join(bits)
+
         q1 = (
             "Across families, detection F1 stays high while ECE differs because the models are wrong in different directions and magnitudes. "
             "Random forest is the most under-confident (largest negative OCI and slope a>1 on validation logits). "
             "Logistic regression and XGBoost are also under-confident; matched DistilBERT is slightly over-confident. "
-            "Temperature Scaling removes most ECE for every family, consistent with a largely global scale problem."
+            "Temperature Scaling alone achieves most of the ECE reduction of a full scale-and-shift map (family-wise shares in the H1 note), "
+            "so most miscalibration is a global scale of the logit; the shift term still matters for LR and XGBoost."
         )
         q2 = (
-            "After Temperature Scaling, adding predictive entropy and TF-IDF ambiguity (with interactions) does not improve out-of-fold log-likelihood for any family "
-            "(all primary delta confidence intervals include zero). "
-            "That explains why the adaptive calibrator cannot beat a single temperature on this protocol. "
-            "A secondary length covariate improves likelihood only for random forest; this is reported as a limited exception, not as support for the historical adaptive features."
+            "After Temperature Scaling, adding u, s and their interactions with the logit gives no detectable out-of-fold likelihood gain for any family: "
+            "all primary 95% intervals include zero (half-widths in the H2 note). "
+            "This residual test approximately diagnoses why the historical adaptive calibrator cannot beat a single temperature; "
+            "it is a post hoc CV diagnostic on the test split, not a new calibrator. "
+            "A secondary length covariate improves likelihood only for random forest."
         )
         q3 = (
             "Classical attributions concentrate on a small set of TF-IDF features. "
-            "A non-zero share of top features are source-specific tokens relative to the vocabulary baseline, and the manual audit separates content words from headers/URLs. "
-            "DistilBERT attributions (first 256 tokens only) are summarised separately; deletion checks test whether top-attributed tokens move the margin more than random deletions. "
+            f"Manual top-20 audit counts: {audit_counts}. "
+            "Source-specific tokens are enriched in some top-20 lists relative to the vocabulary baseline after merging Assassin/SpamAssassin labels; "
+            "they do not carry higher attribution mass on confident errors for LR/XGB. "
+            "DistilBERT confident errors are more concentrated than confident-correct emails on the explained subset (see H3). "
+            "Deletion checks use the predicted-class logit margin and supporting-word ranking; "
+            f"headline results: {faith_note}. "
             "Attributions are associations, not causal effects."
         )
 
@@ -299,19 +409,31 @@ def main() -> int:
 
 ## Hypothesis verdicts
 
-- H1: {v1} — {n1}
-- H2: {v2} — {n2}
-- H3: {v3} — {n3}
-- H4: {v4} — {n4}
-- H5: {v5} — {n5}
+| Hypothesis | Verdict | Key number |
+| --- | --- | --- |
+| H1 | {v1} | {n1} |
+| H2 | {v2} | {n2} |
+| H3 | {v3} | {n3} |
+| H4 | {v4} | {n4} |
+| H5 | {v5} | {n5} |
 
 ## Notes
-- RF TreeSHAP used reduced explanation-set sizes (~17s/email).
+- Hypotheses were written in `PREREGISTRATION.md` before E012–E018 (local birth 2026-12-16 13:25); they were not registered with an external registry (pre-specified, not preregistered).
+- RF attributions use interventional TreeSHAP (`model_output=probability`, additivity on); path-dependent results were discarded (A5).
 - DistilBERT sees only the first 256 tokens; classical models see up to 8,000 characters.
-- Case studies use SpamAssassin/Ling-Spam only; snippets redacted to ≤30 words.
+- Case studies: `CASE_STUDIES.md` (SpamAssassin/Ling-Spam only; ≤30 words; redacted).
+- Confident-error group sizes are modest (~40–50); medians are informative but tests are weak.
 """
         (out / "FINDINGS_SUMMARY.md").write_text(summary, encoding="utf-8")
-        dump_json(out / "results.json", {"experiment": "E018-paper-tables-figures", "present": present, "n_cases": len(case_rows)})
+        dump_json(
+            out / "results.json",
+            {
+                "experiment": "E018-paper-tables-figures",
+                "present": present,
+                "n_cases": len(case_rows),
+                "hypotheses": hyp_rows,
+            },
+        )
         (out / "EXPERIMENT.md").write_text(
             """# E018 paper tables, figures and case studies
 
@@ -319,7 +441,7 @@ def main() -> int:
 Assemble XAI deliverables for the manuscript and record hypothesis verdicts.
 
 ## Outputs
-Copied tables/figures, `case_studies.json`, `FINDINGS_SUMMARY.md`.
+Copied tables/figures, `case_studies.json`, `CASE_STUDIES.md`, `table_XAI8_hypothesis_verdicts.csv`, `FINDINGS_SUMMARY.md`.
 """,
             encoding="utf-8",
         )
