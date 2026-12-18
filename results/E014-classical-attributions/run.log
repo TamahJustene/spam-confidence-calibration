@@ -1,16 +1,31 @@
-2026-12-17 10:37:23,155 INFO Reusing /home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/05_code/phishing-calibration/xai_cache/explain_sets.json
-2026-12-17 10:37:24,150 INFO === logistic_regression ===
-2026-12-17 10:37:24,151 INFO Reusing cached attributions /home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/05_code/phishing-calibration/xai_cache/attrs_logistic_regression.npz
-2026-12-17 10:37:26,320 INFO === random_forest ===
-2026-12-17 10:37:26,321 INFO Explaining 137 emails for random_forest
-2026-12-17 10:43:12,238 INFO RF SHAP progress 20/137 (345.4s elapsed, 17.27s/email)
-2026-12-17 10:49:01,809 INFO RF SHAP progress 40/137 (695.0s elapsed, 17.37s/email)
-2026-12-17 10:55:00,379 INFO RF SHAP progress 60/137 (1053.5s elapsed, 17.56s/email)
-2026-12-17 11:00:54,566 INFO RF SHAP progress 80/137 (1407.7s elapsed, 17.60s/email)
-2026-12-17 11:06:50,465 INFO RF SHAP progress 100/137 (1763.6s elapsed, 17.64s/email)
-2026-12-17 11:12:37,338 INFO RF SHAP progress 120/137 (2110.5s elapsed, 17.59s/email)
-2026-12-17 11:17:43,718 INFO RF SHAP progress 137/137 (2416.9s elapsed, 17.64s/email)
-2026-12-17 11:17:43,735 INFO RF SHAP n=137 elapsed=2416.9s (17.64s/email)
-2026-12-17 11:17:45,218 INFO === xgboost ===
-2026-12-17 11:17:45,219 INFO Explaining 1476 emails for xgboost
-2026-12-17 11:17:50,858 INFO E014 complete
+2026-12-18 09:31:35,447 INFO Reusing /home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/05_code/phishing-calibration/xai_cache/explain_sets.json
+2026-12-18 09:31:36,220 INFO === logistic_regression ===
+2026-12-18 09:31:36,221 INFO Reusing cached attributions /home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/05_code/phishing-calibration/xai_cache/attrs_logistic_regression.npz
+2026-12-18 09:31:38,661 INFO logistic_regression: dropping 1 S_rand emails with non-finite C5 before Spearman (usually all-zero attribution rows)
+2026-12-18 09:31:39,561 INFO === random_forest ===
+2026-12-18 09:31:39,563 INFO Explaining 387 emails for random_forest
+2026-12-18 09:31:39,652 INFO RF TreeSHAP interventional background n=100 dtype=float64
+2026-12-18 09:31:50,703 INFO RF SHAP progress 20/387 (10.9s elapsed, 0.54s/email)
+2026-12-18 09:32:04,299 INFO RF SHAP progress 40/387 (24.5s elapsed, 0.61s/email)
+2026-12-18 09:32:20,614 INFO RF SHAP progress 60/387 (40.8s elapsed, 0.68s/email)
+2026-12-18 09:32:36,275 INFO RF SHAP progress 80/387 (56.5s elapsed, 0.71s/email)
+2026-12-18 09:32:52,632 INFO RF SHAP progress 100/387 (72.8s elapsed, 0.73s/email)
+2026-12-18 09:33:06,922 INFO RF SHAP progress 120/387 (87.1s elapsed, 0.73s/email)
+2026-12-18 09:33:22,946 INFO RF SHAP progress 140/387 (103.1s elapsed, 0.74s/email)
+2026-12-18 09:33:38,756 INFO RF SHAP progress 160/387 (118.9s elapsed, 0.74s/email)
+2026-12-18 09:33:53,778 INFO RF SHAP progress 180/387 (134.0s elapsed, 0.74s/email)
+2026-12-18 09:34:10,510 INFO RF SHAP progress 200/387 (150.7s elapsed, 0.75s/email)
+2026-12-18 09:34:27,636 INFO RF SHAP progress 220/387 (167.8s elapsed, 0.76s/email)
+2026-12-18 09:34:44,819 INFO RF SHAP progress 240/387 (185.0s elapsed, 0.77s/email)
+2026-12-18 09:35:00,387 INFO RF SHAP progress 260/387 (200.6s elapsed, 0.77s/email)
+2026-12-18 09:35:17,659 INFO RF SHAP progress 280/387 (217.8s elapsed, 0.78s/email)
+2026-12-18 09:35:36,141 INFO RF SHAP progress 300/387 (236.3s elapsed, 0.79s/email)
+2026-12-18 09:35:52,724 INFO RF SHAP progress 320/387 (252.9s elapsed, 0.79s/email)
+2026-12-18 09:36:09,110 INFO RF SHAP progress 340/387 (269.3s elapsed, 0.79s/email)
+2026-12-18 09:36:25,321 INFO RF SHAP progress 360/387 (285.5s elapsed, 0.79s/email)
+2026-12-18 09:36:43,001 INFO RF SHAP progress 380/387 (303.2s elapsed, 0.80s/email)
+2026-12-18 09:36:49,885 INFO RF SHAP progress 387/387 (310.1s elapsed, 0.80s/email)
+2026-12-18 09:36:50,041 INFO RF SHAP n=387 elapsed=310.1s (0.80s/email) absmax=0.1457
+2026-12-18 09:36:52,950 INFO === xgboost ===
+2026-12-18 09:36:52,951 INFO Reusing cached attributions /home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/05_code/phishing-calibration/xai_cache/attrs_xgboost.npz
+2026-12-18 09:36:59,907 INFO E014 complete
