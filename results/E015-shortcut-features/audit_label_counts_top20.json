@@ -1,0 +1,26 @@
+{
+  "content_word": {
+    "distilbert_matched": 20,
+    "logistic_regression": 15,
+    "random_forest": 14,
+    "xgboost": 15
+  },
+  "header_or_formatting": {
+    "distilbert_matched": 0,
+    "logistic_regression": 1,
+    "random_forest": 1,
+    "xgboost": 2
+  },
+  "unsure": {
+    "distilbert_matched": 0,
+    "logistic_regression": 4,
+    "random_forest": 4,
+    "xgboost": 3
+  },
+  "url_or_domain": {
+    "distilbert_matched": 0,
+    "logistic_regression": 0,
+    "random_forest": 1,
+    "xgboost": 0
+  }
+}

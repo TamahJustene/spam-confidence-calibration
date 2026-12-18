@@ -5,6 +5,18 @@
   "baseline_share": 0.07077713243411894,
   "outputs": [
     "table_XAI5_feature_audit.csv",
-    "table_XAI6_source_specific_share.csv"
-  ]
+    "table_XAI6_source_specific_share.csv",
+    "table_XAI6b_corpus_composition.csv"
+  ],
+  "raw_dataset_name_counts": {
+    "Enron": 29765,
+    "Assassin": 4134,
+    "SpamAssassin": 3204,
+    "Ling": 2858
+  },
+  "merged_source3_counts": {
+    "Enron": 29765,
+    "SpamAssassin": 7338,
+    "Ling-Spam": 2858
+  }
 }

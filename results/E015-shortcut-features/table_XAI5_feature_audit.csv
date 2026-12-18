@@ -19,26 +19,26 @@ logistic_regression,17,will,-0.03002814241775,ham,content_word,False
 logistic_regression,18,if,-0.029598355484311,ham,unsure,False
 logistic_regression,19,2001,-0.0284551859312852,ham,content_word,True
 logistic_regression,20,2002,-0.0272691052770463,ham,content_word,False
-random_forest,1,list of,3.7969796566967e+86,spam,content_word,False
-random_forest,2,non,5.04935466468993e+87,spam,content_word,False
-random_forest,3,has been,-1.4204389756650833e+87,ham,content_word,False
-random_forest,4,fyi,1.3092599848089697e+87,spam,content_word,True
-random_forest,5,customer service,-2.711868311390461e+87,ham,content_word,False
-random_forest,6,march,-1.87179634055142e+87,ham,content_word,False
-random_forest,7,1d,5.458454053301181e+87,spam,content_word,True
-random_forest,8,razor users,4.3860337194629136e+87,spam,content_word,True
-random_forest,9,summary,2.9157036373591727e+87,spam,content_word,False
-random_forest,10,spreadsheet,3.5310690244907954e+85,spam,content_word,True
-random_forest,11,the above,4.411054591880782e+87,spam,content_word,False
-random_forest,12,please contact,3.6282714707401762e+87,spam,content_word,False
-random_forest,13,volumes,4.136284331809319e+87,spam,content_word,True
-random_forest,14,congratulations,8.871486167940229e+86,spam,content_word,False
-random_forest,15,teledyn com,-2.5314325345518796e+86,ham,content_word,True
-random_forest,16,therein,2.7284556973597416e+87,spam,content_word,True
-random_forest,17,attached is,3.0153071930747023e+87,spam,content_word,True
-random_forest,18,fuels cotton,-1.1650977179876976e+87,ham,content_word,True
-random_forest,19,also be,3.6226936803372314e+87,spam,content_word,False
-random_forest,20,sep 2002,3.926241089626763e+87,spam,content_word,False
+random_forest,1,enron,0.011130968275345,spam,content_word,True
+random_forest,2,your,-0.0012926780917039,ham,content_word,False
+random_forest,3,you,0.001525739234564,spam,content_word,False
+random_forest,4,the,0.0025774666767792,spam,content_word,False
+random_forest,5,attached,-0.0003894524137487,ham,content_word,True
+random_forest,6,thanks,0.005497054952894,spam,content_word,False
+random_forest,7,here,0.0022773187203847,spam,content_word,False
+random_forest,8,our,-0.0006218455721747,ham,content_word,False
+random_forest,9,2001,0.0024538509852358,spam,content_word,True
+random_forest,10,on,0.0013514495277918,spam,unsure,False
+random_forest,11,wrote,0.0021611608639734,spam,content_word,False
+random_forest,12,no,0.0005781793962315,spam,unsure,False
+random_forest,13,money,-0.0012815308932279,ham,content_word,False
+random_forest,14,2002,0.0008017335547394,spam,content_word,False
+random_forest,15,vince,0.0008044264018909,spam,content_word,True
+random_forest,16,date,-0.0022434012381389,ham,header_or_formatting,False
+random_forest,17,save,0.0004994693093236,spam,content_word,False
+random_forest,18,am,0.0015901922788851,spam,unsure,False
+random_forest,19,pm,0.0015893060301559,spam,unsure,True
+random_forest,20,http,0.000186618417743,spam,url_or_domain,False
 xgboost,1,enron,-0.0696314603686332,ham,content_word,True
 xgboost,2,your,-0.0240725562050938,ham,content_word,False
 xgboost,3,you,-0.0036465016151778,ham,content_word,False
@@ -59,3 +59,23 @@ xgboost,17,2005,0.0177945698983967,spam,content_word,True
 xgboost,18,money,-0.0047262457348406,ham,content_word,False
 xgboost,19,pm,-0.0331651424588635,ham,unsure,True
 xgboost,20,file,-0.0371829830678179,ham,content_word,False
+distilbert_matched,1,spectrometer,-4.101604521274567,ham,content_word,False
+distilbert_matched,2,hes,3.806650459766388,spam,content_word,False
+distilbert_matched,3,url,-3.54267148176829,ham,content_word,False
+distilbert_matched,4,october,-3.1172266006469727,ham,content_word,False
+distilbert_matched,5,congrats,-2.8109942078590398,ham,content_word,True
+distilbert_matched,6,feedback,-2.584373712539673,ham,content_word,False
+distilbert_matched,7,tim,-2.200374126434326,ham,content_word,False
+distilbert_matched,8,exports,1.9554617404937744,spam,content_word,True
+distilbert_matched,9,wheeler,-1.892014741897583,ham,content_word,False
+distilbert_matched,10,sally,-1.7654681205749512,ham,content_word,True
+distilbert_matched,11,glory,1.7573587894439695,spam,content_word,False
+distilbert_matched,12,wrote,-1.6799057722091677,ham,content_word,False
+distilbert_matched,13,football,1.5416046380996704,spam,content_word,False
+distilbert_matched,14,anthony,-1.4726386070251465,ham,content_word,False
+distilbert_matched,15,progress,-1.439583659172058,ham,content_word,False
+distilbert_matched,16,guillermo,1.4190653562545776,spam,content_word,False
+distilbert_matched,17,august,-1.3565335273742676,ham,content_word,False
+distilbert_matched,18,throughout,-1.337950587272644,ham,content_word,False
+distilbert_matched,19,draft,-1.3332924991846085,ham,content_word,True
+distilbert_matched,20,see,-1.3052982849961456,ham,content_word,False
