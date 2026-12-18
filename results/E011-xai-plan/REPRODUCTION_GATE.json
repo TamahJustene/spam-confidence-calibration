@@ -20,7 +20,7 @@
     "val": 3197,
     "test": 7993
   },
-  "checkpoint": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/checkpoints/distilbert-e006-fit",
+  "checkpoint": "P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/checkpoints/distilbert-e006-fit",
   "refit_temperatures": {
     "logistic_regression": 0.4110372246530321,
     "random_forest": 0.2653662112655725,
@@ -55,28 +55,28 @@
       "pass": true,
       "n": 7993,
       "n_mismatch": 0,
-      "archive": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E008-distilbert-rescore-lr-confound/heldout_predictions_lr_fit28771.npz"
+      "archive": "P02-phishing-confidence-calibration/06_experiments/E008-distilbert-rescore-lr-confound/heldout_predictions_lr_fit28771.npz"
     },
     {
       "name": "y_test_equals_archive_random_forest",
       "pass": true,
       "n": 7993,
       "n_mismatch": 0,
-      "archive": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E007-cross-family-full-corpus/heldout_predictions_random_forest.npz"
+      "archive": "P02-phishing-confidence-calibration/06_experiments/E007-cross-family-full-corpus/heldout_predictions_random_forest.npz"
     },
     {
       "name": "y_test_equals_archive_xgboost",
       "pass": true,
       "n": 7993,
       "n_mismatch": 0,
-      "archive": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E007-cross-family-full-corpus/heldout_predictions_xgboost.npz"
+      "archive": "P02-phishing-confidence-calibration/06_experiments/E007-cross-family-full-corpus/heldout_predictions_xgboost.npz"
     },
     {
       "name": "y_test_equals_archive_distilbert_matched",
       "pass": true,
       "n": 7993,
       "n_mismatch": 0,
-      "archive": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/heldout_predictions_distilbert.npz"
+      "archive": "P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/heldout_predictions_distilbert.npz"
     },
     {
       "name": "uncalibrated_probs_match_logistic_regression",
@@ -122,7 +122,7 @@
       "pass": true,
       "max_abs_diff": 0.0,
       "tol": 0.001,
-      "checkpoint": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/checkpoints/distilbert-e006-fit"
+      "checkpoint": "P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/checkpoints/distilbert-e006-fit"
     },
     {
       "name": "temperature_match_distilbert_matched",
