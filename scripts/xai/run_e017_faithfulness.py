@@ -113,10 +113,24 @@ def evaluate_deletions(
     ks: list[int],
     fam: str,
     log: logging.Logger,
+    done_rows: dict | None = None,
+    on_row=None,
 ) -> tuple[list[dict], dict]:
     rows = []
     curve = {"k": [], "top_logit": [], "rand_logit": []}
+    done_rows = done_rows or {}
     for k in ks:
+        key = (fam, ranking, str(k))
+        if key in done_rows:
+            prev = done_rows[key]
+            rows.append(prev)
+            curve["k"].append(int(k))
+            curve["top_logit"].append(float(prev.get("mean_drop_top", np.nan)))
+            curve["rand_logit"].append(float(prev.get("mean_drop_random", np.nan)))
+            log.info("%s ranking=%s k=%d reused from checkpoint", fam, ranking, k)
+            if on_row is not None:
+                on_row(prev)
+            continue
         top_logit, rand_logit = [], []
         top_prob, rand_prob = [], []
         top_flips, rand_flips = [], []
@@ -196,6 +210,8 @@ def evaluate_deletions(
             d_hi,
             d_lo > 0,
         )
+        if on_row is not None:
+            on_row(rows[-1])
     return rows, curve
 
 
@@ -252,6 +268,32 @@ def main() -> int:
         texts = test["text"].tolist()
         ks = [1, 3, 5, 10]
         rows: list[dict] = []
+        done_rows: dict = {}
+        partial_path = exp_dir / "table_XAI7_faithfulness.partial.csv"
+        final_path = exp_dir / "table_XAI7_faithfulness.csv"
+        seed_path = partial_path if partial_path.exists() else final_path
+        if seed_path.exists():
+            prev = pd.read_csv(seed_path)
+            if "ranking" in prev.columns:
+                for rec in prev.to_dict(orient="records"):
+                    done_rows[(str(rec.get("family")), str(rec.get("ranking")), str(rec.get("k")))] = rec
+                log.info("Loaded %d checkpoint rows from %s", len(done_rows), seed_path.name)
+
+        def checkpoint_row(row: dict) -> None:
+            key = (str(row["family"]), str(row.get("ranking")), str(row.get("k")))
+            # Replace if reused, else append.
+            replaced = False
+            for i, existing in enumerate(rows):
+                ek = (str(existing.get("family")), str(existing.get("ranking")), str(existing.get("k")))
+                if ek == key:
+                    rows[i] = row
+                    replaced = True
+                    break
+            if not replaced:
+                rows.append(row)
+            done_rows[key] = row
+            pd.DataFrame(rows).to_csv(partial_path, index=False)
+
         curve = {
             fam: {"k": [], "top_logit": [], "rand_logit": []}
             for fam in ["logistic_regression", "random_forest", "xgboost", "distilbert_matched"]
@@ -298,8 +340,9 @@ def main() -> int:
                     ks=ks,
                     fam=fam,
                     log=log,
+                    done_rows=done_rows,
+                    on_row=checkpoint_row,
                 )
-                rows.extend(fam_rows)
                 if ranking == "supporting":
                     curve[fam] = fam_curve
 
@@ -308,17 +351,22 @@ def main() -> int:
             fam_sets = sets["families"][fam]
             ids = list(fam_sets["S_conf_ok"][:150]) + list(fam_sets["S_unc"][:150])
             ids = [i for i in ids if i in idx_map]
-            kf = kflip_correlation(
-                ids=ids,
-                texts=texts,
-                conf=conf,
-                predict_p=predict_p,
-                get_top_words=get_top_words,
-                fam=fam,
-                ranking="supporting",
-            )
-            if kf:
-                rows.append(kf)
+            kf_key = (fam, "supporting", "k_flip_corr")
+            if kf_key in done_rows:
+                checkpoint_row(done_rows[kf_key])
+                log.info("%s k_flip_corr reused from checkpoint", fam)
+            else:
+                kf = kflip_correlation(
+                    ids=ids,
+                    texts=texts,
+                    conf=conf,
+                    predict_p=predict_p,
+                    get_top_words=get_top_words,
+                    fam=fam,
+                    ranking="supporting",
+                )
+                if kf:
+                    checkpoint_row(kf)
 
         # DistilBERT
         db_words = cache / "attrs_distilbert_matched_words.json"
@@ -364,8 +412,9 @@ def main() -> int:
                     ks=ks,
                     fam=fam,
                     log=log,
+                    done_rows=done_rows,
+                    on_row=checkpoint_row,
                 )
-                rows.extend(fam_rows)
                 if ranking == "supporting":
                     curve[fam] = fam_curve
 
@@ -373,17 +422,22 @@ def main() -> int:
             fam_sets = sets["families"][fam]
             ids = list(fam_sets["S_conf_ok"][:150]) + list(fam_sets["S_unc"][:150])
             ids = [i for i in ids if i in word_recs]
-            kf = kflip_correlation(
-                ids=ids,
-                texts=texts,
-                conf=conf,
-                predict_p=predict_p_db,
-                get_top_words=get_top_words_db,
-                fam=fam,
-                ranking="supporting",
-            )
-            if kf:
-                rows.append(kf)
+            kf_key = (fam, "supporting", "k_flip_corr")
+            if kf_key in done_rows:
+                checkpoint_row(done_rows[kf_key])
+                log.info("%s k_flip_corr reused from checkpoint", fam)
+            else:
+                kf = kflip_correlation(
+                    ids=ids,
+                    texts=texts,
+                    conf=conf,
+                    predict_p=predict_p_db,
+                    get_top_words=get_top_words_db,
+                    fam=fam,
+                    ranking="supporting",
+                )
+                if kf:
+                    checkpoint_row(kf)
         else:
             log.warning("No DistilBERT word attrs yet — skip DistilBERT faithfulness")
 

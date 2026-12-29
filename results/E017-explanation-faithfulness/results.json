@@ -1,4 +1,8 @@
 {
   "experiment": "E017-explanation-faithfulness",
-  "n_rows": 19
+  "primary_margin": "predicted-class logit margin (log-odds)",
+  "secondary_margin": "probability |2p-1|",
+  "primary_ranking": "supporting (signed toward predicted class)",
+  "secondary_ranking": "absolute",
+  "n_rows": 36
 }
