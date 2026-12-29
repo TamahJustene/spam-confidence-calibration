@@ -1,0 +1,5 @@
+source,n,pct,note
+Enron,29765,74.48512299492005,
+SpamAssassin,7338,18.362903831235453,Assassin+SpamAssassin merged
+Ling-Spam,2858,7.151973173844499,
+RAW_LABELS,39961,100.0,"{'Enron': 29765, 'Assassin': 4134, 'SpamAssassin': 3204, 'Ling': 2858}"

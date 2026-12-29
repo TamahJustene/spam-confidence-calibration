@@ -1,206 +1,464 @@
 [
   {
-    "test_idx": 6744,
+    "test_idx": 1168,
+    "group": "confident error",
     "source": "SpamAssassin",
     "label": 0,
-    "xgb_temp_prob": 0.9555636527473561,
-    "xgb_confidence": 0.9555636527473561,
-    "snippet_redacted": "Personalize your Palm OS device",
+    "xgb_temp_prob": 0.9957365791070938,
+    "xgb_confidence": 0.9957365791070938,
+    "snippet_redacted": "CuteFTP exclusive: OmniPage Pro with DNS Say goodbye to paper. Dear GlobalSCAPE Customer, GlobalSCAPE has partnered with ScanSoft to offer you the latest version of OmniPage Pro, for just $99.99*",
     "highlights": {
-      "logistic_regression": [],
-      "xgboost": [
+      "logistic_regression": [
         {
-          "token": "your",
-          "attr": 0.677232027053833
+          "token": "you",
+          "attr": 0.7775026573038982
         },
         {
-          "token": "enron",
-          "attr": 0.4592914283275604
+          "token": "your",
+          "attr": 0.7331852096931492
+        },
+        {
+          "token": "2002",
+          "attr": -0.3824540216950205
         },
         {
           "token": "the",
-          "attr": 0.31151649355888367
+          "attr": -0.35812452773953135
         },
         {
-          "token": "on",
-          "attr": 0.1421305388212204
+          "token": "to",
+          "attr": -0.3554049615099008
+        }
+      ],
+      "xgboost": [
+        {
+          "token": "2002",
+          "attr": -0.7419093251228333
         },
         {
-          "token": "you",
-          "attr": -0.1317225992679596
+          "token": "your",
+          "attr": 0.6384740471839905
+        },
+        {
+          "token": "money",
+          "attr": 0.6060407161712646
+        },
+        {
+          "token": "enron",
+          "attr": 0.48509886860847473
+        },
+        {
+          "token": "remove",
+          "attr": 0.4696958065032959
         }
       ],
       "distilbert_matched": [
         {
-          "token": "os",
-          "attr": -0.6081372499465942
+          "token": "cuteftp",
+          "attr": 1.0404511094093323
         },
         {
-          "token": "palm",
-          "attr": -0.38646531105041504
+          "token": "$",
+          "attr": -0.7319052815437317
         },
         {
-          "token": "personalize",
-          "attr": 0.3059586137533188
+          "token": "2002",
+          "attr": -0.6731497645378113
         },
         {
-          "token": "your",
-          "attr": 0.16287699341773987
+          "token": "$",
+          "attr": -0.6594931483268738
         },
         {
-          "token": "device",
-          "attr": -0.13843253254890442
+          "token": "microsoft",
+          "attr": 0.48658812046051025
         }
       ]
     }
   },
   {
-    "test_idx": 7953,
+    "test_idx": 6571,
+    "group": "confident error",
     "source": "SpamAssassin",
     "label": 0,
-    "xgb_temp_prob": 0.937406583440879,
-    "xgb_confidence": 0.937406583440879,
-    "snippet_redacted": "This Weeks Movie Trivia Question from All Things New England This is a multi-part message in MIME format. ------=_NextPart_000_0027_01C24A78.6D4710A0 Content-Type: text/plain; charset=\"iso-[NUM]-1\" Content-Transfer-Encoding: quoted-printable Hello Friends! We hope you had",
+    "xgb_temp_prob": 0.9953283328617494,
+    "xgb_confidence": 0.9953283328617494,
+    "snippet_redacted": "Blatantly stolen from a friend's LJ Hello Fork, [URL] This kid has -way- WAY too much time on his hands. -- Best regards, [NAME] mailto:[EMAIL]",
     "highlights": {
       "logistic_regression": [
         {
-          "token": "20",
-          "attr": 0.38647357324629555
+          "token": "hello",
+          "attr": 0.3766984189116881
         },
         {
-          "token": "our",
-          "attr": 0.36808206864624676
+          "token": "[REDACTED]",
+          "attr": -0.34814268328463227
         },
         {
-          "token": "to",
-          "attr": -0.2857979109889842
+          "token": "fork",
+          "attr": -0.2588968415034261
         },
         {
-          "token": "you",
-          "attr": 0.20840886623323815
+          "token": "best",
+          "attr": 0.21768667040578416
         },
         {
-          "token": "questions",
-          "attr": -0.20435604308556876
+          "token": "php",
+          "attr": 0.21216867534567851
         }
       ],
       "xgboost": [
         {
-          "token": "everyone",
-          "attr": -0.6759369969367981
+          "token": "hello",
+          "attr": 1.0459496974945068
         },
         {
-          "token": "enron",
-          "attr": 0.4536485970020294
+          "token": "php",
+          "attr": 0.5657144784927368
         },
-        {
-          "token": "our",
-          "attr": 0.43311187624931335
-        },
-        {
-          "token": "here",
-          "attr": 0.37424445152282715
-        },
-        {
-          "token": "questions",
-          "attr": -0.3598128855228424
-        }
-      ],
-      "distilbert_matched": []
-    }
-  },
-  {
-    "test_idx": 987,
-    "source": "SpamAssassin",
-    "label": 0,
-    "xgb_temp_prob": 0.3777611889643376,
-    "xgb_confidence": 0.6222388110356625,
-    "snippet_redacted": "Eagle: Lieutenant governor's race competitive, unique Berkshire Eagle To unsubscribe, use the link at foot of this page. Breaking NewsLocal Headlines\u2022 Car with young driver said to swerve near police",
-    "highlights": {
-      "logistic_regression": [],
-      "xgboost": [
-        {
-          "token": "life",
-          "attr": 0.7911446690559387
-        },
-        {
-          "token": "body",
-          "attr": 0.6896003484725952
-        },
-        {
-          "token": "sex",
-          "attr": 0.5660032033920288
-        },
-        {
-          "token": "meeting",
-          "attr": -0.5340946316719055
-        },
-        {
-          "token": "writes",
-          "attr": -0.4900274872779846
-        }
-      ],
-      "distilbert_matched": []
-    }
-  },
-  {
-    "test_idx": 5728,
-    "source": "SpamAssassin",
-    "label": 1,
-    "xgb_temp_prob": 0.5529683267154362,
-    "xgb_confidence": 0.5529683267154362,
-    "snippet_redacted": "Re: Want to go on a date?",
-    "highlights": {
-      "logistic_regression": [],
-      "xgboost": [
         {
           "token": "the",
-          "attr": 0.4794251620769501
+          "attr": 0.5099295377731323
+        },
+        {
+          "token": "best",
+          "attr": 0.39501264691352844
         },
         {
           "token": "enron",
-          "attr": 0.3554714620113373
+          "attr": 0.38120391964912415
+        }
+      ],
+      "distilbert_matched": [
+        {
+          "token": "hello",
+          "attr": 0.4186219274997711
+        },
+        {
+          "token": "fork",
+          "attr": -0.41060173511505127
+        },
+        {
+          "token": "net",
+          "attr": 0.19898998737335205
+        },
+        {
+          "token": "blatantly",
+          "attr": 0.1971694529056549
+        },
+        {
+          "token": "friend",
+          "attr": 0.18493866920471191
+        }
+      ]
+    }
+  },
+  {
+    "test_idx": 1986,
+    "group": "uncertain but correct",
+    "source": "SpamAssassin",
+    "label": 0,
+    "xgb_temp_prob": 0.45950387003296317,
+    "xgb_confidence": 0.5404961299670368,
+    "snippet_redacted": "Struts 1.1 Article, JavaServer Faces Tech Talk, iXML & Widget Pages Patterns, JRun 4.0 Review ================================= TheServerSide Connection -Your J2EE Community Newsletter- ================================= September 4, [NUM] Circulation: [NUM] [NUM]+ No.",
+    "highlights": {
+      "logistic_regression": [
+        {
+          "token": "2002",
+          "attr": -0.45163561289492304
+        },
+        {
+          "token": "java",
+          "attr": -0.3868604021047201
+        },
+        {
+          "token": "software",
+          "attr": 0.32874714731452137
         },
         {
           "token": "your",
-          "attr": -0.3442341685295105
+          "attr": 0.17316201831409286
         },
         {
-          "token": "want",
-          "attr": 0.31177181005477905
-        },
-        {
-          "token": "date",
-          "attr": -0.2592252194881439
+          "token": "no",
+          "attr": 0.14063221457372507
         }
       ],
-      "distilbert_matched": []
+      "xgboost": [
+        {
+          "token": "2002",
+          "attr": -1.034771203994751
+        },
+        {
+          "token": "software",
+          "attr": 0.5749501585960388
+        },
+        {
+          "token": "september",
+          "attr": -0.4526320993900299
+        },
+        {
+          "token": "the",
+          "attr": 0.42571142315864563
+        },
+        {
+          "token": "some",
+          "attr": -0.408964604139328
+        }
+      ],
+      "distilbert_matched": [
+        {
+          "token": "javaserver",
+          "attr": -1.2428677901625633
+        },
+        {
+          "token": "2002",
+          "attr": -1.1022756099700928
+        },
+        {
+          "token": "your",
+          "attr": 0.947313666343689
+        },
+        {
+          "token": "tech",
+          "attr": -0.8638714551925659
+        },
+        {
+          "token": ".",
+          "attr": -0.6227216124534607
+        }
+      ]
     }
   },
   {
-    "test_idx": 1045,
+    "test_idx": 6260,
+    "group": "uncertain but correct",
     "source": "SpamAssassin",
     "label": 1,
-    "xgb_temp_prob": 0.999657547540301,
-    "xgb_confidence": 0.999657547540301,
-    "snippet_redacted": "Everybody Gets Paid - No Recruiting Needed Everybody gets paid. No recruiting required. Join and reserve a position for free now. Program is 18 weeks old and it's paying. Everybody",
+    "xgb_temp_prob": 0.5906511125280064,
+    "xgb_confidence": 0.5906511125280064,
+    "snippet_redacted": "HAWAI`I & ENENKIO KINGDOMS AMERICANS SHAME ! Reply From EnenKio The following message was recieved Saturday, 13 July [NUM].=20 Nothing has been amdended or changed. I hold no responcibility for",
     "highlights": {
-      "logistic_regression": [],
-      "xgboost": [],
-      "distilbert_matched": []
+      "logistic_regression": [
+        {
+          "token": "the",
+          "attr": -0.9598315222621593
+        },
+        {
+          "token": "enenkio",
+          "attr": 0.48540013824453687
+        },
+        {
+          "token": "to",
+          "attr": -0.30869437599594857
+        },
+        {
+          "token": "on",
+          "attr": -0.15375208492934453
+        },
+        {
+          "token": "of",
+          "attr": -0.1536767418205989
+        }
+      ],
+      "xgboost": [
+        {
+          "token": "investment",
+          "attr": 1.01697838306427
+        },
+        {
+          "token": "2002",
+          "attr": -0.5970958471298218
+        },
+        {
+          "token": "enron",
+          "attr": 0.3310014307498932
+        },
+        {
+          "token": "your",
+          "attr": -0.2778013348579407
+        },
+        {
+          "token": "offer",
+          "attr": 0.26818129420280457
+        }
+      ],
+      "distilbert_matched": [
+        {
+          "token": "hawai",
+          "attr": -2.9747320413589478
+        },
+        {
+          "token": "the",
+          "attr": -1.0708650350570679
+        },
+        {
+          "token": "the",
+          "attr": -0.9216497540473938
+        },
+        {
+          "token": "enenkio",
+          "attr": -0.623750988394022
+        },
+        {
+          "token": "enenkio",
+          "attr": -0.5864534005522728
+        }
+      ]
     }
   },
   {
-    "test_idx": 7445,
+    "test_idx": 546,
+    "group": "confident correct",
+    "source": "Ling-Spam",
+    "label": 0,
+    "xgb_temp_prob": 9.230152453801823e-05,
+    "xgb_confidence": 0.999907698475462,
+    "snippet_redacted": "lfg ' 98 lfg98 : international lexical functional grammar conference 30 june - 2 july [NUM] the university of queensland , brisbane , australia further information : * registration *",
+    "highlights": {
+      "logistic_regression": [
+        {
+          "token": "30",
+          "attr": -0.5524025595679631
+        },
+        {
+          "token": "00",
+          "attr": -0.5102386542065184
+        },
+        {
+          "token": "edu",
+          "attr": -0.3407241108347258
+        },
+        {
+          "token": "11",
+          "attr": -0.24773768897101225
+        },
+        {
+          "token": "10",
+          "attr": -0.1723437562676952
+        }
+      ],
+      "xgboost": [
+        {
+          "token": "linguistics",
+          "attr": -1.053587794303894
+        },
+        {
+          "token": "edu",
+          "attr": -1.0440913438796997
+        },
+        {
+          "token": "university",
+          "attr": -0.7828461527824402
+        },
+        {
+          "token": "your",
+          "attr": -0.36523544788360596
+        },
+        {
+          "token": "12",
+          "attr": -0.3208281397819519
+        }
+      ],
+      "distilbert_matched": [
+        {
+          "token": "grammar",
+          "attr": -1.4284378290176392
+        },
+        {
+          "token": ":",
+          "attr": -0.6594740748405457
+        },
+        {
+          "token": "lexical",
+          "attr": -0.640608161687851
+        },
+        {
+          "token": ":",
+          "attr": -0.46889933943748474
+        },
+        {
+          "token": ":",
+          "attr": -0.427873432636261
+        }
+      ]
+    }
+  },
+  {
+    "test_idx": 3800,
+    "group": "confident correct",
     "source": "SpamAssassin",
     "label": 0,
-    "xgb_temp_prob": 0.005704496497088244,
-    "xgb_confidence": 0.9942955035029117,
-    "snippet_redacted": "[ILUG] [OT] Renaming Cookies Hi All, Does anyone know if it is possible to just rename the cookie files, as in [EMAIL] -> [EMAIL]? If so, what's the easiest way",
+    "xgb_temp_prob": 3.88493160469809e-06,
+    "xgb_confidence": 0.9999961150683953,
+    "snippet_redacted": "RE: [Razor-users] spamassassin+razor2 [NAME], Thank you very much, it solves the problem!!!! [NAME] -----Original Message----- From: [EMAIL] [mailto:[EMAIL]]On Behalf Of [NAME] Sent: September 5, [NUM] 4:38 PM To:",
     "highlights": {
-      "logistic_regression": [],
-      "xgboost": [],
-      "distilbert_matched": []
+      "logistic_regression": [
+        {
+          "token": "razor",
+          "attr": -0.8247680169715448
+        },
+        {
+          "token": "users",
+          "attr": -0.4924044433906203
+        },
+        {
+          "token": "2002",
+          "attr": -0.36048606481501055
+        },
+        {
+          "token": "the",
+          "attr": -0.3375540441342379
+        },
+        {
+          "token": "net",
+          "attr": 0.16878545095303232
+        }
+      ],
+      "xgboost": [
+        {
+          "token": "wrote",
+          "attr": -1.0842909812927246
+        },
+        {
+          "token": "listinfo",
+          "attr": -0.7005274891853333
+        },
+        {
+          "token": "2002",
+          "attr": -0.7003200650215149
+        },
+        {
+          "token": "re",
+          "attr": -0.6586525440216064
+        },
+        {
+          "token": "pm",
+          "attr": -0.5617969632148743
+        }
+      ],
+      "distilbert_matched": [
+        {
+          "token": "[REDACTED]",
+          "attr": -1.1314866542816162
+        },
+        {
+          "token": "[",
+          "attr": -0.7042850852012634
+        },
+        {
+          "token": "the",
+          "attr": -0.5585355162620544
+        },
+        {
+          "token": "[REDACTED]",
+          "attr": -0.4962172508239746
+        },
+        {
+          "token": "razor",
+          "attr": -0.46303921937942505
+        }
+      ]
     }
   }
 ]

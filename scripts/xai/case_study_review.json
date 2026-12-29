@@ -1,0 +1,108 @@
+[
+  {
+    "test_idx": 1168,
+    "group": "confident error",
+    "snippet": "CuteFTP exclusive: OmniPage Pro with DNS Say goodbye to paper. Dear GlobalSCAPE Customer, GlobalSCAPE has partnered with ScanSoft to offer you the latest version of OmniPage Pro, for just $99.99*",
+    "allowed_tokens": [
+      "$",
+      "2002",
+      "cuteftp",
+      "enron",
+      "microsoft",
+      "money",
+      "remove",
+      "the",
+      "to",
+      "you",
+      "your"
+    ]
+  },
+  {
+    "test_idx": 6571,
+    "group": "confident error",
+    "snippet": "Blatantly stolen from a friend's LJ Hello Fork, [URL] This kid has -way- WAY too much time on his hands. -- Best regards, [NAME] mailto:[EMAIL]",
+    "allowed_tokens": [
+      "best",
+      "blatantly",
+      "enron",
+      "fork",
+      "friend",
+      "hello",
+      "net",
+      "php",
+      "the"
+    ]
+  },
+  {
+    "test_idx": 1986,
+    "group": "uncertain but correct",
+    "snippet": "Struts 1.1 Article, JavaServer Faces Tech Talk, iXML & Widget Pages Patterns, JRun 4.0 Review ================================= TheServerSide Connection -Your J2EE Community Newsletter- ================================= September 4, [NUM] Circulation: [NUM] [NUM]+ No.",
+    "allowed_tokens": [
+      ".",
+      "2002",
+      "java",
+      "javaserver",
+      "no",
+      "september",
+      "software",
+      "some",
+      "tech",
+      "the",
+      "your"
+    ]
+  },
+  {
+    "test_idx": 6260,
+    "group": "uncertain but correct",
+    "snippet": "HAWAI`I & ENENKIO KINGDOMS AMERICANS SHAME ! Reply From EnenKio The following message was recieved Saturday, 13 July [NUM].=20 Nothing has been amdended or changed. I hold no responcibility for",
+    "allowed_tokens": [
+      "2002",
+      "enenkio",
+      "enron",
+      "hawai",
+      "investment",
+      "of",
+      "offer",
+      "on",
+      "the",
+      "to",
+      "your"
+    ]
+  },
+  {
+    "test_idx": 546,
+    "group": "confident correct",
+    "snippet": "lfg ' 98 lfg98 : international lexical functional grammar conference 30 june - 2 july [NUM] the university of queensland , brisbane , australia further information : * registration *",
+    "allowed_tokens": [
+      "00",
+      "10",
+      "11",
+      "12",
+      "30",
+      ":",
+      "edu",
+      "grammar",
+      "lexical",
+      "linguistics",
+      "university",
+      "your"
+    ]
+  },
+  {
+    "test_idx": 3800,
+    "group": "confident correct",
+    "snippet": "RE: [Razor-users] spamassassin+razor2 [NAME], Thank you very much, it solves the problem!!!! [NAME] -----Original Message----- From: [EMAIL] [mailto:[EMAIL]]On Behalf Of [NAME] Sent: September 5, [NUM] 4:38 PM To:",
+    "allowed_tokens": [
+      "2002",
+      "[",
+      "listinfo",
+      "net",
+      "pm",
+      "razor",
+      "re",
+      "the",
+      "users",
+      "wrote"
+    ]
+  }
+]

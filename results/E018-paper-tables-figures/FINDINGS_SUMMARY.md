@@ -1,23 +1,27 @@
 # FINDINGS_SUMMARY (E018)
 
 ## Question 1 — Why are F1 and ECE decoupled?
-Across families, detection F1 stays high while ECE differs because the models are wrong in different directions and magnitudes. Random forest is the most under-confident (largest negative OCI and slope a>1 on validation logits). Logistic regression and XGBoost are also under-confident; matched DistilBERT is slightly over-confident. Temperature Scaling removes most ECE for every family, consistent with a largely global scale problem.
+Across families, detection F1 stays high while ECE differs because the models are wrong in different directions and magnitudes. Random forest is the most under-confident (largest negative OCI and slope a>1 on validation logits). Logistic regression and XGBoost are also under-confident; matched DistilBERT is slightly over-confident. Temperature Scaling alone achieves most of the ECE reduction of a full scale-and-shift map (family-wise shares in the H1 note), so most miscalibration is a global scale of the logit; the shift term still matters for LR and XGBoost.
 
 ## Question 2 — Why does one global Temperature Scaling suffice?
-After Temperature Scaling, adding predictive entropy and TF-IDF ambiguity (with interactions) does not improve out-of-fold log-likelihood for any family (all primary delta confidence intervals include zero). That explains why the adaptive calibrator cannot beat a single temperature on this protocol. A secondary length covariate improves likelihood only for random forest; this is reported as a limited exception, not as support for the historical adaptive features.
+After Temperature Scaling, adding u, s and their interactions with the logit gives no detectable out-of-fold likelihood gain for any family: all primary 95% intervals include zero (half-widths in the H2 note). This residual test approximately diagnoses why the historical adaptive calibrator cannot beat a single temperature; it is a post hoc CV diagnostic on the test split, not a new calibrator. A secondary length covariate improves likelihood only for random forest.
 
 ## Question 3 — What do models rely on when confident / confidently wrong?
-Classical attributions concentrate on a small set of TF-IDF features. A non-zero share of top features are source-specific tokens relative to the vocabulary baseline, and the manual audit separates content words from headers/URLs. DistilBERT attributions (first 256 tokens only) are summarised separately; deletion checks test whether top-attributed tokens move the margin more than random deletions. Attributions are associations, not causal effects. Random-forest TreeSHAP absolute values were numerically unstable on this pipeline, so RF top-feature ranks are not interpreted; RF deletion checks also failed the faithfulness criterion.
+Classical attributions concentrate on a small set of TF-IDF features. Provisional top-20 audit counts, drafted with AI assistance and pending author review (content / header / named entity / url / other / unsure; other covers function words, years and fragments): logistic_regression 2/1/2/0/15/0, random_forest 5/2/2/1/8/2, xgboost 5/2/2/1/9/1, distilbert_matched 9/1/6/0/2/2. Source-specific tokens are enriched in all three classical top-20 lists relative to the vocabulary baseline after merging Assassin/SpamAssassin labels; they do not carry higher attribution mass on confident errors for LR, RF or XGB. For DistilBERT the top-20 share is 0.20 and the mass on confident errors / correct is 0.049 / 0.120. DistilBERT confident errors are more concentrated than confident-correct emails on the explained subset (see H3). Deletion checks use the predicted-class logit margin and supporting-word ranking; headline results: logistic_regression: n=300 k=5 faithful=True logit_diff=1.386; logistic_regression k_flip Spearman=0.888 (n=300, median_k=3.0, %censored20=20.0); random_forest: n=160 k=5 faithful=True logit_diff=1.052; random_forest k_flip Spearman=0.844 (n=200, median_k=5.0, %censored20=24.0); xgboost: n=300 k=5 faithful=True logit_diff=2.483; xgboost k_flip Spearman=0.739 (n=300, median_k=2.5, %censored20=13.3); distilbert_matched: n=300 k=5 faithful=True logit_diff=0.410; distilbert_matched k_flip Spearman=0.462 (n=167, median_k=20.0, %censored20=79.0). Attributions are associations, not causal effects.
 
 ## Hypothesis verdicts
 
-- H1: supported — RF a=3.77, OCI_uncal=-0.090
-- H2: supported for primary u+s — all u+s CIs include 0; RF+n_words delta CI excludes 0 (0.0021,0.0100) (H2 concerns u,s; length is secondary)
-- H3: partially supported — XGBoost Spearman(C5, confidence)=0.517; conf_err is not more concentrated than conf_ok (XGBoost C5 Cliffs delta=-0.54); LR/RF C5 conf_err vs conf_ok null
-- H4: partially supported — baseline source-specific share=0.071; top20 shares=[0.20,0.45,0.35]; attribution mass on conf_err is not higher than on conf_ok for LR or XGBoost
-- H5: not supported / inconclusive — DistilBERT Spearman(C5, confidence)=-0.013; DistilBERT deletion CIs include 0 at k=1,3,5,10 (not faithful under the preregistered rule)
+| Hypothesis | Verdict | Key number |
+| --- | --- | --- |
+| H1 | supported | RF a=3.77, OCI_uncal=-0.090; logistic_regression TS/ab=0.94; random_forest TS/ab=1.00; xgboost TS/ab=0.91; distilbert_matched TS/ab=0.87 |
+| H2 | supported | all u+s CIs include 0; half-widths 0.0009–0.0040 log-loss; RF+n_words delta CI excludes 0 (0.0021,0.0100) |
+| H3 | partially supported | LR rho=-0.115 (n=999); RF rho=0.164 (n=150); XGB rho=0.517; XGB C5 Cliffs(err-ok)=-0.538; DB C5 err/ok med=0.256/0.210 diff CI=[0.034,0.174] n_err=42 |
+| H4 | partially supported | baseline=0.071; top20 shares=[0.2, 0.25, 0.35]; logistic_regression mass err/ok=0.036/0.179; random_forest mass err/ok=0.197/0.255; xgboost mass err/ok=0.166/0.273 (top-20 enrichment yes; higher mass on conf_err not supported) |
+| H5 | partially supported | DB median C5=0.209, H=0.894 (n=688); classical S_rand medians C5=logistic_regression 0.292, random_forest 0.182, xgboost 0.353; H=logistic_regression 0.853, random_forest 0.681, xgboost 0.636; DB Spearman(C5, conf)=0.076 CI[-0.014,0.163]; supporting faithful_ks=['1', '3', '5', '10'] of 4; deletion n=300; entropy higher than classical S_rand; C5 not lower than every classical family; deletion checks pass at all reported k |
 
 ## Notes
-- RF TreeSHAP used reduced explanation-set sizes (~17s/email).
+- Hypotheses were written in `PREREGISTRATION.md` before E012–E018 (local birth 2026-12-16 13:25); they were not registered with an external registry (pre-specified, not preregistered).
+- RF attributions use interventional TreeSHAP (`model_output=probability`, additivity on); path-dependent results were discarded (A5).
 - DistilBERT sees only the first 256 tokens; classical models see up to 8,000 characters.
-- Case studies use SpamAssassin/Ling-Spam only; snippets redacted to ≤30 words.
+- Case studies: `CASE_STUDIES.md` (SpamAssassin/Ling-Spam only; ≤30 words; personal names redacted).
+- Confident-error group sizes are modest (~40–50); medians are informative but tests are weak.
