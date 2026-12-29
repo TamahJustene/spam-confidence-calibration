@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""E015: source-specific shortcut features and manual top-feature audit."""
+"""E015: source-specific shortcut features and top-feature audit."""
 
 from __future__ import annotations
 
 import logging
-import re
 import sys
 import traceback
 from pathlib import Path
@@ -38,28 +37,39 @@ def setup_log(path: Path) -> logging.Logger:
     return logger
 
 
-def audit_label(token: str) -> str:
-    t = token.lower()
-    if re.search(r"https?|www\.|\.com|\.org|\.net|\.edu|http", t):
-        return "url_or_domain"
-    if "@" in t or "mailto" in t:
-        return "named_entity"
-    if re.search(
-        r"^(from|to|subject|cc|bcc|date|received|message-id|content-type|mime|charset|boundary)\b",
-        t,
-    ):
-        return "header_or_formatting"
-    if re.search(r"content-transfer|multipart|quoted-printable|nbsp|amp;|quot;", t):
-        return "header_or_formatting"
-    if re.search(r"\b(street|avenue|road|phone|tel|fax)\b", t):
-        return "named_entity"
-    if t in {"re", "fw", "fwd", "nbsp", "amp", "quot", "lt", "gt"}:
-        return "header_or_formatting"
-    if re.fullmatch(r"[^a-z0-9]+", t):
-        return "other"
-    if len(t) <= 2 and t.isalpha():
-        return "unsure"
-    return "content_word"
+AUDIT_LABELS_PATH = Path(__file__).resolve().parent / "audit_labels.csv"
+AUDIT_CATEGORIES = ["content_word", "header_or_formatting", "named_entity", "url_or_domain", "other", "unsure"]
+LABEL_SOURCE = "ai_assisted_pending_author_review"
+
+
+def load_audit_labels() -> dict:
+    table = pd.read_csv(AUDIT_LABELS_PATH, dtype=str, keep_default_na=False)
+    bad = set(table["audit_label"]) - set(AUDIT_CATEGORIES)
+    if bad:
+        raise ValueError(f"Unknown audit labels: {sorted(bad)}")
+    return {r.feature.lower(): (r.audit_label, r.rationale) for r in table.itertuples(index=False)}
+
+
+def audit_fields(feat: str, labels: dict) -> dict:
+    if feat.lower() in labels:
+        label, why = labels[feat.lower()]
+        return {"audit_label": label, "rationale": why, "label_source": LABEL_SOURCE}
+    return {"audit_label": "unsure", "rationale": "not yet labelled", "label_source": "unlabelled"}
+
+
+def db_mass_share(recs: dict, ids, source_specific: dict) -> float:
+    shares = []
+    for gi in ids:
+        rec = recs.get(int(gi))
+        if rec is None:
+            continue
+        a = np.abs(np.asarray(rec["attrs"], float))
+        tot = float(a.sum())
+        if tot <= 0:
+            continue
+        mask = np.array([w.lower() in source_specific for w in rec["words"]], dtype=bool)
+        shares.append(float(a[mask].sum() / tot))
+    return float(np.mean(shares)) if shares else float("nan")
 
 
 def is_source_specific_feature(feat: str, source_specific: dict) -> bool:
@@ -151,6 +161,7 @@ def main() -> int:
         families = ["logistic_regression", "random_forest", "xgboost"]
         share_rows = []
         audit_rows = []
+        labels = load_audit_labels()
 
         for fam in families:
             fam_top20 = tops[tops["family"] == fam].head(20)
@@ -196,7 +207,7 @@ def main() -> int:
                         "feature": feat,
                         "mean_attribution": float(r["mean_attribution"]),
                         "direction": r["direction"],
-                        "manual_label": audit_label(feat),
+                        **audit_fields(feat, labels),
                         "is_source_specific": is_source_specific_feature(feat, source_specific),
                     }
                 )
@@ -207,6 +218,14 @@ def main() -> int:
             db = pd.read_csv(db_file).head(30)
             feats20 = db.head(20)["feature"].astype(str).tolist()
             n_src = sum(1 for f in feats20 if f.lower() in source_specific)
+            db_mass_err = db_mass_ok = float("nan")
+            words_path = cache / "attrs_distilbert_matched_words.json"
+            if words_path.exists():
+                recs = {int(r["test_idx"]): r for r in load_json(words_path)}
+                db_sets = sets["families"]["distilbert_matched"]
+                # Same sets as E016: all confident errors and the first 150 confident-correct.
+                db_mass_err = db_mass_share(recs, db_sets["S_conf_err"], source_specific)
+                db_mass_ok = db_mass_share(recs, list(db_sets["S_conf_ok"])[:150], source_specific)
             share_rows.append(
                 {
                     "family": "distilbert_matched",
@@ -214,8 +233,8 @@ def main() -> int:
                     "top20_source_specific_share": n_src / max(len(feats20), 1),
                     "n_top20": len(feats20),
                     "n_top20_source_specific": n_src,
-                    "attr_mass_source_specific_S_conf_err": np.nan,
-                    "attr_mass_source_specific_S_conf_ok": np.nan,
+                    "attr_mass_source_specific_S_conf_err": db_mass_err,
+                    "attr_mass_source_specific_S_conf_ok": db_mass_ok,
                 }
             )
             for rank, r in enumerate(db.itertuples(index=False), start=1):
@@ -227,7 +246,7 @@ def main() -> int:
                         "feature": feat,
                         "mean_attribution": float(getattr(r, "mean_attribution", np.nan)),
                         "direction": getattr(r, "direction", ""),
-                        "manual_label": audit_label(feat),
+                        **audit_fields(feat, labels),
                         "is_source_specific": feat.lower() in source_specific,
                     }
                 )
@@ -241,6 +260,7 @@ def main() -> int:
                 "vocab_size": int(len(vocab)),
                 "n_source_specific": int(len(source_specific)),
                 "baseline_share": baseline_share,
+                "audit_label_source": LABEL_SOURCE,
                 "outputs": [
                     "table_XAI5_feature_audit.csv",
                     "table_XAI6_source_specific_share.csv",
@@ -253,9 +273,10 @@ def main() -> int:
         audit_df = pd.DataFrame(audit_rows)
         audit_counts = (
             audit_df[audit_df["rank"] <= 20]
-            .groupby(["family", "manual_label"])
+            .groupby(["family", "audit_label"])
             .size()
             .unstack(fill_value=0)
+            .reindex(columns=AUDIT_CATEGORIES, fill_value=0)
             .to_dict()
             if len(audit_rows)
             else {}
@@ -265,18 +286,20 @@ def main() -> int:
             """# E015 shortcut / artefact features
 
 ## Purpose
-Measure how often top attributions fall on source-corpus-specific tokens, and manually audit top features.
+Measure how often top attributions fall on source-corpus-specific tokens, and audit top features.
 
 ## Protocol
 - Fit binary CountVectorizer(min_df=5) unigrams on the fit partition.
 - Map `Assassin` and `SpamAssassin` to one source before source-specific detection (B5).
 - Source-specific if df≥20 and >90% of occurrences in one merged source.
 - Compare baseline vocabulary share to each family's global top-20 and attribution mass on S_conf_err vs S_conf_ok.
-- Manual labels assigned heuristically for supervisor review; counts written to `audit_label_counts_top20.json`.
+- Run after E016 so the DistilBERT row uses the final top-20 words. DistilBERT attribution mass uses the E016 sets (42 errors, 150 correct).
+- Audit labels come from `scripts/xai/audit_labels.csv`, one label and rationale per feature, judged from its use in the corpus. An AI assistant drafted them and they await author review. Counts are in `audit_label_counts_top20.json`.
+- Function words, years and fragments are labelled `other`; features with split usage are `unsure`.
 - Corpus composition table includes Enron share (~74.5%).
 
 ## Limitations
-Manual labels are provisional. Bigram TF-IDF features count as source-specific if any unigram part is. Pooled random split + Enron dominance imply shortcut risk (no cross-corpus test in this round).
+Audit labels are provisional until reviewed by an author. The audit covers the top 20 features per family because only those were stored. Most DistilBERT top-20 words occur in a single explained email, since E016 averages over occurrences only. Bigram TF-IDF features count as source-specific if any unigram part is. Pooled random split + Enron dominance imply shortcut risk (no cross-corpus test in this round).
 """,
             encoding="utf-8",
         )

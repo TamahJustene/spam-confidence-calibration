@@ -1,0 +1,53 @@
+feature,audit_label,rationale
+the,other,function word
+you,other,function word
+to,other,function word (only about 6% of uses are followed by a colon)
+your,other,function word
+on,other,function word
+that,other,function word
+our,other,function word
+and,other,function word
+for,other,function word
+of,other,function word
+if,other,function word
+will,other,function word (mostly auxiliary verb)
+no,other,function word
+here,content_word,adverb; often part of a call to action such as click here
+thanks,content_word,ordinary word
+attached,content_word,ordinary word
+money,content_word,ordinary word
+save,content_word,ordinary word
+file,content_word,ordinary word
+enron,named_entity,company name
+vince,named_entity,personal name
+ect,header_or_formatting,part of internal Enron mail addresses in headers and forwarding lines
+2001,other,year; mixes header timestamps and body dates
+2002,other,year; mixes header timestamps and body dates
+2005,other,year; mixes header timestamps and body dates
+wrote,header_or_formatting,reply quoting line (about 85% followed by a colon)
+writes,header_or_formatting,reply quoting line in both explained emails
+re,header_or_formatting,reply subject prefix (about 71% followed by a colon)
+pm,header_or_formatting,time marker; sampled uses are mostly header timestamps
+am,unsure,about half time marker and half verb
+date,unsure,about half header field and half ordinary word
+http,url_or_domain,URL scheme
+listinfo,url_or_domain,path segment of mailing-list URLs
+spectrometer,content_word,ordinary word
+supervisor,content_word,ordinary word
+pipes,content_word,ordinary word
+cleburne,named_entity,place or plant name
+maragos,named_entity,personal name
+inderpal,named_entity,personal name
+backplanes,unsure,bracketed subject tag; meaning unclear
+congrats,content_word,ordinary word
+hes,other,fragment of a split word
+wheeler,named_entity,company name in the explained email
+marbles,content_word,ordinary word
+itinerary,content_word,ordinary word
+singh,named_entity,personal name
+glory,content_word,ordinary word
+revision,content_word,ordinary word
+7553,other,digits of a fax number
+ncl,unsure,abbreviation with unclear meaning in the explained email
+football,content_word,ordinary word
+sinderson,named_entity,personal name

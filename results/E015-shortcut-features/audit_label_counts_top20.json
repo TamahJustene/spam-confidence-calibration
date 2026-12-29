@@ -1,26 +1,38 @@
 {
   "content_word": {
-    "distilbert_matched": 20,
-    "logistic_regression": 15,
-    "random_forest": 14,
-    "xgboost": 15
+    "distilbert_matched": 9,
+    "logistic_regression": 2,
+    "random_forest": 5,
+    "xgboost": 5
   },
   "header_or_formatting": {
-    "distilbert_matched": 0,
+    "distilbert_matched": 1,
     "logistic_regression": 1,
-    "random_forest": 1,
+    "random_forest": 2,
     "xgboost": 2
   },
-  "unsure": {
-    "distilbert_matched": 0,
-    "logistic_regression": 4,
-    "random_forest": 4,
-    "xgboost": 3
+  "named_entity": {
+    "distilbert_matched": 6,
+    "logistic_regression": 2,
+    "random_forest": 2,
+    "xgboost": 2
   },
   "url_or_domain": {
     "distilbert_matched": 0,
     "logistic_regression": 0,
     "random_forest": 1,
-    "xgboost": 0
+    "xgboost": 1
+  },
+  "other": {
+    "distilbert_matched": 2,
+    "logistic_regression": 15,
+    "random_forest": 8,
+    "xgboost": 9
+  },
+  "unsure": {
+    "distilbert_matched": 2,
+    "logistic_regression": 0,
+    "random_forest": 2,
+    "xgboost": 1
   }
 }

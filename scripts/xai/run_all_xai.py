@@ -13,8 +13,8 @@ SCRIPTS = [
     "run_e012_miscalibration_shape.py",
     "run_e013_residual_error.py",
     "run_e014_classical_attributions.py",
-    "run_e015_shortcut_features.py",
     "run_e016_distilbert_attributions.py",
+    "run_e015_shortcut_features.py",  # needs the E016 top words
     "run_e017_faithfulness.py",
     "run_e018_paper_tables_figures.py",
 ]
