@@ -147,16 +147,21 @@ def main() -> int:
             rel = float(abs(token_attr.sum() - (f_x - f_b)) / denom) if denom > 1e-8 else float("nan")
             return token_attr, tokens, rel, float(delta.detach().cpu().numpy().reshape(-1)[0])
 
-        # Timing probe
-        probe = s_rand[:20]
-        t0 = time.time()
-        rels = []
-        for gi in probe:
-            _, _, rel, _ = explain_one(test.iloc[gi]["text"], n_steps=50)
-            rels.append(rel)
-        elapsed20 = time.time() - t0
-        per = elapsed20 / 20
-        log.info("Timing 20 emails: %.1fs total, %.2fs/email", elapsed20, per)
+        # Timing probe (reuse the recorded value when every email is already cached)
+        cached_path = cache / "attrs_distilbert_matched_words.json"
+        prior_path = exp_dir / "results.json"
+        prior_per = load_json(prior_path).get("timing_20_sec_per_email") if prior_path.exists() else None
+        cached_ids = {int(r["test_idx"]) for r in load_json(cached_path)} if cached_path.exists() else set()
+        if prior_per and (set(s_rand) | set(s_ok) | set(s_unc) | set(s_err)) <= cached_ids:
+            per = float(prior_per)
+            log.info("All emails cached; reusing recorded timing %.2fs/email", per)
+        else:
+            t0 = time.time()
+            for gi in s_rand[:20]:
+                explain_one(test.iloc[gi]["text"], n_steps=50)
+            elapsed20 = time.time() - t0
+            per = elapsed20 / 20
+            log.info("Timing 20 emails: %.1fs total, %.2fs/email", elapsed20, per)
 
         # Project full set size
         n_full = len(set(s_rand) | set(s_ok) | set(s_unc) | set(s_err))
@@ -179,48 +184,100 @@ def main() -> int:
             reduced,
         )
 
+        def dump_word_cache(path: Path, maps: list[dict], rels: dict[int, float]) -> None:
+            tmp = path.with_suffix(".tmp")
+            dump_json(
+                tmp,
+                [
+                    {
+                        "test_idx": r["test_idx"],
+                        "words": r["words"],
+                        "attrs": [float(x) for x in np.asarray(r["attrs"]).tolist()],
+                        "relative_delta": (
+                            None
+                            if not np.isfinite(rels.get(int(r["test_idx"]), np.nan))
+                            else float(rels[int(r["test_idx"])])
+                        ),
+                    }
+                    for r in maps
+                ],
+            )
+            tmp.replace(path)
+
+        def delta_from_cache(text: str, wattr: np.ndarray) -> float:
+            # [CLS]/[SEP]/[PAD] equal the baseline, so their IG is zero and the
+            # cached word attributions sum to the full IG total.
+            input_ids, attention_mask = encode(text)
+            baseline = make_baseline(input_ids)
+            with torch.no_grad():
+                f_x = float(forward_margin(input_ids, attention_mask).cpu().numpy()[0])
+                f_b = float(forward_margin(baseline, attention_mask).cpu().numpy()[0])
+            denom = abs(f_x - f_b)
+            return float(abs(float(np.sum(wattr)) - (f_x - f_b)) / denom) if denom > 1e-8 else float("nan")
+
+        def explain_with_retry(text: str) -> tuple[list[str], np.ndarray, float]:
+            token_attr, tokens, rel, _ = explain_one(text, n_steps=50)
+            if rel == rel and rel > 0.05:
+                token_attr, tokens, rel, _ = explain_one(text, n_steps=200)
+            words, wattr = merge_wordpieces(tokens, token_attr)
+            return words, wattr, rel
+
         words_path = cache / "attrs_distilbert_matched_words.json"
         word_attr_maps: list[dict] = []
         done_ids: set[int] = set()
+        records_by_idx: dict[int, dict] = {}
+        rel_by_idx: dict[int, float] = {}
         if words_path.exists():
             prev = load_json(words_path)
             prev_map = {int(r["test_idx"]): r for r in prev}
             for gi in need:
                 if gi in prev_map:
                     rec = prev_map[gi]
+                    wattr = np.asarray(rec["attrs"], dtype=float)
                     word_attr_maps.append(
                         {
                             "test_idx": int(gi),
                             "words": rec["words"],
-                            "attrs": np.asarray(rec["attrs"], dtype=float),
+                            "attrs": wattr,
                         }
                     )
                     done_ids.add(int(gi))
-            log.info("Resuming DistilBERT IG: %d/%d already cached", len(done_ids), len(need))
+                    raw_rel = rec.get("relative_delta", np.nan)
+                    rel = float(raw_rel) if raw_rel is not None else float("nan")
+                    rel_by_idx[int(gi)] = rel
+                    records_by_idx[int(gi)] = {
+                        "test_idx": int(gi),
+                        "relative_delta": rel,
+                        "C5": attribution_concentration(wattr, 5) if len(wattr) else np.nan,
+                        "C20": attribution_concentration(wattr, 20) if len(wattr) else np.nan,
+                        "H": attribution_entropy(wattr) if len(wattr) else np.nan,
+                        "n_words": int(len(wattr)),
+                    }
+            n_rel = sum(np.isfinite(rel_by_idx.get(gi, np.nan)) for gi in done_ids)
+            log.info(
+                "Resuming DistilBERT IG: %d/%d already cached (%d with stored relative_delta)",
+                len(done_ids),
+                len(need),
+                n_rel,
+            )
 
-        records_by_idx: dict[int, dict] = {}
-        rel_by_idx: dict[int, float] = {}
-        for rec in word_attr_maps:
-            gi = int(rec["test_idx"])
-            wattr = np.asarray(rec["attrs"], float)
-            rel_by_idx[gi] = float("nan")
-            records_by_idx[gi] = {
-                "test_idx": gi,
-                "relative_delta": np.nan,
-                "C5": attribution_concentration(wattr, 5) if len(wattr) else np.nan,
-                "C20": attribution_concentration(wattr, 20) if len(wattr) else np.nan,
-                "H": attribution_entropy(wattr) if len(wattr) else np.nan,
-                "n_words": int(len(wattr)),
-            }
+        recover = [gi for gi in need if gi in done_ids and not np.isfinite(rel_by_idx.get(gi, np.nan))]
+        if recover:
+            log.info("Recovering missing IG relative_delta for %d cached emails (attrs kept)", len(recover))
+        attr_index = {int(r["test_idx"]): i for i, r in enumerate(word_attr_maps)}
+        for k, gi in enumerate(recover):
+            rel = delta_from_cache(test.iloc[gi]["text"], word_attr_maps[attr_index[int(gi)]]["attrs"])
+            rel_by_idx[int(gi)] = rel
+            records_by_idx[int(gi)]["relative_delta"] = rel
+            if (k + 1) % 50 == 0 or (k + 1) == len(recover):
+                dump_word_cache(words_path, word_attr_maps, rel_by_idx)
+                log.info("Delta recovery %d/%d", k + 1, len(recover))
 
         todo = [gi for gi in need if gi not in done_ids]
         for k, gi in enumerate(todo):
-            text = test.iloc[gi]["text"]
-            token_attr, tokens, rel, _ = explain_one(text, n_steps=50)
-            if rel == rel and rel > 0.05:
-                token_attr, tokens, rel, _ = explain_one(text, n_steps=200)
-            words, wattr = merge_wordpieces(tokens, token_attr)
+            words, wattr, rel = explain_with_retry(test.iloc[gi]["text"])
             word_attr_maps.append({"test_idx": int(gi), "words": words, "attrs": wattr})
+            attr_index[int(gi)] = len(word_attr_maps) - 1
             rel_by_idx[int(gi)] = rel
             records_by_idx[int(gi)] = {
                 "test_idx": int(gi),
@@ -231,32 +288,10 @@ def main() -> int:
                 "n_words": int(len(words)),
             }
             if (k + 1) % 10 == 0 or (k + 1) == len(todo):
-                # checkpoint after every 10 new emails
-                dump_json(
-                    words_path,
-                    [
-                        {
-                            "test_idx": r["test_idx"],
-                            "words": r["words"],
-                            "attrs": [float(x) for x in np.asarray(r["attrs"]).tolist()],
-                        }
-                        for r in word_attr_maps
-                    ],
-                )
+                dump_word_cache(words_path, word_attr_maps, rel_by_idx)
                 log.info("Progress %d/%d new (total cached %d/%d)", k + 1, len(todo), len(word_attr_maps), len(need))
 
-        # Final cache write
-        dump_json(
-            words_path,
-            [
-                {
-                    "test_idx": r["test_idx"],
-                    "words": r["words"],
-                    "attrs": [float(x) for x in np.asarray(r["attrs"]).tolist()],
-                }
-                for r in word_attr_maps
-            ],
-        )
+        dump_word_cache(words_path, word_attr_maps, rel_by_idx)
         rel_final = [float(rel_by_idx.get(gi, np.nan)) for gi in need]
         records = [records_by_idx[gi] for gi in need if gi in records_by_idx]
         np.savez_compressed(
@@ -339,9 +374,14 @@ def main() -> int:
             "n_S_unc": len(s_unc),
             "reduced_sets": reduced,
             "sec_per_email": per,
+            "n_relative_delta": int(np.isfinite(np.asarray(rel_final, float)).sum()),
             "relative_delta_mean": float(np.nanmean(rel_final)),
-            "relative_delta_p95": float(np.nanpercentile(rel_final, 95)) if len(rel_final) else np.nan,
-            "frac_rel_delta_gt_0_05": float(np.nanmean(np.asarray(rel_final, float) > 0.05)),
+            "relative_delta_p95": float(np.nanpercentile(rel_final, 95)) if np.isfinite(np.asarray(rel_final, float)).any() else np.nan,
+            "frac_rel_delta_gt_0_05": (
+                float(np.mean(np.asarray(rel_final, float)[np.isfinite(np.asarray(rel_final, float))] > 0.05))
+                if np.isfinite(np.asarray(rel_final, float)).any()
+                else np.nan
+            ),
             "spearman_C5_confidence": float(rho) if rho == rho else np.nan,
             "spearman_ci_low": float(lo),
             "spearman_ci_high": float(hi),
@@ -408,6 +448,7 @@ Word-level Integrated Gradients for matched DistilBERT; compare concentration to
 - Baseline: [PAD] with [CLS]/[SEP] kept; n_steps=50 (200 if relative delta > 0.05).
 - Word-piece merge (`##`); drop special tokens.
 - Timing probe: {per:.2f}s/email; reduced_sets={reduced}.
+- Relative convergence delta recorded for {compare['n_relative_delta']} of {len(need)} emails. Values lost on earlier resumes were recovered from the cached attributions (special tokens carry zero attribution).
 
 ## Limitations
 DistilBERT sees only the first 256 tokens; classical models see up to 8,000 characters. Concentration values are comparable in direction, not strictly in magnitude.
