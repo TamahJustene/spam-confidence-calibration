@@ -10,8 +10,8 @@ authors:
   - family-names: "Tagne Fute"
     given-names: "Elie"
 license: MIT
-version: "1.0.0"
-date-released: "2026-12-05"
+version: "1.1.0"
+date-released: "2026-12-29"
 keywords:
   - spam email detection
   - confidence calibration
@@ -19,4 +19,4 @@ keywords:
   - Temperature Scaling
   - DistilBERT
 repository-code: "https://github.com/TamahJustene/spam-confidence-calibration"
-doi: "10.5281/zenodo.24858836"
+doi: "10.5281/zenodo.24858835"

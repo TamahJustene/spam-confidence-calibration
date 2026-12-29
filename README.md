@@ -58,7 +58,7 @@ This recomputes uncalibrated / Temperature / adaptive ECE and the adaptive-minus
 PYTHONPATH=src python scripts/xai/run_all_xai.py
 ```
 
-`run_all_xai.py` runs E012 to E018 in order (E011 is the reproduction gate and should be run first when rebuilding caches). Intermediate texts, models, and attribution arrays belong in a local `xai_cache/` directory and must not be committed.
+`run_all_xai.py` runs E012 to E018 (E016 before E015) (E011 is the reproduction gate and should be run first when rebuilding caches). Intermediate texts, models, and attribution arrays belong in a local `xai_cache/` directory and must not be committed.
 
 ## Full re-runs
 
@@ -66,4 +66,4 @@ Scripts under `scripts/` can retrain detectors if you assemble the Phase-1 unifi
 
 ## Citation
 
-Please cite https://doi.org/10.5281/zenodo.24858836, and/or this repository via `CITATION.cff`.
+Please cite https://doi.org/10.5281/zenodo.24858835 (all versions), and/or this repository via `CITATION.cff`.
