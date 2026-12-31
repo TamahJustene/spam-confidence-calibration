@@ -1,8 +1,8 @@
 {
   "experiment": "E003-calibration-baselines",
   "base": "E002-distilbert-baseline",
-  "checkpoint": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E002-distilbert-baseline/checkpoints/distilbert-smoke",
-  "predictions": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E002-distilbert-baseline/predictions_smoke.npz",
+  "checkpoint": "distilbert-smoke",
+  "predictions": "predictions_smoke.npz",
   "n_val": 320,
   "n_test": 800,
   "seed": 42,

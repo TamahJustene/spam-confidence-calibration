@@ -1,7 +1,7 @@
 {
   "experiment": "E010-distilbert-full-corpus",
   "purpose": "Matched DistilBERT fine-tune on the E006 28,771-row fit split.",
-  "data": "/home/tamah/Desktop/Apply /_shared/datasets/phishing-phase1/unified.parquet",
+  "data": "unified.parquet",
   "split": {
     "fit": 28771,
     "validation": 3197,
@@ -63,7 +63,7 @@
       "elapsed_sec": 39874.4
     }
   ],
-  "checkpoint": "/home/tamah/Desktop/Apply /supervisors/dr-sop/projects/P02-phishing-confidence-calibration/06_experiments/E010-distilbert-full-corpus/checkpoints/distilbert-e006-fit",
+  "checkpoint": "distilbert-e006-fit",
   "calibration": {
     "metrics": {
       "uncalibrated": {

@@ -1,6 +1,6 @@
 {
   "experiment": "E008-distilbert-rescore-lr-confound",
-  "data": "/home/tamah/Desktop/Apply /_shared/datasets/phishing-phase1/unified.parquet",
+  "data": "unified.parquet",
   "split": {
     "fit": 28771,
     "validation": 3197,

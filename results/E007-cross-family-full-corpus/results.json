@@ -1,7 +1,7 @@
 {
   "experiment": "E007-cross-family-full-corpus",
   "purpose": "E006 protocol for RF and XGBoost to power the Track B cross-family claim.",
-  "data": "/home/tamah/Desktop/Apply /_shared/datasets/phishing-phase1/unified.parquet",
+  "data": "unified.parquet",
   "split": {
     "fit": 28771,
     "validation": 3197,

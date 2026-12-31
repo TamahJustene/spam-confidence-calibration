@@ -1,7 +1,7 @@
 {
   "experiment": "E006-full-corpus-bootstrap",
   "purpose": "Power check of the historical entropy-plus-TF-IDF calibrator; no cross-model disagreement feature.",
-  "data": "/home/tamah/Desktop/Apply /_shared/datasets/phishing-phase1/unified.parquet",
+  "data": "unified.parquet",
   "split": {
     "fit": 28771,
     "validation": 3197,
