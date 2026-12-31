@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import sys
 import time
 import traceback
@@ -51,7 +52,7 @@ def setup_log(path: Path) -> logging.Logger:
 def build_explain_sets(test: pd.DataFrame, cache: Path, log: logging.Logger) -> dict:
     path = cache / "explain_sets.json"
     if path.exists():
-        log.info("Reusing %s", path)
+        log.info("Reusing %s", path.name)
         return load_json(path)
 
     rng_seed = SEED_EXPLAIN_SETS
@@ -228,19 +229,39 @@ def summarize_email_attrs(attrs: np.ndarray, feature_names: np.ndarray) -> list[
     return rows
 
 
-def global_top20(attrs: np.ndarray, feature_names: np.ndarray) -> pd.DataFrame:
+def _feature_present(text: str, feature: str) -> bool:
+    parts = str(feature).split()
+    low = text.lower()
+    return all(re.search(rf"\b{re.escape(p.lower())}\b", low) for p in parts)
+
+
+def global_top20(attrs: np.ndarray, feature_names: np.ndarray, texts: list[str], *, presence_direction: bool) -> pd.DataFrame:
+    """Rank by mean absolute attribution. Tree-model direction uses only emails that contain the feature."""
     mean_abs = np.mean(np.abs(attrs), axis=0)
     mean_signed = np.mean(attrs, axis=0)
     order = np.argsort(mean_abs)[::-1][:20]
     rows = []
     for rank, j in enumerate(order, start=1):
+        feat = str(feature_names[j])
+        if presence_direction:
+            present = np.array([_feature_present(t, feat) for t in texts], dtype=bool)
+            n_present = int(present.sum())
+            signed = float(np.mean(attrs[present, j])) if n_present else float("nan")
+            direction_basis = "emails_containing_feature"
+        else:
+            n_present = int(sum(_feature_present(t, feat) for t in texts))
+            signed = float(mean_signed[j])
+            direction_basis = "all_explained_emails"
         rows.append(
             {
                 "rank": rank,
-                "feature": str(feature_names[j]),
+                "feature": feat,
                 "mean_abs_attribution": float(mean_abs[j]),
                 "mean_attribution": float(mean_signed[j]),
-                "direction": "spam" if mean_signed[j] > 0 else "ham",
+                "mean_attribution_for_direction": signed,
+                "n_emails_with_feature": n_present,
+                "direction_basis": direction_basis,
+                "direction": ("spam" if signed > 0 else "ham") if signed == signed else "unclear",
             }
         )
     return pd.DataFrame(rows)
@@ -294,7 +315,7 @@ def main() -> int:
             texts = [texts_all[i] for i in need]
             attr_path = cache / f"attrs_{fam}.npz"
             if attr_path.exists():
-                log.info("Reusing cached attributions %s", attr_path)
+                log.info("Reusing cached attributions %s", attr_path.name)
                 blob = np.load(attr_path, allow_pickle=True)
                 cached_idx = [int(i) for i in blob["indices"]]
                 if cached_idx == need:
@@ -349,7 +370,12 @@ def main() -> int:
 
             # S_rand global top
             rand_local = [idx_map[i] for i in s_rand]
-            g = global_top20(attrs[rand_local], feat)
+            g = global_top20(
+                attrs[rand_local],
+                feat,
+                [texts_all[i] for i in s_rand],
+                presence_direction=fam in ("random_forest", "xgboost"),
+            )
             g.insert(0, "family", fam)
             all_global.append(g)
             top_plot[fam] = g
@@ -489,9 +515,13 @@ def main() -> int:
         for ax, fam in zip(axes, CLASSICAL):
             g = top_plot[fam].sort_values("mean_abs_attribution")
             colors = ["#F58518" if d == "spam" else "#4C78A8" for d in g["direction"]]
-            ax.barh(g["feature"], g["mean_attribution"], color=colors)
+            bar_vals = g["mean_attribution_for_direction"] if fam != "logistic_regression" else g["mean_attribution"]
+            ax.barh(g["feature"], bar_vals, color=colors)
+            if fam != "logistic_regression":
+                ax.set_xlabel("Mean attribution when the feature is present")
             ax.axvline(0, color="0.5", lw=1)
-            ax.set_xlabel("Mean attribution")
+            if fam == "logistic_regression":
+                ax.set_xlabel("Mean attribution")
             ax.tick_params(axis="y", labelsize=7)
             short = {"logistic_regression": "LR", "random_forest": "RF", "xgboost": "XGB"}[fam]
             ax.text(0.02, 1.02, short, transform=ax.transAxes, fontsize=10)
