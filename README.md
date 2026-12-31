@@ -10,6 +10,8 @@ Independent checking of the paper's central null result: after Temperature Scali
 
 Aggregated explainability tables and figures (E012–E018) and `results/E018-paper-tables-figures/FINDINGS_SUMMARY.md` document the diagnostic follow-up: miscalibration direction, residual likelihood tests, classical/DistilBERT attributions, and deletion faithfulness.
 
+Version 1.2.0 keeps the locked E006 to E010 numbers. It holds the deletion margin to the class predicted before deletion, removes DistilBERT tokens inside the 256-token window, adds source analyses, and records the author-reviewed feature audit.
+
 Raw email text is **not** redistributed. Fitted models and attribution arrays are **not** redistributed (`xai_cache/` is gitignored). Corpus sources are public (SpamAssassin, Enron, Ling-Spam). Prediction archives contain labels and model scores needed to recompute the reported calibration metrics.
 
 ## Layout

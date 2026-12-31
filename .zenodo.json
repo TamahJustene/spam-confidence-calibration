@@ -1,6 +1,6 @@
 {
   "title": "Confidence Calibration Across Spam-Email Detector Families",
-  "description": "Code, locked experiment results, and held-out prediction archives for Paper SOP-P02: a cross-family empirical study of post-hoc confidence calibration for spam-email detectors (logistic regression, random forest, XGBoost, DistilBERT). Supports independent checking of the null adaptive-versus-Temperature Scaling result via deposited prediction archives. Also includes the explainability diagnostics E011 to E018 (miscalibration direction, residual likelihood tests, feature attributions, deletion faithfulness). Raw email text is omitted; corpus sources are public (SpamAssassin, Enron, Ling-Spam).",
+  "description": "Code, locked experiment results, and held-out prediction archives for Paper SOP-P02: a cross-family empirical study of post-hoc confidence calibration for spam-email detectors (logistic regression, random forest, XGBoost, DistilBERT). Supports independent checking of the null adaptive-versus-Temperature Scaling result via deposited prediction archives. Also includes the explainability diagnostics E011 to E018 (miscalibration direction, residual likelihood tests, feature attributions, deletion faithfulness). Version 1.2.0 holds the deletion margin to the original predicted class and records the author-reviewed feature audit. Raw email text is omitted; corpus sources are public (SpamAssassin, Enron, Ling-Spam).",
   "creators": [
     {
       "name": "Nkwagoh Tamah, Justene"
