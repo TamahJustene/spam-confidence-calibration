@@ -1,0 +1,178 @@
+test_idx,family,corpus,reading_label
+163,logistic_regression,SpamAssassin,genuine hard case
+180,logistic_regression,SpamAssassin,genuine hard case
+709,logistic_regression,Enron,genuine hard case
+1168,logistic_regression,SpamAssassin,genuine hard case
+1287,logistic_regression,SpamAssassin,genuine hard case
+1595,logistic_regression,Enron,unclear
+1647,logistic_regression,Enron,genuine hard case
+2210,logistic_regression,SpamAssassin,unclear
+2264,logistic_regression,Enron,unclear
+2396,logistic_regression,Enron,genuine hard case
+2409,logistic_regression,SpamAssassin,unclear
+2413,logistic_regression,Enron,unclear
+2456,logistic_regression,Enron,genuine hard case
+2540,logistic_regression,SpamAssassin,genuine hard case
+2662,logistic_regression,Enron,genuine hard case
+2818,logistic_regression,Enron,genuine hard case
+3204,logistic_regression,Enron,genuine hard case
+3578,logistic_regression,Enron,unclear
+3813,logistic_regression,Enron,genuine hard case
+3929,logistic_regression,Enron,genuine hard case
+4004,logistic_regression,Enron,probable label noise
+4189,logistic_regression,Enron,genuine hard case
+4192,logistic_regression,Enron,probable label noise
+4406,logistic_regression,Enron,unclear
+4945,logistic_regression,Enron,unclear
+5200,logistic_regression,SpamAssassin,genuine hard case
+5710,logistic_regression,Enron,genuine hard case
+5890,logistic_regression,Enron,unclear
+6037,logistic_regression,SpamAssassin,genuine hard case
+6229,logistic_regression,SpamAssassin,genuine hard case
+6398,logistic_regression,Enron,unclear
+6608,logistic_regression,Enron,genuine hard case
+6631,logistic_regression,Enron,unclear
+7026,logistic_regression,Enron,genuine hard case
+7184,logistic_regression,SpamAssassin,genuine hard case
+7267,logistic_regression,SpamAssassin,genuine hard case
+7354,logistic_regression,SpamAssassin,genuine hard case
+7362,logistic_regression,SpamAssassin,genuine hard case
+7537,logistic_regression,SpamAssassin,unclear
+7702,logistic_regression,SpamAssassin,genuine hard case
+7953,logistic_regression,SpamAssassin,genuine hard case
+45,random_forest,Enron,unclear
+163,random_forest,SpamAssassin,genuine hard case
+180,random_forest,SpamAssassin,genuine hard case
+620,random_forest,SpamAssassin,unclear
+1019,random_forest,Enron,unclear
+1128,random_forest,Enron,genuine hard case
+1168,random_forest,SpamAssassin,genuine hard case
+1223,random_forest,Enron,genuine hard case
+1287,random_forest,SpamAssassin,genuine hard case
+1350,random_forest,SpamAssassin,unclear
+1543,random_forest,Enron,unclear
+1647,random_forest,Enron,genuine hard case
+1698,random_forest,Enron,unclear
+1878,random_forest,Enron,genuine hard case
+1974,random_forest,Enron,genuine hard case
+2066,random_forest,Enron,unclear
+2114,random_forest,SpamAssassin,genuine hard case
+2396,random_forest,Enron,genuine hard case
+2409,random_forest,SpamAssassin,unclear
+2416,random_forest,Enron,unclear
+2818,random_forest,Enron,genuine hard case
+2843,random_forest,Enron,unclear
+3631,random_forest,Enron,unclear
+3793,random_forest,Enron,unclear
+3813,random_forest,Enron,genuine hard case
+3929,random_forest,Enron,genuine hard case
+4004,random_forest,Enron,probable label noise
+4099,random_forest,Enron,unclear
+4189,random_forest,Enron,genuine hard case
+4222,random_forest,SpamAssassin,genuine hard case
+4235,random_forest,Enron,genuine hard case
+4405,random_forest,Enron,unclear
+4406,random_forest,Enron,unclear
+4710,random_forest,Enron,genuine hard case
+4945,random_forest,Enron,unclear
+5209,random_forest,Enron,unclear
+5554,random_forest,Enron,unclear
+6398,random_forest,Enron,unclear
+6419,random_forest,Enron,genuine hard case
+6443,random_forest,SpamAssassin,genuine hard case
+6538,random_forest,Enron,unclear
+6571,random_forest,SpamAssassin,unclear
+6744,random_forest,SpamAssassin,unclear
+7184,random_forest,SpamAssassin,genuine hard case
+7333,random_forest,Enron,unclear
+7544,random_forest,Enron,probable label noise
+7560,random_forest,Enron,genuine hard case
+7670,random_forest,Enron,unclear
+7682,random_forest,SpamAssassin,unclear
+163,xgboost,SpamAssassin,genuine hard case
+180,xgboost,SpamAssassin,genuine hard case
+563,xgboost,SpamAssassin,genuine hard case
+688,xgboost,Enron,unclear
+738,xgboost,SpamAssassin,genuine hard case
+932,xgboost,Ling-Spam,genuine hard case
+1168,xgboost,SpamAssassin,genuine hard case
+1172,xgboost,Enron,unclear
+1287,xgboost,SpamAssassin,genuine hard case
+1496,xgboost,Enron,unclear
+1595,xgboost,Enron,unclear
+1698,xgboost,Enron,unclear
+1745,xgboost,Enron,unclear
+2157,xgboost,Enron,unclear
+2396,xgboost,Enron,genuine hard case
+2409,xgboost,SpamAssassin,unclear
+2540,xgboost,SpamAssassin,genuine hard case
+2818,xgboost,Enron,genuine hard case
+3204,xgboost,Enron,genuine hard case
+3813,xgboost,Enron,genuine hard case
+3838,xgboost,Enron,unclear
+3929,xgboost,Enron,genuine hard case
+4004,xgboost,Enron,probable label noise
+4406,xgboost,Enron,unclear
+4639,xgboost,Enron,genuine hard case
+4945,xgboost,Enron,unclear
+4960,xgboost,Enron,unclear
+5218,xgboost,Enron,genuine hard case
+5554,xgboost,Enron,unclear
+5654,xgboost,Ling-Spam,unclear
+5890,xgboost,Enron,unclear
+5989,xgboost,Enron,unclear
+6398,xgboost,Enron,unclear
+6431,xgboost,Enron,unclear
+6571,xgboost,SpamAssassin,unclear
+6593,xgboost,Enron,unclear
+6631,xgboost,Enron,unclear
+6744,xgboost,SpamAssassin,unclear
+7026,xgboost,Enron,genuine hard case
+7074,xgboost,Ling-Spam,unclear
+7505,xgboost,SpamAssassin,probable label noise
+7544,xgboost,Enron,probable label noise
+7670,xgboost,Enron,unclear
+7698,xgboost,SpamAssassin,genuine hard case
+7953,xgboost,SpamAssassin,genuine hard case
+163,distilbert_matched,SpamAssassin,genuine hard case
+190,distilbert_matched,SpamAssassin,genuine hard case
+554,distilbert_matched,Enron,probable label noise
+967,distilbert_matched,Enron,probable label noise
+1029,distilbert_matched,Enron,probable label noise
+1168,distilbert_matched,SpamAssassin,genuine hard case
+1395,distilbert_matched,Ling-Spam,genuine hard case
+1496,distilbert_matched,Enron,unclear
+1573,distilbert_matched,Enron,genuine hard case
+1699,distilbert_matched,Enron,probable label noise
+2116,distilbert_matched,Ling-Spam,genuine hard case
+2181,distilbert_matched,SpamAssassin,genuine hard case
+2380,distilbert_matched,SpamAssassin,genuine hard case
+2396,distilbert_matched,Enron,genuine hard case
+2413,distilbert_matched,Enron,unclear
+2444,distilbert_matched,Enron,genuine hard case
+2730,distilbert_matched,Enron,genuine hard case
+2736,distilbert_matched,Enron,genuine hard case
+2804,distilbert_matched,Enron,unclear
+3204,distilbert_matched,Enron,genuine hard case
+3279,distilbert_matched,SpamAssassin,genuine hard case
+3467,distilbert_matched,Enron,genuine hard case
+3483,distilbert_matched,Enron,unclear
+3497,distilbert_matched,Enron,unclear
+3532,distilbert_matched,Enron,unclear
+3543,distilbert_matched,Enron,genuine hard case
+4406,distilbert_matched,Enron,unclear
+4650,distilbert_matched,SpamAssassin,genuine hard case
+4687,distilbert_matched,Enron,genuine hard case
+5130,distilbert_matched,SpamAssassin,genuine hard case
+5383,distilbert_matched,SpamAssassin,unclear
+5858,distilbert_matched,Enron,genuine hard case
+6260,distilbert_matched,SpamAssassin,genuine hard case
+6571,distilbert_matched,SpamAssassin,unclear
+6608,distilbert_matched,Enron,genuine hard case
+6631,distilbert_matched,Enron,unclear
+6744,distilbert_matched,SpamAssassin,unclear
+7483,distilbert_matched,Enron,genuine hard case
+7505,distilbert_matched,SpamAssassin,probable label noise
+7577,distilbert_matched,SpamAssassin,genuine hard case
+7769,distilbert_matched,Enron,genuine hard case
+7791,distilbert_matched,Enron,genuine hard case

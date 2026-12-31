@@ -42,7 +42,8 @@ def safe_token(tok: str, allowed: set) -> str:
 def copy_if(src: Path, dst: Path) -> bool:
     if src.exists():
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
+        if src.resolve() != dst.resolve():
+            shutil.copy2(src, dst)
         return True
     return False
 
@@ -66,6 +67,14 @@ def main() -> int:
             "table_XAI7_faithfulness.csv": exp / "E017-explanation-faithfulness" / "table_XAI7_faithfulness.csv",
             "table_XAI4_set_comparisons.csv": exp / "E014-classical-attributions" / "table_XAI4_set_comparisons.csv",
             "table_XAI6b_corpus_composition.csv": exp / "E015-shortcut-features" / "table_XAI6b_corpus_composition.csv",
+            "table_XAI3b_residual_source.csv": exp / "E013-residual-error-diagnosis" / "table_XAI3b_residual_source.csv",
+            "table_XAI6c_source_mass_intervals.csv": exp / "E015-shortcut-features" / "table_XAI6c_source_mass_intervals.csv",
+            "table_XAI6d_confident_by_corpus.csv": exp / "E015-shortcut-features" / "table_XAI6d_confident_by_corpus.csv",
+            "table_XAI7_distilbert_removal.csv": exp / "E017-explanation-faithfulness" / "table_XAI7_distilbert_removal.csv",
+            "SOURCE_ANALYSES.md": exp / "E013-residual-error-diagnosis" / "SOURCE_ANALYSES.md",
+            "A8_PREREGISTRATION_evidence.txt": exp / "E011-xai-plan" / "A8_PREREGISTRATION_evidence.txt",
+            "table_XAI9_confident_error_reading.csv": exp / "E018-paper-tables-figures" / "table_XAI9_confident_error_reading.csv",
+            "table_XAI9b_confident_error_reading_counts.csv": exp / "E018-paper-tables-figures" / "table_XAI9b_confident_error_reading_counts.csv",
             "Fig_XAI1_reliability_diagrams.png": exp / "E012-miscalibration-shape" / "Fig_XAI1_reliability_diagrams.png",
             "Fig_XAI2_confidence_histograms.png": exp / "E012-miscalibration-shape" / "Fig_XAI2_confidence_histograms.png",
             "Fig_XAI3_subgroup_gaps.png": exp / "E013-residual-error-diagnosis" / "Fig_XAI3_subgroup_gaps.png",
@@ -236,6 +245,14 @@ def main() -> int:
                     f"; RF+n_words delta CI excludes 0 "
                     f"({rf_len.iloc[0]['delta_ci_low']:.4f},{rf_len.iloc[0]['delta_ci_high']:.4f})"
                 )
+            src = t3[t3.covariates.isin(["u+s+source+interactions", "u+s+n_words+source+interactions"])]
+            for _, r in src.iterrows():
+                if bool(r["ci_excludes_zero"]):
+                    tag = "source" if r["covariates"] == "u+s+source+interactions" else "n_words+source"
+                    note += (
+                        f"; {r['family']}+{tag} delta CI excludes 0 "
+                        f"({r['delta_ci_low']:.4f},{r['delta_ci_high']:.4f})"
+                    )
             return ("supported" if primary_ok else "not supported"), note
 
         def h3():
@@ -375,10 +392,9 @@ def main() -> int:
                         f"logit_diff={r.get('mean_diff_top_minus_random', np.nan):.3f}"
                     )
                 kf = sub[(sub.family == fam) & (sub.k.astype(str) == "k_flip_corr")]
-                if len(kf):
-                    r = kf.iloc[0]
+                for _, r in kf.iterrows():
                     bits.append(
-                        f"{fam} k_flip Spearman={float(r.get('spearman_confidence_kflip', np.nan)):.3f} "
+                        f"{fam} k_flip {r.get('kflip_set', '')} Spearman={float(r.get('spearman_confidence_kflip', np.nan)):.3f} "
                         f"(n={int(r.get('n'))}, median_k={float(r.get('median_k_flip')):.1f}, "
                         f"%censored20={float(r.get('pct_censored_at_20', np.nan)):.1f})"
                     )
@@ -396,7 +412,8 @@ def main() -> int:
             "all primary 95% intervals include zero (half-widths in the H2 note). "
             "This residual test approximately diagnoses why the historical adaptive calibrator cannot beat a single temperature; "
             "it is a post hoc CV diagnostic on the test split, not a new calibrator. "
-            "A secondary length covariate improves likelihood only for random forest."
+            "A secondary length covariate improves likelihood only for random forest. "
+            "Adding source corpus leaves the interval above zero only for random forest."
         )
         db_src_note = ""
         if t6 is not None and (t6.family == "distilbert_matched").any():
@@ -406,14 +423,38 @@ def main() -> int:
                 f"confident errors / correct is {r6['attr_mass_source_specific_S_conf_err']:.3f} / "
                 f"{r6['attr_mass_source_specific_S_conf_ok']:.3f}. "
             )
+        audit_src = ""
+        audit_path = exp / "E015-shortcut-features" / "table_XAI5_feature_audit.csv"
+        if audit_path.exists():
+            audit_tbl = pd.read_csv(audit_path)
+            if "label_source" in audit_tbl.columns and len(audit_tbl):
+                audit_src = str(audit_tbl["label_source"].iloc[0])
+        audit_cats = [
+            "content_word",
+            "header_or_formatting",
+            "named_entity",
+            "url_or_domain",
+            "date_or_temporal_artefact",
+            "other",
+            "unsure",
+        ]
+        if audit_src == "author_reviewed":
+            audit_lead = (
+                "Author-reviewed top-20 audit counts "
+                "(content / header / named entity / url / date / other / unsure): "
+            )
+        else:
+            audit_lead = (
+                "Provisional top-20 audit counts, drafted with AI assistance and pending author review "
+                "(content / header / named entity / url / date / other / unsure; other covers function words, years and fragments): "
+            )
         q3 = (
             "Classical attributions concentrate on a small set of TF-IDF features. "
-            "Provisional top-20 audit counts, drafted with AI assistance and pending author review "
-            "(content / header / named entity / url / other / unsure; other covers function words, years and fragments): "
+            + audit_lead
             + ", ".join(
                 f"{fam} " + "/".join(
                     str(audit_counts.get(cat, {}).get(fam, "?"))
-                    for cat in ["content_word", "header_or_formatting", "named_entity", "url_or_domain", "other", "unsure"]
+                    for cat in audit_cats
                 )
                 for fam in ["logistic_regression", "random_forest", "xgboost", "distilbert_matched"]
             )
@@ -422,7 +463,7 @@ def main() -> int:
             "they do not carry higher attribution mass on confident errors for LR, RF or XGB. "
             f"{db_src_note}"
             "DistilBERT confident errors are more concentrated than confident-correct emails on the explained subset (see H3). "
-            "Deletion checks use the predicted-class logit margin and supporting-word ranking; "
+            "Deletion checks hold the margin to the class predicted before deletion and use supporting-word ranking; "
             f"headline results: {faith_note}. "
             "Attributions are associations, not causal effects."
         )
@@ -472,7 +513,7 @@ def main() -> int:
 Assemble XAI deliverables for the manuscript and record hypothesis verdicts.
 
 ## Outputs
-Copied tables/figures, `case_studies.json`, `CASE_STUDIES.md`, `table_XAI8_hypothesis_verdicts.csv`, `FINDINGS_SUMMARY.md`.
+Copied tables/figures, `case_studies.json`, `CASE_STUDIES.md`, `table_XAI8_hypothesis_verdicts.csv`, `FINDINGS_SUMMARY.md`, source-analysis tables, and the A8 timestamp note.
 """,
             encoding="utf-8",
         )

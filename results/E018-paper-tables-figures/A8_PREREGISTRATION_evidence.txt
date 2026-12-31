@@ -1,0 +1,61 @@
+A8 evidence: timing of PREREGISTRATION.md
+Prepared 30 December 2026. All times are UTC+1.
+
+The working project folder is not under git, so there is no local git log.
+The evidence below comes from filesystem creation and modification times (stat)
+and from the timestamps written inside the run logs.
+
+Created               Last modified         File
+2026-12-16 13:25:07   2026-12-16 13:25:07   E011-xai-plan/PREREGISTRATION.md
+2026-12-16 13:26:13   2026-12-16 13:56:39   E011-xai-plan/run.log
+2026-12-16 13:56:39   2026-12-18 09:30:57   E011-xai-plan/REPRODUCTION_GATE.json
+2026-12-16 13:56:39   2026-12-16 13:56:39   E011-xai-plan/results.json
+2026-12-16 14:06:46   2026-12-16 14:06:48   E012-miscalibration-shape/run.log
+2026-12-16 14:06:48   2026-12-16 14:06:48   E012-miscalibration-shape/results.json
+2026-12-16 14:08:12   2026-12-16 14:08:17   E013-residual-error-diagnosis/run.log
+2026-12-16 14:08:17   2026-12-16 14:08:17   E013-residual-error-diagnosis/results.json
+
+Creation time of each experiment folder
+2026-12-16 13:25:01   E011-xai-plan
+2026-12-16 14:05:58   E012-miscalibration-shape
+2026-12-16 14:08:12   E013-residual-error-diagnosis
+2026-12-16 14:19:14   E014-classical-attributions
+2026-12-17 11:17:54   E015-shortcut-features
+2026-12-17 11:20:49   E016-distilbert-attributions
+2026-12-17 12:26:56   E017-explanation-faithfulness
+2026-12-17 12:38:16   E018-paper-tables-figures
+
+Creation time of each experiment script
+2026-12-16 13:25:56   run_e011_reproduction_gate.py
+2026-12-16 14:06:38   run_e012_miscalibration_shape.py
+2026-12-16 14:08:05   run_e013_residual_error.py
+2026-12-16 14:19:07   run_e014_classical_attributions.py
+2026-12-16 14:19:42   run_e015_shortcut_features.py
+2026-12-16 14:20:39   run_e016_distilbert_attributions.py
+2026-12-16 14:21:08   run_e017_faithfulness.py
+2026-12-16 14:21:43   run_e018_paper_tables_figures.py
+
+First line inside the run logs
+2026-12-16 13:26:13,831   E011-xai-plan/run.log
+2026-12-16 14:06:46,194   E012-miscalibration-shape/run.log
+2026-12-16 14:08:12,900   E013-residual-error-diagnosis/run.log
+
+REPRODUCTION_GATE.json was modified on 18 December only to replace absolute paths (B9).
+PREREGISTRATION.md has not been modified since it was created. Its content is identical
+to the copy in public commit 19426a7 (17 December 2026, 14:05:18), and no later commit touches it.
+
+Limit: these are local timestamps. They support the order of work but a reviewer cannot
+verify them independently. The manuscript wording is therefore "pre-specified".
+
+Public commit history
+239aa9b  2026-12-05 09:39  Initial public deposit for spam detector confidence calibration (SOP-P02).
+19426a7  2026-12-17 14:05  Add E011–E018 explainability artefacts and XAI runners.
+f2f5870  2026-12-18 10:10  XAI tooling: logit faithfulness, supporting ranking, interventional RF SHAP.
+d760c8a  2026-12-18 10:10  E011: replace absolute machine paths in REPRODUCTION_GATE.json.
+5f62755  2026-12-18 10:10  E014: interventional RF SHAP and LR Spearman NaN fix.
+8db303a  2026-12-18 10:10  E015: merged Assassin/SpamAssassin labels and corpus composition table.
+a08918d  2026-12-29 23:35  E016: expanded DistilBERT attributions (688 emails) with full convergence scores.
+170d67d  2026-12-29 23:35  E015: refresh DistilBERT row from final E016 and replace rule-based audit labels.
+4c13f4c  2026-12-29 23:35  E017: faithfulness with logit margin and supporting-word ranking.
+b0fd2fc  2026-12-29 23:35  E018: updated findings, hypothesis verdicts and redacted case studies.
+10a99c5  2026-12-30 00:32  Prepare v1.1.0 metadata and cite the all-versions Zenodo DOI.
