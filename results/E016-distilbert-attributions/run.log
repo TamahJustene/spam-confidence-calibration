@@ -1,11 +1,6 @@
-2026-12-29 23:13:12,613 INFO Target sets: S_rand=500 S_conf_err=42 S_conf_ok=150 S_unc=17
-2026-12-29 23:13:13,010 INFO All emails cached; reusing recorded timing 13.85s/email
-2026-12-29 23:13:13,011 INFO Explaining 688 DistilBERT emails (proj 2.6h); reduced_sets=False
-2026-12-29 23:13:13,094 INFO Resuming DistilBERT IG: 688/688 already cached (459 with stored relative_delta)
-2026-12-29 23:13:13,095 INFO Recovering missing IG relative_delta for 229 cached emails (attrs kept)
-2026-12-29 23:13:29,725 INFO Delta recovery 50/229
-2026-12-29 23:13:48,981 INFO Delta recovery 100/229
-2026-12-29 23:14:03,347 INFO Delta recovery 150/229
-2026-12-29 23:14:20,522 INFO Delta recovery 200/229
-2026-12-29 23:14:32,285 INFO Delta recovery 229/229
-2026-12-29 23:14:33,251 INFO E016 complete
+2026-12-31 12:59:28,549 INFO Target sets: S_rand=500 S_conf_err=42 S_conf_ok=150 S_unc=17
+2026-12-31 12:59:28,837 INFO All emails cached; reusing recorded timing 13.85s/email
+2026-12-31 12:59:28,838 INFO Real sizes: S_rand=500/1000 S_conf_err=42 S_conf_ok=150/300 S_unc=17 reduced_sets=True
+2026-12-31 12:59:28,838 INFO Explaining 688 DistilBERT emails (proj 2.6h); reduced_sets=True
+2026-12-31 12:59:28,906 INFO Resuming DistilBERT IG: 688/688 already cached (688 with stored relative_delta)
+2026-12-31 12:59:29,818 INFO E016 complete

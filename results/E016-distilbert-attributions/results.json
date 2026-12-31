@@ -2,7 +2,7 @@
   "experiment": "E016-distilbert-attributions",
   "note": "DistilBERT sees first 256 tokens only; classical models see up to 8000 characters. Concentration comparable in direction not magnitude.",
   "timing_20_sec_per_email": 13.848408234119415,
-  "reduced_sets": false,
+  "reduced_sets": true,
   "compare": {
     "family": "distilbert_matched",
     "n_explained": 688,
@@ -10,7 +10,7 @@
     "n_S_conf_err": 42,
     "n_S_conf_ok": 150,
     "n_S_unc": 17,
-    "reduced_sets": false,
+    "reduced_sets": true,
     "sec_per_email": 13.848408234119415,
     "n_relative_delta": 688,
     "relative_delta_mean": 0.0066492136319773725,
@@ -29,6 +29,17 @@
     "C5_mean_diff": 0.09842741678639508,
     "C5_diff_ci_low": 0.03366381456949346,
     "C5_diff_ci_high": 0.1737471699600712
+  },
+  "set_sizes": {
+    "S_rand": 500,
+    "S_conf_err": 42,
+    "S_conf_ok": 150,
+    "S_unc": 17,
+    "n_explained": 688
+  },
+  "planned_set_sizes": {
+    "S_rand": 1000,
+    "S_conf_ok": 300
   },
   "outputs": [
     "table_XAI4b_distilbert_top_words.csv",

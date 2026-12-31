@@ -73,8 +73,10 @@ def main() -> int:
         fam = "distilbert_matched"
         fam_sets = sets["families"][fam]
         # Sop A4: ≥500 random + all confident errors + 150 confident-correct.
-        s_rand = list(sets["S_rand"])[:500]
-        s_ok = list(fam_sets["S_conf_ok"])[:150]
+        planned_rand = list(sets["S_rand"])
+        planned_ok = list(fam_sets["S_conf_ok"])
+        s_rand = planned_rand[:500]
+        s_ok = planned_ok[:150]
         s_unc = list(fam_sets["S_unc"])[:150]
         s_err = list(fam_sets["S_conf_err"])
         log.info(
@@ -166,15 +168,25 @@ def main() -> int:
         # Project full set size
         n_full = len(set(s_rand) | set(s_ok) | set(s_unc) | set(s_err))
         proj_hours = (n_full * per) / 3600
-        reduced = False
         if proj_hours > 8:
             s_rand = s_rand[:500]
             s_ok = s_ok[:150]
             s_unc = s_unc[:150]
-            reduced = True
             n_full = len(set(s_rand) | set(s_ok) | set(s_unc) | set(s_err))
             proj_hours = (n_full * per) / 3600
             log.info("Reduced sets because projection %.1fh > 8h; new projection %.1fh", 8.0, proj_hours)
+        # reduced_sets follows the real sizes, not the projection on a resume.
+        reduced = (len(s_rand) < len(planned_rand)) or (len(s_ok) < len(planned_ok))
+        log.info(
+            "Real sizes: S_rand=%d/%d S_conf_err=%d S_conf_ok=%d/%d S_unc=%d reduced_sets=%s",
+            len(s_rand),
+            len(planned_rand),
+            len(s_err),
+            len(s_ok),
+            len(planned_ok),
+            len(s_unc),
+            reduced,
+        )
 
         need = sorted(set(s_rand) | set(s_ok) | set(s_unc) | set(s_err))
         log.info(
@@ -428,6 +440,17 @@ def main() -> int:
                 "timing_20_sec_per_email": per,
                 "reduced_sets": reduced,
                 "compare": compare,
+                "set_sizes": {
+                    "S_rand": len(s_rand),
+                    "S_conf_err": len(s_err),
+                    "S_conf_ok": len(s_ok),
+                    "S_unc": len(s_unc),
+                    "n_explained": len(need),
+                },
+                "planned_set_sizes": {
+                    "S_rand": len(planned_rand),
+                    "S_conf_ok": len(planned_ok),
+                },
                 "outputs": [
                     "table_XAI4b_distilbert_top_words.csv",
                     "table_XAI4b_per_email.csv",
@@ -448,6 +471,7 @@ Word-level Integrated Gradients for matched DistilBERT; compare concentration to
 - Baseline: [PAD] with [CLS]/[SEP] kept; n_steps=50 (200 if relative delta > 0.05).
 - Word-piece merge (`##`); drop special tokens.
 - Timing probe: {per:.2f}s/email; reduced_sets={reduced}.
+- Real sizes: S_rand={len(s_rand)} of {len(planned_rand)}, S_conf_err={len(s_err)}, S_conf_ok={len(s_ok)} of {len(planned_ok)}, S_unc={len(s_unc)}, explained={len(need)}.
 - Relative convergence delta recorded for {compare['n_relative_delta']} of {len(need)} emails. Values lost on earlier resumes were recovered from the cached attributions (special tokens carry zero attribution).
 
 ## Limitations
