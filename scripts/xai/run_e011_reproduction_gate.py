@@ -108,7 +108,7 @@ def main() -> int:
 
     try:
         data_path = roots["data"]
-        log.info("Loading %s", data_path)
+        log.info("Loading corpus parquet")
         df_raw = pd.read_parquet(data_path)
         cols = list(df_raw.columns)
         log.info("Columns: %s", cols)
@@ -248,7 +248,7 @@ def main() -> int:
             )
             return 3
 
-        log.info("Rescoring DistilBERT from %s", ckpt)
+        log.info("Rescoring DistilBERT checkpoint")
         device = torch.device("cpu")
         tokenizer = AutoTokenizer.from_pretrained(str(ckpt))
         model = AutoModelForSequenceClassification.from_pretrained(str(ckpt))
