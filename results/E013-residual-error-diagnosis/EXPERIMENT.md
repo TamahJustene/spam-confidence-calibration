@@ -21,11 +21,12 @@ Bootstrap 20260915; CV 20260916.
 ## Outputs
 - `table_XAI2_subgroup_gaps.csv`
 - `table_XAI3_residual_information.csv`
+- `table_XAI3b_residual_source.csv`
 - `Fig_XAI3_subgroup_gaps.png`
 - `dropped_subgroups.csv`
 
 ## Result
-See `table_XAI3_residual_information.csv`. stop_and_ask_sop=True.
+See `table_XAI3_residual_information.csv` and `table_XAI3b_residual_source.csv`. stop_and_ask_sop=True.
 
 ## Interpretation
 If the CI of delta includes 0 for a family, covariates carry no usable extra information for that family, which explains why the adaptive calibrator cannot beat TS. If the CI excludes 0, report to Dr Sop the same day before continuing. ALERT: at least one family/covariate set has delta CI excluding 0 — stop and notify Dr Sop.

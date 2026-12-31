@@ -292,6 +292,40 @@ def main() -> int:
                     "spearman_u_s_pvalue": float(spearmanr(u_test, s_test).pvalue),
                 }
             )
+            src = test["source3"].to_numpy()
+            src_spam = (src == "SpamAssassin").astype(float)
+            src_ling = (src == "Ling-Spam").astype(float)
+            extras_uss = np.column_stack([u_test, s_test, src_spam, src_ling])
+            res_uss = oof_logloss_delta(y_test, z_temp, extras_uss, seed=SEED_RESIDUAL_CV)
+            residual_rows.append(
+                {
+                    "family": fam,
+                    "covariates": "u+s+source+interactions",
+                    **res_uss,
+                    "spearman_u_s": float(spearmanr(u_test, s_test).correlation),
+                    "spearman_u_s_pvalue": float(spearmanr(u_test, s_test).pvalue),
+                }
+            )
+            extras_usws = np.column_stack([u_test, s_test, n_words_test, src_spam, src_ling])
+            res_usws = oof_logloss_delta(y_test, z_temp, extras_usws, seed=SEED_RESIDUAL_CV)
+            residual_rows.append(
+                {
+                    "family": fam,
+                    "covariates": "u+s+n_words+source+interactions",
+                    **res_usws,
+                    "spearman_u_s": float(spearmanr(u_test, s_test).correlation),
+                    "spearman_u_s_pvalue": float(spearmanr(u_test, s_test).pvalue),
+                }
+            )
+            for label, res in (("u+s+source", res_uss), ("u+s+n_words+source", res_usws)):
+                if res["ci_excludes_zero"]:
+                    msg = (
+                        f"ALERT {fam}: delta CI excludes 0 for {label} "
+                        f"({res['delta_ci_low']:.6g}, {res['delta_ci_high']:.6g})"
+                    )
+                    alerts.append(msg)
+                    log.warning(msg)
+
             if res_usw["ci_excludes_zero"]:
                 msg = (
                     f"ALERT {fam}: delta CI excludes 0 for u+s+n_words "
@@ -318,6 +352,9 @@ def main() -> int:
 
         df_res = pd.DataFrame(residual_rows)
         df_res.to_csv(exp_dir / "table_XAI3_residual_information.csv", index=False)
+        df_res[df_res["covariates"].str.contains("source")].to_csv(
+            exp_dir / "table_XAI3b_residual_source.csv", index=False
+        )
         pd.DataFrame(dropped_subgroups).to_csv(exp_dir / "dropped_subgroups.csv", index=False)
 
         # Fig XAI3: forest plot of signed gaps, one panel per family
@@ -367,6 +404,7 @@ def main() -> int:
             "outputs": [
                 "table_XAI2_subgroup_gaps.csv",
                 "table_XAI3_residual_information.csv",
+                "table_XAI3b_residual_source.csv",
                 "Fig_XAI3_subgroup_gaps.png",
                 "dropped_subgroups.csv",
             ],
@@ -405,11 +443,12 @@ Bootstrap 20260915; CV 20260916.
 ## Outputs
 - `table_XAI2_subgroup_gaps.csv`
 - `table_XAI3_residual_information.csv`
+- `table_XAI3b_residual_source.csv`
 - `Fig_XAI3_subgroup_gaps.png`
 - `dropped_subgroups.csv`
 
 ## Result
-See `table_XAI3_residual_information.csv`. stop_and_ask_sop={any_exclude}.
+See `table_XAI3_residual_information.csv` and `table_XAI3b_residual_source.csv`. stop_and_ask_sop={any_exclude}.
 
 ## Interpretation
 {interp}
