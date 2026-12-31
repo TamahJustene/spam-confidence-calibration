@@ -1,0 +1,13 @@
+family,corpus,n_confident_error,n_confident_correct,n_corpus
+logistic_regression,Enron,24,5625,5958
+logistic_regression,SpamAssassin,17,1330,1451
+logistic_regression,Ling-Spam,0,563,584
+random_forest,Enron,35,5580,5958
+random_forest,SpamAssassin,14,1367,1451
+random_forest,Ling-Spam,0,552,584
+xgboost,Enron,29,5475,5958
+xgboost,SpamAssassin,13,1331,1451
+xgboost,Ling-Spam,3,543,584
+distilbert_matched,Enron,26,5892,5958
+distilbert_matched,SpamAssassin,14,1425,1451
+distilbert_matched,Ling-Spam,2,579,584

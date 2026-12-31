@@ -21,9 +21,9 @@ file,content_word,ordinary word
 enron,named_entity,company name
 vince,named_entity,personal name
 ect,header_or_formatting,part of internal Enron mail addresses in headers and forwarding lines
-2001,other,year; mixes header timestamps and body dates
-2002,other,year; mixes header timestamps and body dates
-2005,other,year; mixes header timestamps and body dates
+2001,date_or_temporal_artefact,year; mixes header timestamps and body dates
+2002,date_or_temporal_artefact,year; mixes header timestamps and body dates
+2005,date_or_temporal_artefact,year; mixes header timestamps and body dates
 wrote,header_or_formatting,reply quoting line (about 85% followed by a colon)
 writes,header_or_formatting,reply quoting line in both explained emails
 re,header_or_formatting,reply subject prefix (about 71% followed by a colon)

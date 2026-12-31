@@ -23,11 +23,17 @@
     "random_forest": 1,
     "xgboost": 1
   },
+  "date_or_temporal_artefact": {
+    "distilbert_matched": 0,
+    "logistic_regression": 2,
+    "random_forest": 2,
+    "xgboost": 3
+  },
   "other": {
     "distilbert_matched": 2,
-    "logistic_regression": 15,
-    "random_forest": 8,
-    "xgboost": 9
+    "logistic_regression": 13,
+    "random_forest": 6,
+    "xgboost": 6
   },
   "unsure": {
     "distilbert_matched": 2,

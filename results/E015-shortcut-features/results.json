@@ -3,11 +3,13 @@
   "vocab_size": 41666,
   "n_source_specific": 2949,
   "baseline_share": 0.07077713243411894,
-  "audit_label_source": "ai_assisted_pending_author_review",
+  "audit_label_source": "author_reviewed",
   "outputs": [
     "table_XAI5_feature_audit.csv",
     "table_XAI6_source_specific_share.csv",
-    "table_XAI6b_corpus_composition.csv"
+    "table_XAI6b_corpus_composition.csv",
+    "table_XAI6c_source_mass_intervals.csv",
+    "table_XAI6d_confident_by_corpus.csv"
   ],
   "raw_dataset_name_counts": {
     "Enron": 29765,

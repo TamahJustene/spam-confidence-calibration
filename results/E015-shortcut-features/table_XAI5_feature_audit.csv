@@ -1,81 +1,81 @@
 family,rank,feature,mean_attribution,direction,audit_label,rationale,label_source,is_source_specific
-logistic_regression,1,the,-0.3066265369092624,ham,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,2,you,0.1918403692462141,spam,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,3,to,-0.166032560921208,ham,other,function word (only about 6% of uses are followed by a colon),ai_assisted_pending_author_review,False
-logistic_regression,4,your,0.156848094615611,spam,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,5,enron,-0.1287694171944396,ham,named_entity,company name,ai_assisted_pending_author_review,True
-logistic_regression,6,on,-0.0826147918550877,ham,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,7,that,-0.0680363508579503,ham,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,8,our,0.0620447242011818,spam,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,9,and,0.0578514507576186,spam,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,10,for,-0.0562748017155864,ham,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,11,no,0.0473579420031335,spam,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,12,here,0.0447449209716848,spam,content_word,adverb; often part of a call to action such as click here,ai_assisted_pending_author_review,False
-logistic_regression,13,vince,-0.0319208623856875,ham,named_entity,personal name,ai_assisted_pending_author_review,True
-logistic_regression,14,ect,-0.0315216719248205,ham,header_or_formatting,part of internal Enron mail addresses in headers and forwarding lines,ai_assisted_pending_author_review,True
-logistic_regression,15,of,-0.0309192433443397,ham,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,16,thanks,-0.0306394591643658,ham,content_word,ordinary word,ai_assisted_pending_author_review,False
-logistic_regression,17,will,-0.03002814241775,ham,other,function word (mostly auxiliary verb),ai_assisted_pending_author_review,False
-logistic_regression,18,if,-0.029598355484311,ham,other,function word,ai_assisted_pending_author_review,False
-logistic_regression,19,2001,-0.0284551859312852,ham,other,year; mixes header timestamps and body dates,ai_assisted_pending_author_review,True
-logistic_regression,20,2002,-0.0272691052770463,ham,other,year; mixes header timestamps and body dates,ai_assisted_pending_author_review,False
-random_forest,1,enron,0.011130968275345,spam,named_entity,company name,ai_assisted_pending_author_review,True
-random_forest,2,your,-0.0012926780917039,ham,other,function word,ai_assisted_pending_author_review,False
-random_forest,3,you,0.001525739234564,spam,other,function word,ai_assisted_pending_author_review,False
-random_forest,4,the,0.0025774666767792,spam,other,function word,ai_assisted_pending_author_review,False
-random_forest,5,attached,-0.0003894524137487,ham,content_word,ordinary word,ai_assisted_pending_author_review,True
-random_forest,6,thanks,0.005497054952894,spam,content_word,ordinary word,ai_assisted_pending_author_review,False
-random_forest,7,here,0.0022773187203847,spam,content_word,adverb; often part of a call to action such as click here,ai_assisted_pending_author_review,False
-random_forest,8,our,-0.0006218455721747,ham,other,function word,ai_assisted_pending_author_review,False
-random_forest,9,2001,0.0024538509852358,spam,other,year; mixes header timestamps and body dates,ai_assisted_pending_author_review,True
-random_forest,10,on,0.0013514495277918,spam,other,function word,ai_assisted_pending_author_review,False
-random_forest,11,wrote,0.0021611608639734,spam,header_or_formatting,reply quoting line (about 85% followed by a colon),ai_assisted_pending_author_review,False
-random_forest,12,no,0.0005781793962315,spam,other,function word,ai_assisted_pending_author_review,False
-random_forest,13,money,-0.0012815308932279,ham,content_word,ordinary word,ai_assisted_pending_author_review,False
-random_forest,14,2002,0.0008017335547394,spam,other,year; mixes header timestamps and body dates,ai_assisted_pending_author_review,False
-random_forest,15,vince,0.0008044264018909,spam,named_entity,personal name,ai_assisted_pending_author_review,True
-random_forest,16,date,-0.0022434012381389,ham,unsure,about half header field and half ordinary word,ai_assisted_pending_author_review,False
-random_forest,17,save,0.0004994693093236,spam,content_word,ordinary word,ai_assisted_pending_author_review,False
-random_forest,18,am,0.0015901922788851,spam,unsure,about half time marker and half verb,ai_assisted_pending_author_review,False
-random_forest,19,pm,0.0015893060301559,spam,header_or_formatting,time marker; sampled uses are mostly header timestamps,ai_assisted_pending_author_review,True
-random_forest,20,http,0.000186618417743,spam,url_or_domain,URL scheme,ai_assisted_pending_author_review,False
-xgboost,1,enron,-0.0696314603686332,ham,named_entity,company name,ai_assisted_pending_author_review,True
-xgboost,2,your,-0.0240725562050938,ham,other,function word,ai_assisted_pending_author_review,False
-xgboost,3,you,-0.0036465016151778,ham,other,function word,ai_assisted_pending_author_review,False
-xgboost,4,the,-0.0112901207930262,ham,other,function word,ai_assisted_pending_author_review,False
-xgboost,5,re,-0.0310583889561239,ham,header_or_formatting,reply subject prefix (about 71% followed by a colon),ai_assisted_pending_author_review,False
-xgboost,6,vince,-0.0912316388133913,ham,named_entity,personal name,ai_assisted_pending_author_review,True
-xgboost,7,our,0.0105195774741005,spam,other,function word,ai_assisted_pending_author_review,False
-xgboost,8,thanks,-0.0221607664767652,ham,content_word,ordinary word,ai_assisted_pending_author_review,False
-xgboost,9,2002,-0.0267765231023076,ham,other,year; mixes header timestamps and body dates,ai_assisted_pending_author_review,False
-xgboost,10,date,-0.0211085305716842,ham,unsure,about half header field and half ordinary word,ai_assisted_pending_author_review,False
-xgboost,11,attached,-0.0298235250012949,ham,content_word,ordinary word,ai_assisted_pending_author_review,True
-xgboost,12,2001,-0.0427969926875084,ham,other,year; mixes header timestamps and body dates,ai_assisted_pending_author_review,True
-xgboost,13,no,0.0024048564364202,spam,other,function word,ai_assisted_pending_author_review,False
-xgboost,14,here,-0.0093718648590147,ham,content_word,adverb; often part of a call to action such as click here,ai_assisted_pending_author_review,False
-xgboost,15,on,-0.0164730044594034,ham,other,function word,ai_assisted_pending_author_review,False
-xgboost,16,listinfo,-0.0035805987245403,ham,url_or_domain,path segment of mailing-list URLs,ai_assisted_pending_author_review,True
-xgboost,17,2005,0.0177945698983967,spam,other,year; mixes header timestamps and body dates,ai_assisted_pending_author_review,True
-xgboost,18,money,-0.0047262457348406,ham,content_word,ordinary word,ai_assisted_pending_author_review,False
-xgboost,19,pm,-0.0331651424588635,ham,header_or_formatting,time marker; sampled uses are mostly header timestamps,ai_assisted_pending_author_review,True
-xgboost,20,file,-0.0371829830678179,ham,content_word,ordinary word,ai_assisted_pending_author_review,False
-distilbert_matched,1,spectrometer,-4.101604521274567,ham,content_word,ordinary word,ai_assisted_pending_author_review,False
-distilbert_matched,2,supervisor,-2.9327287673950195,ham,content_word,ordinary word,ai_assisted_pending_author_review,True
-distilbert_matched,3,pipes,-2.6076138019561768,ham,content_word,ordinary word,ai_assisted_pending_author_review,False
-distilbert_matched,4,cleburne,-2.424700692296028,ham,named_entity,place or plant name,ai_assisted_pending_author_review,True
-distilbert_matched,5,maragos,-2.2360339164733887,ham,named_entity,personal name,ai_assisted_pending_author_review,False
-distilbert_matched,6,inderpal,-2.040634609758854,ham,named_entity,personal name,ai_assisted_pending_author_review,False
-distilbert_matched,7,backplanes,-1.928333967924118,ham,unsure,bracketed subject tag; meaning unclear,ai_assisted_pending_author_review,False
-distilbert_matched,8,congrats,-1.911557552094261,ham,content_word,ordinary word,ai_assisted_pending_author_review,True
-distilbert_matched,9,hes,1.8963323403149843,spam,other,fragment of a split word,ai_assisted_pending_author_review,False
-distilbert_matched,10,wheeler,-1.892014741897583,ham,named_entity,company name in the explained email,ai_assisted_pending_author_review,False
-distilbert_matched,11,marbles,-1.8358492851257324,ham,content_word,ordinary word,ai_assisted_pending_author_review,False
-distilbert_matched,12,itinerary,-1.8316243290901184,ham,content_word,ordinary word,ai_assisted_pending_author_review,True
-distilbert_matched,13,singh,-1.7780308723449707,ham,named_entity,personal name,ai_assisted_pending_author_review,False
-distilbert_matched,14,glory,1.7573587894439695,spam,content_word,ordinary word,ai_assisted_pending_author_review,False
-distilbert_matched,15,revision,-1.6101321578025818,ham,content_word,ordinary word,ai_assisted_pending_author_review,False
-distilbert_matched,16,writes,-1.5802274644374847,ham,header_or_formatting,reply quoting line in both explained emails,ai_assisted_pending_author_review,False
-distilbert_matched,17,7553,-1.5743754506111145,ham,other,digits of a fax number,ai_assisted_pending_author_review,False
-distilbert_matched,18,ncl,-1.560611069202423,ham,unsure,abbreviation with unclear meaning in the explained email,ai_assisted_pending_author_review,False
-distilbert_matched,19,football,1.5416046380996704,spam,content_word,ordinary word,ai_assisted_pending_author_review,False
-distilbert_matched,20,sinderson,-1.510663986206055,ham,named_entity,personal name,ai_assisted_pending_author_review,False
+logistic_regression,1,the,-0.3066265369092624,ham,other,function word,author_reviewed,False
+logistic_regression,2,you,0.1918403692462141,spam,other,function word,author_reviewed,False
+logistic_regression,3,to,-0.166032560921208,ham,other,function word (only about 6% of uses are followed by a colon),author_reviewed,False
+logistic_regression,4,your,0.156848094615611,spam,other,function word,author_reviewed,False
+logistic_regression,5,enron,-0.1287694171944396,ham,named_entity,company name,author_reviewed,True
+logistic_regression,6,on,-0.0826147918550877,ham,other,function word,author_reviewed,False
+logistic_regression,7,that,-0.0680363508579503,ham,other,function word,author_reviewed,False
+logistic_regression,8,our,0.0620447242011818,spam,other,function word,author_reviewed,False
+logistic_regression,9,and,0.0578514507576186,spam,other,function word,author_reviewed,False
+logistic_regression,10,for,-0.0562748017155864,ham,other,function word,author_reviewed,False
+logistic_regression,11,no,0.0473579420031335,spam,other,function word,author_reviewed,False
+logistic_regression,12,here,0.0447449209716848,spam,content_word,adverb; often part of a call to action such as click here,author_reviewed,False
+logistic_regression,13,vince,-0.0319208623856875,ham,named_entity,personal name,author_reviewed,True
+logistic_regression,14,ect,-0.0315216719248205,ham,header_or_formatting,part of internal Enron mail addresses in headers and forwarding lines,author_reviewed,True
+logistic_regression,15,of,-0.0309192433443397,ham,other,function word,author_reviewed,False
+logistic_regression,16,thanks,-0.0306394591643658,ham,content_word,ordinary word,author_reviewed,False
+logistic_regression,17,will,-0.03002814241775,ham,other,function word (mostly auxiliary verb),author_reviewed,False
+logistic_regression,18,if,-0.029598355484311,ham,other,function word,author_reviewed,False
+logistic_regression,19,2001,-0.0284551859312852,ham,date_or_temporal_artefact,year; mixes header timestamps and body dates,author_reviewed,True
+logistic_regression,20,2002,-0.0272691052770463,ham,date_or_temporal_artefact,year; mixes header timestamps and body dates,author_reviewed,False
+random_forest,1,enron,0.011130968275345,ham,named_entity,company name,author_reviewed,True
+random_forest,2,your,-0.0012926780917039,spam,other,function word,author_reviewed,False
+random_forest,3,you,0.001525739234564,spam,other,function word,author_reviewed,False
+random_forest,4,the,0.0025774666767792,ham,other,function word,author_reviewed,False
+random_forest,5,attached,-0.0003894524137487,ham,content_word,ordinary word,author_reviewed,True
+random_forest,6,thanks,0.005497054952894,ham,content_word,ordinary word,author_reviewed,False
+random_forest,7,here,0.0022773187203847,spam,content_word,adverb; often part of a call to action such as click here,author_reviewed,False
+random_forest,8,our,-0.0006218455721747,spam,other,function word,author_reviewed,False
+random_forest,9,2001,0.0024538509852358,ham,date_or_temporal_artefact,year; mixes header timestamps and body dates,author_reviewed,True
+random_forest,10,on,0.0013514495277918,ham,other,function word,author_reviewed,False
+random_forest,11,wrote,0.0021611608639734,ham,header_or_formatting,reply quoting line (about 85% followed by a colon),author_reviewed,False
+random_forest,12,no,0.0005781793962315,spam,other,function word,author_reviewed,False
+random_forest,13,money,-0.0012815308932279,spam,content_word,ordinary word,author_reviewed,False
+random_forest,14,2002,0.0008017335547394,ham,date_or_temporal_artefact,year; mixes header timestamps and body dates,author_reviewed,False
+random_forest,15,vince,0.0008044264018909,ham,named_entity,personal name,author_reviewed,True
+random_forest,16,date,-0.0022434012381389,ham,unsure,about half header field and half ordinary word,author_reviewed,False
+random_forest,17,save,0.0004994693093236,spam,content_word,ordinary word,author_reviewed,False
+random_forest,18,am,0.0015901922788851,ham,unsure,about half time marker and half verb,author_reviewed,False
+random_forest,19,pm,0.0015893060301559,ham,header_or_formatting,time marker; sampled uses are mostly header timestamps,author_reviewed,True
+random_forest,20,http,0.000186618417743,spam,url_or_domain,URL scheme,author_reviewed,False
+xgboost,1,enron,-0.0696314603686332,ham,named_entity,company name,author_reviewed,True
+xgboost,2,your,-0.0240725562050938,spam,other,function word,author_reviewed,False
+xgboost,3,you,-0.0036465016151778,spam,other,function word,author_reviewed,False
+xgboost,4,the,-0.0112901207930262,ham,other,function word,author_reviewed,False
+xgboost,5,re,-0.0310583889561239,ham,header_or_formatting,reply subject prefix (about 71% followed by a colon),author_reviewed,False
+xgboost,6,vince,-0.0912316388133913,ham,named_entity,personal name,author_reviewed,True
+xgboost,7,our,0.0105195774741005,spam,other,function word,author_reviewed,False
+xgboost,8,thanks,-0.0221607664767652,ham,content_word,ordinary word,author_reviewed,False
+xgboost,9,2002,-0.0267765231023076,ham,date_or_temporal_artefact,year; mixes header timestamps and body dates,author_reviewed,False
+xgboost,10,date,-0.0211085305716842,ham,unsure,about half header field and half ordinary word,author_reviewed,False
+xgboost,11,attached,-0.0298235250012949,ham,content_word,ordinary word,author_reviewed,True
+xgboost,12,2001,-0.0427969926875084,ham,date_or_temporal_artefact,year; mixes header timestamps and body dates,author_reviewed,True
+xgboost,13,no,0.0024048564364202,spam,other,function word,author_reviewed,False
+xgboost,14,here,-0.0093718648590147,spam,content_word,adverb; often part of a call to action such as click here,author_reviewed,False
+xgboost,15,on,-0.0164730044594034,ham,other,function word,author_reviewed,False
+xgboost,16,listinfo,-0.0035805987245403,ham,url_or_domain,path segment of mailing-list URLs,author_reviewed,True
+xgboost,17,2005,0.0177945698983967,spam,date_or_temporal_artefact,year; mixes header timestamps and body dates,author_reviewed,True
+xgboost,18,money,-0.0047262457348406,spam,content_word,ordinary word,author_reviewed,False
+xgboost,19,pm,-0.0331651424588635,ham,header_or_formatting,time marker; sampled uses are mostly header timestamps,author_reviewed,True
+xgboost,20,file,-0.0371829830678179,ham,content_word,ordinary word,author_reviewed,False
+distilbert_matched,1,spectrometer,-4.101604521274567,ham,content_word,ordinary word,author_reviewed,False
+distilbert_matched,2,supervisor,-2.9327287673950195,ham,content_word,ordinary word,author_reviewed,True
+distilbert_matched,3,pipes,-2.6076138019561768,ham,content_word,ordinary word,author_reviewed,False
+distilbert_matched,4,cleburne,-2.424700692296028,ham,named_entity,place or plant name,author_reviewed,True
+distilbert_matched,5,maragos,-2.2360339164733887,ham,named_entity,personal name,author_reviewed,False
+distilbert_matched,6,inderpal,-2.040634609758854,ham,named_entity,personal name,author_reviewed,False
+distilbert_matched,7,backplanes,-1.928333967924118,ham,unsure,bracketed subject tag; meaning unclear,author_reviewed,False
+distilbert_matched,8,congrats,-1.911557552094261,ham,content_word,ordinary word,author_reviewed,True
+distilbert_matched,9,hes,1.8963323403149843,spam,other,fragment of a split word,author_reviewed,False
+distilbert_matched,10,wheeler,-1.892014741897583,ham,named_entity,company name in the explained email,author_reviewed,False
+distilbert_matched,11,marbles,-1.8358492851257324,ham,content_word,ordinary word,author_reviewed,False
+distilbert_matched,12,itinerary,-1.8316243290901184,ham,content_word,ordinary word,author_reviewed,True
+distilbert_matched,13,singh,-1.7780308723449707,ham,named_entity,personal name,author_reviewed,False
+distilbert_matched,14,glory,1.7573587894439695,spam,content_word,ordinary word,author_reviewed,False
+distilbert_matched,15,revision,-1.6101321578025818,ham,content_word,ordinary word,author_reviewed,False
+distilbert_matched,16,writes,-1.5802274644374847,ham,header_or_formatting,reply quoting line in both explained emails,author_reviewed,False
+distilbert_matched,17,7553,-1.5743754506111145,ham,other,digits of a fax number,author_reviewed,False
+distilbert_matched,18,ncl,-1.560611069202423,ham,unsure,abbreviation with unclear meaning in the explained email,author_reviewed,False
+distilbert_matched,19,football,1.5416046380996704,spam,content_word,ordinary word,author_reviewed,False
+distilbert_matched,20,sinderson,-1.510663986206055,ham,named_entity,personal name,author_reviewed,False
