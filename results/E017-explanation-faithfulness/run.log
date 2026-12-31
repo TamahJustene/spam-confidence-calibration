@@ -1,45 +1,50 @@
-2026-12-19 13:16:39,605 INFO Loaded 27 checkpoint rows from table_XAI7_faithfulness.partial.csv
-2026-12-19 13:16:39,606 INFO Faithfulness logistic_regression
-2026-12-19 13:16:49,402 INFO logistic_regression deletion n=300 (target 300)
-2026-12-19 13:16:49,402 INFO logistic_regression ranking=supporting k=1 reused from checkpoint
-2026-12-19 13:16:50,423 INFO logistic_regression ranking=supporting k=3 reused from checkpoint
-2026-12-19 13:16:50,709 INFO logistic_regression ranking=supporting k=5 reused from checkpoint
-2026-12-19 13:16:51,377 INFO logistic_regression ranking=supporting k=10 reused from checkpoint
-2026-12-19 13:16:51,876 INFO logistic_regression ranking=absolute k=1 reused from checkpoint
-2026-12-19 13:16:52,156 INFO logistic_regression ranking=absolute k=3 reused from checkpoint
-2026-12-19 13:16:52,729 INFO logistic_regression ranking=absolute k=5 reused from checkpoint
-2026-12-19 13:16:52,933 INFO logistic_regression ranking=absolute k=10 reused from checkpoint
-2026-12-19 13:16:53,644 INFO logistic_regression k_flip_corr reused from checkpoint
-2026-12-19 13:16:53,975 INFO Faithfulness random_forest
-2026-12-19 13:17:08,261 INFO random_forest deletion n=160 (target 300)
-2026-12-19 13:17:08,275 INFO random_forest ranking=supporting k=1 reused from checkpoint
-2026-12-19 13:17:08,413 INFO random_forest ranking=supporting k=3 reused from checkpoint
-2026-12-19 13:17:08,497 INFO random_forest ranking=supporting k=5 reused from checkpoint
-2026-12-19 13:17:08,605 INFO random_forest ranking=supporting k=10 reused from checkpoint
-2026-12-19 13:17:08,659 INFO random_forest ranking=absolute k=1 reused from checkpoint
-2026-12-19 13:17:08,800 INFO random_forest ranking=absolute k=3 reused from checkpoint
-2026-12-19 13:17:08,887 INFO random_forest ranking=absolute k=5 reused from checkpoint
-2026-12-19 13:17:08,986 INFO random_forest ranking=absolute k=10 reused from checkpoint
-2026-12-19 13:17:09,804 INFO random_forest k_flip_corr reused from checkpoint
-2026-12-19 13:17:09,804 INFO Faithfulness xgboost
-2026-12-19 13:17:19,493 INFO xgboost deletion n=300 (target 300)
-2026-12-19 13:17:19,502 INFO xgboost ranking=supporting k=1 reused from checkpoint
-2026-12-19 13:17:19,507 INFO xgboost ranking=supporting k=3 reused from checkpoint
-2026-12-19 13:17:19,512 INFO xgboost ranking=supporting k=5 reused from checkpoint
-2026-12-19 13:17:19,515 INFO xgboost ranking=supporting k=10 reused from checkpoint
-2026-12-19 13:17:19,527 INFO xgboost ranking=absolute k=1 reused from checkpoint
-2026-12-19 13:17:19,536 INFO xgboost ranking=absolute k=3 reused from checkpoint
-2026-12-19 13:17:19,541 INFO xgboost ranking=absolute k=5 reused from checkpoint
-2026-12-19 13:17:19,544 INFO xgboost ranking=absolute k=10 reused from checkpoint
-2026-12-19 13:17:19,556 INFO xgboost k_flip_corr reused from checkpoint
-2026-12-19 13:17:19,556 INFO Faithfulness distilbert_matched
-2026-12-19 13:17:25,970 INFO distilbert_matched deletion n=300 (target ≥300)
-2026-12-19 13:28:55,896 INFO distilbert_matched ranking=supporting k=1 n=300 logit_diff=0.0749 CI[0.0174,0.1295] faithful=True
-2026-12-19 13:38:35,098 INFO distilbert_matched ranking=supporting k=3 n=300 logit_diff=0.2435 CI[0.1515,0.3456] faithful=True
-2026-12-19 13:51:30,997 INFO distilbert_matched ranking=supporting k=5 n=300 logit_diff=0.4100 CI[0.2764,0.5665] faithful=True
-2026-12-19 14:02:38,014 INFO distilbert_matched ranking=supporting k=10 n=300 logit_diff=0.5934 CI[0.4218,0.7752] faithful=True
-2026-12-19 14:12:49,176 INFO distilbert_matched ranking=absolute k=1 n=300 logit_diff=0.0595 CI[0.0138,0.1040] faithful=True
-2026-12-19 14:28:57,395 INFO distilbert_matched ranking=absolute k=3 n=300 logit_diff=0.1796 CI[0.0849,0.2878] faithful=True
-2026-12-19 14:41:04,972 INFO distilbert_matched ranking=absolute k=5 n=300 logit_diff=0.2968 CI[0.1567,0.4575] faithful=True
-2026-12-19 14:53:03,192 INFO distilbert_matched ranking=absolute k=10 n=300 logit_diff=0.5151 CI[0.3455,0.7041] faithful=True
-2026-12-19 15:05:23,374 INFO E017 complete
+2026-12-31 11:09:06,017 INFO Loaded 31 checkpoint rows from table_XAI7_faithfulness.partial.csv
+2026-12-31 11:09:06,019 INFO Faithfulness logistic_regression
+2026-12-31 11:09:07,061 INFO logistic_regression deletion n=300 (target 300)
+2026-12-31 11:09:11,152 INFO logistic_regression ranking=supporting k=1 n=300 logit_diff=0.6066 CI[0.5646,0.6499] faithful=True
+2026-12-31 11:09:15,429 INFO logistic_regression ranking=supporting k=3 n=300 logit_diff=1.2759 CI[1.2155,1.3333] faithful=True
+2026-12-31 11:09:20,519 INFO logistic_regression ranking=supporting k=5 n=300 logit_diff=1.6678 CI[1.6022,1.7331] faithful=True
+2026-12-31 11:09:26,654 INFO logistic_regression ranking=supporting k=10 n=300 logit_diff=2.3200 CI[2.2410,2.3925] faithful=True
+2026-12-31 11:09:30,454 INFO logistic_regression ranking=absolute k=1 n=300 logit_diff=0.4410 CI[0.3717,0.5087] faithful=True
+2026-12-31 11:09:34,734 INFO logistic_regression ranking=absolute k=3 n=300 logit_diff=0.8778 CI[0.8040,0.9526] faithful=True
+2026-12-31 11:09:39,580 INFO logistic_regression ranking=absolute k=5 n=300 logit_diff=1.0497 CI[0.9671,1.1290] faithful=True
+2026-12-31 11:09:45,540 INFO logistic_regression ranking=absolute k=10 n=300 logit_diff=1.3116 CI[1.2181,1.4033] faithful=True
+2026-12-31 11:09:45,546 INFO logistic_regression k_flip_corr confident_correct_plus_uncertain reused from checkpoint
+2026-12-31 11:09:45,548 INFO logistic_regression k_flip_corr random_set reused from checkpoint
+2026-12-31 11:09:45,550 INFO Faithfulness random_forest
+2026-12-31 11:09:46,191 INFO random_forest deletion n=160 (target 300)
+2026-12-31 11:11:15,880 INFO random_forest ranking=supporting k=1 n=160 logit_diff=1.0608 CI[0.7723,1.4309] faithful=True
+2026-12-31 11:12:47,011 INFO random_forest ranking=supporting k=3 n=160 logit_diff=1.1002 CI[0.9357,1.3012] faithful=True
+2026-12-31 11:14:17,393 INFO random_forest ranking=supporting k=5 n=160 logit_diff=1.3529 CI[1.1888,1.5333] faithful=True
+2026-12-31 11:15:50,410 INFO random_forest ranking=supporting k=10 n=160 logit_diff=1.5178 CI[1.2230,1.8030] faithful=True
+2026-12-31 11:17:19,777 INFO random_forest ranking=absolute k=1 n=160 logit_diff=0.9702 CI[0.6783,1.3336] faithful=True
+2026-12-31 11:18:49,867 INFO random_forest ranking=absolute k=3 n=160 logit_diff=0.9605 CI[0.7395,1.2176] faithful=True
+2026-12-31 11:20:21,335 INFO random_forest ranking=absolute k=5 n=160 logit_diff=0.8666 CI[0.6726,1.0655] faithful=True
+2026-12-31 11:21:54,034 INFO random_forest ranking=absolute k=10 n=160 logit_diff=0.8284 CI[0.5276,1.1325] faithful=True
+2026-12-31 11:21:54,039 INFO random_forest k_flip_corr confident_correct_plus_uncertain reused from checkpoint
+2026-12-31 11:21:54,042 INFO random_forest k_flip_corr random_set reused from checkpoint
+2026-12-31 11:21:54,042 INFO Faithfulness xgboost
+2026-12-31 11:21:54,626 INFO xgboost deletion n=300 (target 300)
+2026-12-31 11:22:04,167 INFO xgboost ranking=supporting k=1 n=300 logit_diff=1.2700 CI[1.1987,1.3491] faithful=True
+2026-12-31 11:22:12,514 INFO xgboost ranking=supporting k=3 n=300 logit_diff=2.5953 CI[2.4722,2.7229] faithful=True
+2026-12-31 11:22:23,406 INFO xgboost ranking=supporting k=5 n=300 logit_diff=3.2701 CI[3.1189,3.4271] faithful=True
+2026-12-31 11:22:43,007 INFO xgboost ranking=supporting k=10 n=300 logit_diff=3.9531 CI[3.7152,4.1628] faithful=True
+2026-12-31 11:22:50,048 INFO xgboost ranking=absolute k=1 n=300 logit_diff=1.1647 CI[1.0691,1.2659] faithful=True
+2026-12-31 11:22:59,244 INFO xgboost ranking=absolute k=3 n=300 logit_diff=2.1857 CI[2.0210,2.3432] faithful=True
+2026-12-31 11:23:10,435 INFO xgboost ranking=absolute k=5 n=300 logit_diff=2.7013 CI[2.5123,2.8823] faithful=True
+2026-12-31 11:23:20,499 INFO xgboost ranking=absolute k=10 n=300 logit_diff=3.0921 CI[2.8487,3.3250] faithful=True
+2026-12-31 11:23:20,505 INFO xgboost k_flip_corr confident_correct_plus_uncertain reused from checkpoint
+2026-12-31 11:23:20,508 INFO xgboost k_flip_corr random_set reused from checkpoint
+2026-12-31 11:23:20,508 INFO Faithfulness distilbert_matched
+2026-12-31 11:23:21,076 INFO distilbert_matched deletion n=300 (target ≥300)
+2026-12-31 11:23:21,540 INFO DistilBERT window rebuild mismatches=0 of 455
+2026-12-31 11:31:47,201 INFO distilbert_matched ranking=supporting k=1 n=300 logit_diff=0.0691 CI[0.0146,0.1377] faithful=True
+2026-12-31 11:40:13,916 INFO distilbert_matched ranking=supporting k=3 n=300 logit_diff=0.4288 CI[0.2702,0.6402] faithful=True
+2026-12-31 11:48:34,844 INFO distilbert_matched ranking=supporting k=5 n=300 logit_diff=0.6638 CI[0.4462,0.9536] faithful=True
+2026-12-31 11:56:57,261 INFO distilbert_matched ranking=supporting k=10 n=300 logit_diff=1.2495 CI[0.9295,1.6345] faithful=True
+2026-12-31 12:05:49,437 INFO distilbert_matched ranking=absolute k=1 n=300 logit_diff=0.0667 CI[0.0158,0.1344] faithful=True
+2026-12-31 12:14:14,153 INFO distilbert_matched ranking=absolute k=3 n=300 logit_diff=0.3789 CI[0.1998,0.5957] faithful=True
+2026-12-31 12:22:40,173 INFO distilbert_matched ranking=absolute k=5 n=300 logit_diff=0.5118 CI[0.2930,0.7780] faithful=True
+2026-12-31 12:31:10,269 INFO distilbert_matched ranking=absolute k=10 n=300 logit_diff=1.0316 CI[0.7071,1.3955] faithful=True
+2026-12-31 12:31:10,281 INFO DistilBERT selected-token removal rate=1.0000 (2400 deletion attempts)
+2026-12-31 12:51:52,985 INFO E017 complete

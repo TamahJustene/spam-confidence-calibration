@@ -1,8 +1,11 @@
 {
   "experiment": "E017-explanation-faithfulness",
-  "primary_margin": "predicted-class logit margin (log-odds)",
-  "secondary_margin": "probability |2p-1|",
-  "primary_ranking": "supporting (signed toward predicted class)",
+  "primary_margin": "logit margin of the class predicted before deletion (log-odds)",
+  "prob_clip_eps": 1e-06,
+  "secondary_margin": "probability of the original class minus the other class",
+  "primary_ranking": "supporting (signed toward the original predicted class)",
   "secondary_ranking": "absolute",
-  "n_rows": 36
+  "distilbert_deletion": "character spans inside the 256-token window",
+  "distilbert_removal_rate": 1.0,
+  "n_rows": 40
 }

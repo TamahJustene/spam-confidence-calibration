@@ -44,6 +44,43 @@ def setup_log(path: Path) -> logging.Logger:
     return logger
 
 
+def blank_spans(text: str, spans: list[tuple[int, int]]) -> str:
+    chars = list(text)
+    for start, end in spans:
+        for i in range(max(0, start), min(len(chars), end)):
+            chars[i] = " "
+    return "".join(chars)
+
+
+def distilbert_window(tokenizer, text: str) -> tuple[list[str], list[tuple[int, int]]]:
+    """Merged word-pieces and character spans inside the 256-token window the model reads."""
+    enc = tokenizer(
+        text,
+        truncation=True,
+        max_length=256,
+        return_offsets_mapping=True,
+        add_special_tokens=True,
+    )
+    tokens = tokenizer.convert_ids_to_tokens(enc["input_ids"])
+    offsets = enc["offset_mapping"]
+    words: list[str] = []
+    spans: list[tuple[int, int]] = []
+    for tok, (start, end) in zip(tokens, offsets):
+        if tok in {"[CLS]", "[SEP]", "[PAD]"} or (start == 0 and end == 0 and tok in {"[CLS]", "[SEP]", "[PAD]"}):
+            continue
+        if tok in {"[CLS]", "[SEP]", "[PAD]"}:
+            continue
+        if start == end == 0:
+            continue
+        if tok.startswith("##") and words:
+            words[-1] = words[-1] + tok[2:]
+            spans[-1] = (spans[-1][0], int(end))
+        else:
+            words.append(tok)
+            spans.append((int(start), int(end)))
+    return words, spans
+
+
 def delete_unigrams(text: str, words: list[str]) -> str:
     out = text
     for w in words:
@@ -115,12 +152,36 @@ def evaluate_deletions(
     log: logging.Logger,
     done_rows: dict | None = None,
     on_row=None,
+    delete_selected=None,
+    random_pick=None,
+    removal_log: list | None = None,
 ) -> tuple[list[dict], dict]:
     rows = []
     curve = {"k": [], "top_logit": [], "rand_logit": []}
     done_rows = done_rows or {}
+    removal_log = removal_log if removal_log is not None else []
+    if delete_selected is None:
+        def delete_selected(_gi, text, words):
+            new = delete_unigrams(text, words)
+            removed = 0
+            for w in words:
+                if w and not re.search(rf"\b{re.escape(w)}\b", new, flags=re.IGNORECASE):
+                    # Count a removal when the word is absent afterwards and was present before.
+                    if re.search(rf"\b{re.escape(w)}\b", text, flags=re.IGNORECASE):
+                        removed += 1
+                    elif w.lower() not in text.lower():
+                        removed += 0
+                    else:
+                        removed += 1
+            return new, removed
+    if random_pick is None:
+        def random_pick(_gi, text, k, rng):
+            tokens = re.findall(r"\b\w+\b", text)
+            if not tokens:
+                return []
+            return list(rng.choice(tokens, size=min(k, len(tokens)), replace=False))
     for k in ks:
-        key = (fam, ranking, str(k))
+        key = (fam, ranking, str(k), "")
         if key in done_rows:
             prev = done_rows[key]
             rows.append(prev)
@@ -139,28 +200,37 @@ def evaluate_deletions(
             text = texts[gi]
             p0 = float(predict_p(text))
             pred0 = int(p0 >= 0.5)
-            m0_logit = predicted_class_logit_margin(p0)
-            m0_prob = predicted_class_prob_margin(p0)
+            m0_logit = predicted_class_logit_margin(p0, pred0)
+            m0_prob = predicted_class_prob_margin(p0, pred0)
             top_words = get_top_words(gi, text, pred0, k, ranking)
-            text_top = delete_unigrams(text, top_words)
+            text_top, n_removed = delete_selected(gi, text, top_words)
+            removal_log.append(
+                {
+                    "family": fam,
+                    "ranking": ranking,
+                    "k": k,
+                    "test_idx": int(gi),
+                    "n_selected": len(top_words),
+                    "n_removed": int(n_removed),
+                }
+            )
             p_top = float(predict_p(text_top))
-            top_logit.append(m0_logit - predicted_class_logit_margin(p_top))
-            top_prob.append(m0_prob - predicted_class_prob_margin(p_top))
+            top_logit.append(m0_logit - predicted_class_logit_margin(p_top, pred0))
+            top_prob.append(m0_prob - predicted_class_prob_margin(p_top, pred0))
             top_flips.append(int(int(p_top >= 0.5) != pred0))
 
-            tokens = re.findall(r"\b\w+\b", text)
             rd_l, rd_p, rf = [], [], []
             for _ in range(10):
-                if not tokens:
+                pick = random_pick(gi, text, k, rng)
+                if not pick:
                     rd_l.append(0.0)
                     rd_p.append(0.0)
                     rf.append(0)
                     continue
-                pick = list(rng.choice(tokens, size=min(k, len(tokens)), replace=False))
-                text_r = delete_unigrams(text, pick)
+                text_r, _n = delete_selected(gi, text, pick)
                 p_r = float(predict_p(text_r))
-                rd_l.append(m0_logit - predicted_class_logit_margin(p_r))
-                rd_p.append(m0_prob - predicted_class_prob_margin(p_r))
+                rd_l.append(m0_logit - predicted_class_logit_margin(p_r, pred0))
+                rd_p.append(m0_prob - predicted_class_prob_margin(p_r, pred0))
                 rf.append(int(int(p_r >= 0.5) != pred0))
             rand_logit.append(float(np.mean(rd_l)))
             rand_prob.append(float(np.mean(rd_p)))
@@ -181,6 +251,8 @@ def evaluate_deletions(
                 "k": k,
                 "n": len(indices),
                 "margin_unit": "logit",
+                "margin_class": "original_prediction",
+                "prob_clip_eps": 1e-6,
                 "mean_drop_top": float(np.mean(top_logit)),
                 "mean_drop_random": float(np.mean(rand_logit)),
                 "mean_diff_top_minus_random": d_mean,
@@ -224,6 +296,8 @@ def kflip_correlation(
     get_top_words,
     fam: str,
     ranking: str = "supporting",
+    kflip_set: str = "",
+    delete_fn=None,
 ) -> dict | None:
     kflips, confs = [], []
     for gi in ids:
@@ -232,8 +306,9 @@ def kflip_correlation(
         pred0 = int(p0 >= 0.5)
         order_feats = get_top_words(gi, text, pred0, 20, ranking)
         k_flip = 20
+        delete_fn = delete_fn or (lambda _gi, t, words: (delete_unigrams(t, words), len(words)))
         for kk in range(1, 21):
-            cur = delete_unigrams(text, order_feats[:kk])
+            cur, _n = delete_fn(gi, text, order_feats[:kk])
             p = float(predict_p(cur))
             if int(p >= 0.5) != pred0:
                 k_flip = kk
@@ -252,6 +327,9 @@ def kflip_correlation(
         "spearman_pvalue": float(pval) if pval == pval else np.nan,
         "median_k_flip": float(np.median(kflips)),
         "pct_censored_at_20": float(100 * np.mean(np.asarray(kflips) >= 20)),
+        "kflip_set": kflip_set,
+        "margin_class": "original_prediction",
+        "cap_limited": bool(100 * np.mean(np.asarray(kflips) >= 20) >= 50),
     }
 
 
@@ -271,20 +349,29 @@ def main() -> int:
         done_rows: dict = {}
         partial_path = exp_dir / "table_XAI7_faithfulness.partial.csv"
         final_path = exp_dir / "table_XAI7_faithfulness.csv"
+        # v1.1 rows used a margin that switched class after a flip. Do not resume them.
+        protocol_path = exp_dir / "e017_protocol.txt"
+        protocol = "v1.2.0-original-class-margin"
+        resume_ok = protocol_path.exists() and protocol_path.read_text(encoding="utf-8").strip() == protocol
         seed_path = partial_path if partial_path.exists() else final_path
-        if seed_path.exists():
+        if resume_ok and seed_path.exists():
             prev = pd.read_csv(seed_path)
-            if "ranking" in prev.columns:
+            if "ranking" in prev.columns and "margin_class" in prev.columns:
                 for rec in prev.to_dict(orient="records"):
-                    done_rows[(str(rec.get("family")), str(rec.get("ranking")), str(rec.get("k")))] = rec
+                    done_rows[(str(rec.get("family")), str(rec.get("ranking")), str(rec.get("k")), str(rec.get("kflip_set", "")))] = rec
                 log.info("Loaded %d checkpoint rows from %s", len(done_rows), seed_path.name)
+        else:
+            if partial_path.exists():
+                partial_path.unlink()
+            log.info("Starting E017 from scratch under protocol %s", protocol)
+        protocol_path.write_text(protocol + "\n", encoding="utf-8")
 
         def checkpoint_row(row: dict) -> None:
-            key = (str(row["family"]), str(row.get("ranking")), str(row.get("k")))
+            key = (str(row["family"]), str(row.get("ranking")), str(row.get("k")), str(row.get("kflip_set", "")))
             # Replace if reused, else append.
             replaced = False
             for i, existing in enumerate(rows):
-                ek = (str(existing.get("family")), str(existing.get("ranking")), str(existing.get("k")))
+                ek = (str(existing.get("family")), str(existing.get("ranking")), str(existing.get("k")), str(existing.get("kflip_set", "")))
                 if ek == key:
                     rows[i] = row
                     replaced = True
@@ -302,7 +389,7 @@ def main() -> int:
         for fam in ["logistic_regression", "random_forest", "xgboost"]:
             attr_path = cache / f"attrs_{fam}.npz"
             if not attr_path.exists():
-                log.warning("Missing %s — skip %s", attr_path, fam)
+                log.warning("Missing %s; skip %s", attr_path.name, fam)
                 continue
             if fam == "random_forest":
                 blob = np.load(attr_path, allow_pickle=True)
@@ -351,21 +438,29 @@ def main() -> int:
             fam_sets = sets["families"][fam]
             ids = list(fam_sets["S_conf_ok"][:150]) + list(fam_sets["S_unc"][:150])
             ids = [i for i in ids if i in idx_map]
-            kf_key = (fam, "supporting", "k_flip_corr")
-            if kf_key in done_rows:
-                checkpoint_row(done_rows[kf_key])
-                log.info("%s k_flip_corr reused from checkpoint", fam)
-            else:
+            kflip_jobs = [
+                ("confident_correct_plus_uncertain", ids),
+                ("random_set", s_rand),
+            ]
+            for set_name, kf_ids in kflip_jobs:
+                kf_key = (fam, "supporting", "k_flip_corr", set_name)
+                if kf_key in done_rows:
+                    checkpoint_row(done_rows[kf_key])
+                    log.info("%s k_flip_corr %s reused from checkpoint", fam, set_name)
+                    continue
                 kf = kflip_correlation(
-                    ids=ids,
+                    ids=kf_ids,
                     texts=texts,
                     conf=conf,
                     predict_p=predict_p,
                     get_top_words=get_top_words,
                     fam=fam,
                     ranking="supporting",
+                    kflip_set=set_name,
                 )
                 if kf:
+                    if fam == "distilbert_matched":
+                        kf["cap_limited"] = True
                     checkpoint_row(kf)
 
         # DistilBERT
@@ -391,16 +486,48 @@ def main() -> int:
             s_rand = [i for i in sets["S_rand"][:300] if i in word_recs]
             log.info("distilbert_matched deletion n=%d (target ≥300)", len(s_rand))
 
+            windows = {}
+            mismatches = 0
+            for gi in sorted(set(s_rand) | set(sets["families"]["distilbert_matched"]["S_conf_ok"][:150]) | set(sets["families"]["distilbert_matched"]["S_unc"][:150])):
+                if gi not in word_recs:
+                    continue
+                words_w, spans_w = distilbert_window(tok, texts[gi])
+                cached = [str(w).lower() for w in word_recs[gi]["words"]]
+                if [w.lower() for w in words_w] != cached:
+                    mismatches += 1
+                windows[gi] = (words_w, spans_w)
+            log.info("DistilBERT window rebuild mismatches=%d of %d", mismatches, len(windows))
+
             def get_top_words_db(gi, text, pred, k, ranking, _recs=word_recs):
                 rec = _recs[gi]
-                return top_words_from_list(
-                    rec["words"],
-                    np.asarray(rec["attrs"], float),
-                    k,
-                    pred=pred,
-                    ranking=ranking,
-                )
+                scores = supporting_attribution(np.asarray(rec["attrs"], float), pred) if ranking == "supporting" else np.abs(np.asarray(rec["attrs"], float))
+                order = np.argsort(scores)[::-1]
+                return [int(j) for j in order[:k] if j < len(rec["words"])]
 
+            def delete_db(gi, text, items):
+                words_w, spans_w = windows[gi]
+                chosen = []
+                for item in items:
+                    j = int(item)
+                    if 0 <= j < len(spans_w):
+                        chosen.append(spans_w[j])
+                new = blank_spans(text, chosen)
+                removed = 0
+                for start, end in chosen:
+                    if text[start:end].strip() and not new[start:end].strip():
+                        removed += 1
+                    elif not text[start:end].strip():
+                        removed += 1
+                return new, removed
+
+            def random_db(gi, text, k, rng):
+                words_w, _spans = windows[gi]
+                if not words_w:
+                    return []
+                n = min(k, len(words_w))
+                return [int(j) for j in rng.choice(len(words_w), size=n, replace=False)]
+
+            removal_rows = []
             fam = "distilbert_matched"
             for ranking in ("supporting", "absolute"):
                 fam_rows, fam_curve = evaluate_deletions(
@@ -414,29 +541,40 @@ def main() -> int:
                     log=log,
                     done_rows=done_rows,
                     on_row=checkpoint_row,
+                    delete_selected=delete_db,
+                    random_pick=random_db,
+                    removal_log=removal_rows,
                 )
                 if ranking == "supporting":
                     curve[fam] = fam_curve
+            if removal_rows:
+                rem = pd.DataFrame(removal_rows)
+                rem.to_csv(exp_dir / "table_XAI7_distilbert_removal.csv", index=False)
+                rate = float((rem["n_removed"] == rem["n_selected"]).mean()) if len(rem) else float("nan")
+                log.info("DistilBERT selected-token removal rate=%.4f (%d deletion attempts)", rate, len(rem))
 
             conf = predicted_confidence(test["distilbert_matched_temperature"].to_numpy())
             fam_sets = sets["families"][fam]
-            ids = list(fam_sets["S_conf_ok"][:150]) + list(fam_sets["S_unc"][:150])
-            ids = [i for i in ids if i in word_recs]
-            kf_key = (fam, "supporting", "k_flip_corr")
-            if kf_key in done_rows:
-                checkpoint_row(done_rows[kf_key])
-                log.info("%s k_flip_corr reused from checkpoint", fam)
-            else:
+            ids = [i for i in list(fam_sets["S_conf_ok"][:150]) + list(fam_sets["S_unc"][:150]) if i in word_recs]
+            for set_name, kf_ids in (("confident_correct_plus_uncertain", ids), ("random_set", s_rand)):
+                kf_key = (fam, "supporting", "k_flip_corr", set_name)
+                if kf_key in done_rows:
+                    checkpoint_row(done_rows[kf_key])
+                    log.info("%s k_flip_corr %s reused from checkpoint", fam, set_name)
+                    continue
                 kf = kflip_correlation(
-                    ids=ids,
+                    ids=kf_ids,
                     texts=texts,
                     conf=conf,
                     predict_p=predict_p_db,
                     get_top_words=get_top_words_db,
                     fam=fam,
                     ranking="supporting",
+                    kflip_set=set_name,
+                    delete_fn=delete_db,
                 )
                 if kf:
+                    kf["cap_limited"] = True
                     checkpoint_row(kf)
         else:
             log.warning("No DistilBERT word attrs yet — skip DistilBERT faithfulness")
