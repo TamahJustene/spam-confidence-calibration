@@ -98,17 +98,28 @@ def logit(p: np.ndarray | float) -> np.ndarray | float:
     return np.log(p / (1.0 - p))
 
 
-def predicted_class_logit_margin(p: float) -> float:
-    """Predicted-class logit minus the other class (log-odds units)."""
-    p = float(clip_probs(np.asarray([p]))[0])
-    pred = 1 if p >= 0.5 else 0
+PROB_CLIP_EPS = 1e-6
+
+
+def predicted_class_logit_margin(p: float, pred: int | None = None) -> float:
+    """Margin of class `pred` (log-odds). If pred is None, use the class predicted from p.
+
+    Probabilities are clipped to [1e-6, 1-1e-6] before the logit, including random-forest
+    probabilities that can be exactly 0 or 1.
+    """
+    p = float(clip_probs(np.asarray([p]), PROB_CLIP_EPS)[0])
+    if pred is None:
+        pred = 1 if p >= 0.5 else 0
     z = float(logit(p))
-    return z if pred == 1 else -z
+    return z if int(pred) == 1 else -z
 
 
-def predicted_class_prob_margin(p: float) -> float:
-    """Secondary probability-space margin |2p-1| (legacy E017 metric)."""
-    return abs(2.0 * float(p) - 1.0)
+def predicted_class_prob_margin(p: float, pred: int | None = None) -> float:
+    """Secondary probability margin. With pred set, it is the probability of that class minus the other."""
+    p = float(p)
+    if pred is None:
+        return abs(2.0 * p - 1.0)
+    return (2.0 * p - 1.0) if int(pred) == 1 else (1.0 - 2.0 * p)
 
 
 def supporting_attribution(attr: np.ndarray, pred: int) -> np.ndarray:
